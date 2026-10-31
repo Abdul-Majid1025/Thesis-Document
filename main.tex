@@ -1,0 +1,489 @@
+\chapter{Introduction}
+
+According to WHO, "cancer is a leading cause of death worldwide"\cite{Cancer}. Due to the complexity of this disease, it is very important to detect it at an earlier stage with high accuracy because the treatment can depend on the stage of disease. For detection of cancer, medical imaging is one of the most important aspect and in medical imaging ultrasound is one of the most widely available, safe and inexpensive method\cite{wangAnatomyFunctionalMolecular2020}. But the main limitation of this conventional ultrasound B-mode imaging is that it only gives the qualitative information of the tissue\cite{oelzeReviewQuantitativeUltrasound2016}.
+
+However, the mechanical properties and behavior of the tissue can also help in providing necessary qualitative and quantitative information that can be used for diagnosis purpose\cite{sigristUltrasoundElastographyReview2017}. As the cancerous tissue can have different stiffness than their neighboring tissues, this information can help in more accurate detection of cancer than the conventional ultrasound\cite{kwonAdvancesUltrasoundElasticity2017}. 
+
+For measuring these mechanical properties, different ultrasound based methods such as compression or shear wave elastography can be used. In this thesis, we have focused on the shear wave elastography method. In this method, the shear wave is propagated to measure the stiffness of the biological tissue. The speed of this sheer wave propagating through the tissue is related to the mechanical properties of that tissue\cite{taljanovicShearWaveElastographyBasic2017}. Hence, it helps in detecting the abnormalities.
+
+Using this information, we can create a dataset for AI training that can help in detection of cancer. In recent years, there are several examples of numerical simulation and AI being used together for medical image research. For generation of training data set, we can make use of Finite Element Simulation for the propagation of shear wave through biological tissue as the real medical data can be difficult to collect in large quantities especially due to the GDPR regulations and can also contain variations in patient anatomy and imaging conditions. Using the finite element simulation we can control the properties of the tissues and generate synthetic data for various tissue conditions.
+
+Similarly, there are several AI methods that are being researched for the analysis of data generated from ultrasound. For example, in a study the deep learning method was used for detection of breast cancer using shear wave elastography and achieved an accuracy of 93.4\%\cite{zhangDeepLearningBased2016}. There is also a recent example of work done on deep learning on shear wave elastography that reduced false-positive rates by 62.1\%\cite{caiDeepLearningModel2025}. These studies show that SWE data can be very helpful in accurate detection of tumor or cancer automatically.
+
+For generation of large dataset with different variations of tissue, a lot of simulation runs are required. Due to which this process can become quite computationally expensive. This thesis studies how we can implement the use of GPUs to accelerate the calculations of material laws in Abaqus simulation.
+
+\section{Motivation}
+
+The main motivation and focus of this thesis is on the need to generate thousands of simulations of shear wave propagation through biological tissue in a short time. In broader context of the project, the results from these simulation runs will be used as input training data for AI based cancer detection. As mentioned before, that simulations will be required for various tissue properties so a large number of simulation runs will be required.
+
+There are already some previous researches and studies that have used the finite element models for shear wave elastography. In one study, Palmeri et al. presented Guidelines for Finite Element Modeling of Acoustic Radiation Force-Induced Shear Wave Propagation in Tissue-Mimicking Media\cite{palmeriGuidelinesFiniteElement2017a}. Other studies have also used finite element models to study the effect of material properties, viscoelasticity, and other parameters on shear wave propagation\cite{qiangModelingTransverselyIsotropic2015}. In case of complex material models, these simulations can become computationally expensive.
+
+To reduce this computations cost and to make the simulation run faster, one possible way is the use of GPUs. Since GPUs can handle a lot of operations in parallel, it can be helpful in FE simulations as we can calculate material laws for each element in parallel. So, the main goal of this thesis is to study whether we can benefit from the use of the GPU in Abaqus or does it introduces some additional overhead. For this implementation, we will not be offloading the complete FE solver. Rather just the material laws computations will be offloaded to the GPU in the VUMAT user subroutine of Abaqus.
+
+\section{MedFE-AI Research Project}
+
+This thesis is a small part of a bigger MedFE-AI research project. The main focus of this project is on the finite element simulation and AI training for cancer detection. One part of the project is to create synthetic data from FE simulation and the next part uses that data to train AI. This project proposes the use of Abaqus/Explicit for the simulation of shear wave propagation in a biological tissue. Since the Abaqus/Explicit by default does not support the simulation run on GPU, the material calculation in VUMAT was identified as a bottleneck in the performance of this simulation that can be offloaded and optimized. 
+
+The general workflow of this whole project can be described as follows
+
+\begin{equation}
+\text{Tissue model}
+\rightarrow
+\text{FE simulation}
+\rightarrow
+\text{Synthetic SWE data}
+\rightarrow
+\text{AI model}
+\rightarrow
+\text{Tumor detection}.
+\end{equation}
+
+This thesis focuses on the FE simulation part of this workflow and aims to study whether the use of GPUs can reduce the time taken in material calculations to support generation of large simulation datasets.
+
+\section{Problem Statement}
+
+In this FE simulation, Abaqus/Explicit is used to propagate the shear waves in biological tissue. The material laws for tissue are implemented in the VUMAT user subroutine. 
+% During the simulation, abaqus creates chunks of integration points of size 'nblock' and then sends the chunk to the VUMAT. The VUMAT then performs the material calculations and returns the updated stress and strain for those integration points. 
+
+The default VUMAT user subroutines that is implemented in fortran, performs these material calculations on the CPU. This can be quite slow when we have a bigger mesh or material calculations become complex. 
+
+GPUs can process these material laws in parallel to save time and resources. All the material point calculations happen independently so they are very suitable to be processed on a GPU. 
+
+However, when we move these calculations to the gpu it introduces some additional overhead in form of memory allocation and the data transfer between the CPU and GPU. On each VUMAT call, we need to first transfer the data from CPU to GPU. That data is then processed on GPU and produces some results. These results are then required to be transferred back to the CPU so the simulation can use the updated stress and strain values. The problem is that when the workload given to GPU is small then the data transfer overhead can exceed the benefit gained from the parallelization of GPU.
+
+Therefore, the main problem to be researched in this thesis is:
+
+\begin{quote}
+Can we accelerate the material calculations of an Abaqus/Explicit VUMAT by using a CUDA-based GPU implementation, and under which conditions can this
+implementation be beneficial as compared to the baseline CPU implementation?
+\end{quote}
+
+For this, the focus was on increasing the workload on GPU for each VUMAT call by making bigger chunks of data(nblock size). Also, the comparison between the total GPU computation time and the data transfer time between CPU and GPU was studied.
+
+\section{Research Objectives}
+
+The main research objective of this thesis is to study the GPU acceleration of the material calculation in an Abaqus/Explicit VUMAT for shear wave simulation in biological tissue.
+
+The objectives can be described as:
+
+\begin{enumerate}
+\item Develop a CPU based Fortran VUMAT that can be used as a reference baseline implementation.
+\item Develop a CUDA based implementation of the material calculation.
+\item Compare the computational performance of the CPU and GPU implementation.
+\item Study the effect of different nblock sizes on CPU and GPU performance.
+\item Analyze the contribution of GPU kernel execution and data transfer time between CPU and GPU to the total execution time.
+
+\end{enumerate}
+
+\section{Research Questions}
+
+Based on the above mentioned objectives of this thesis, the following research questions are studied:
+
+\begin{enumerate}
+\item How can a Fortran VUMAT in Abaqus/Explicit be connected with a C++/CUDA implementation for GPU-based material calculations?
+\item How does the nblock size in simulation affect the overall performance of both CPU and GPU based material calculation?
+\item What is the time taken by GPU execution as compare with the baseline CPU VUMAT implementation?
+\item How large is the overhead caused by data transfers between CPU and GPU?
+\item Under which simulation conditions can GPU acceleration be useful for generating a large number of FE simulations?
+
+\end{enumerate}
+
+\section{Contributions of This Thesis}
+
+The main contribution of this thesis is the in-depth study of GPU acceleration of material calculations at different chunk sizes. In this study, the main Finite Element Solver stays the default one from Abaqus/Explicit. Only the VUMAT user subroutine is offloaded to the GPU. 
+
+The thesis studies the development of material laws of biological tissues and a c++ bridge for running cuda code through fortran VUMAT. This thesis also evaluates the CPU to GPU material calculation workflow and different optimization approaches to reduce the GPU overhead. 
+
+For the final results, this thesis compares the execution times on CPU and GPU for both the whole simulation and the material laws at different nblock sizes. The execution times also include the detailed information about different parts such as transfer of memory and execution of the kernel. These results are then used to study the conditions in which the use of GPU can give us a proper performance improvement.
+
+\chapter{Background and Theoretical Foundations}
+\label{chapter:background}
+
+This chapter gives the detailed explaination about the background and theoretical foundations that are required to understand the simulation implemented in this thesis. Firstly, we have introduced different methods for the characterization of tissue. Then, we have explained the working principle of shear wave elastography and the mechanical behavior of the tissue along with the basic principles of finite element simulation. In the end, the material laws that are used to describe the biological tissue behavior are introduced.
+
+
+\section{Cancer Detection and Tissue Characterization}
+
+In order to detect cancer or categorize the tumor, several imaging methods can be used. These imaging methods provide different type of information about the tissue properties. Some methods only give information about the structure of the tissue, while other methods give information about the mechanical properties of the tissue. The selection of method depends on the type of results that are required.
+
+For this thesis, the mechanical properties of the tissues are important because the change in them can be related to some disease. In a recent research, Massey et al. studied the mechanical properties of human tumor tissues and showed that cancer can cause changes in the mechanical properties of both cells and tissues. His study has also discussed changes in properties of tissue such as stiffness, elasticity, and viscosity in cancerous tissues. These changes can provide useful information for cancer detection and tumor characterization \cite{masseyMechanicalPropertiesHuman2024}.
+
+\subsection{Ultrasound Imaging}
+
+Ultrasound imaging method uses high-frequency sound waves to create an image of internal structures of the tissues. The transducer is used to send the acoustic waves into the body and it receives the reflected waves back. As shown in the figure Fig.~\ref{fig:ultrasound-imaging-system}, the reflected waves are then used to create image of the tissue.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]
+    {figures/ultrasound_imaging_illustration.jpg}
+    \caption{Illustration of Ultrasound Imaging.
+    Source: RadiologyKey, \textit{The Physics and Technique of Ultrasound}
+    \cite{themesPhysicsTechniqueUltrasound2017}.}
+    \label{fig:ultrasound-imaging-system}
+\end{figure}
+
+This is a non invasive and relatively cheaper method for imaging. Also, it can be used in real time. So, it is beneficial in many clinical applications.
+
+The conventional ultrasound only shows difference in acoustic properties of tissues and does not give any information about the stiffness of the tissue. For this, the ultrasound is extended with elastography which uses the tissue deformation or wave propagation to get information about mechanical properties of the tissue. \cite{sigristUltrasoundElastographyReview2017}.
+
+\subsection{Elastography}
+In elastography, there are mainly two methods:
+\begin{enumerate}
+    \item Strain elastography
+    \item Shear wave elastography
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]
+{figures/Strain_elastography_vs_Shear_wave_elastography_illustration-.png}
+\caption{Ultrasound elastography techniques.}
+\label{fig}
+\end{figure}
+
+In strain elastography a mechanical force is applied on the tissue and the resulting deformation is measured. If the stiffness of tissue has changes than the deformation will be different as well. However, in shear wave elastography, a shear wave is generated in the tissue and the propagation is measured. The stiffness of the tissue is calculated based on this result \cite{gennissonUltrasoundElastographyPrinciples2013}.
+
+Ths thesis focuses only on the shear wave elastography as the simulation is used to the model the propagation of shear waves in biological tissues.
+
+\section{Shear Wave Elastography}
+
+The main idea of shear wave elastography is that its propagation depends on the type of material that it is passing through. The basic principle behind this method is that we create a short mechanical disturbance within a small region of the tissue for example using the radiation from ultrasound. This disturbance generates some local displacement and produces a shear wave. The shear wave then propagates away from the source location.
+
+This generated wave contain motion in both directions;
+\begin{enumerate}
+    \item In the direction of propagation
+    \item Perpendicular to the direction of propagation
+\end{enumerate}
+
+Out of these two, only the perpendicular motion is related to the shear wave. For the numerical simulation of this thesis, we can define the disturbance as some force or displacement that changes with position and time.
+
+After we generate the shear wave, it propagates through the tissue and its propagation depends on the mechanical properties of the tissues. For example, if we generate this wave on a simple homogeneous material, the wave will have constant velocity. 
+
+But in a real biological tissue, the material is more complex and different regions of the tissue can have different material properties. Therefore, a tumor can change the behavior of wave. When the generated wave tries to cross the boundary between region that have different material properties, it can be reflected or scattered.
+
+\subsection{Shear Wave Velocity}
+
+The velocity of shear wave depends on the shear modulus and the density of material. For a simple linear elastic isotropic material the shear wave velocity can be represented by the following equation \cite{rojekMicroMacroRelationships2019};
+
+\begin{equation}
+c_s = \sqrt{\frac{G}{\rho}},
+\end{equation}
+
+where $G$ is the shear modulus and $\rho$ is the density of material.
+
+For an isotropic linear elastic material, we can calculate the shear modulus from Young's modulus $E$ and Poisson's ratio $\nu$ as
+
+\begin{equation}
+G = \frac{E}{2(1+\nu)}.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+c_s =
+\sqrt{
+\frac{E}{2\rho(1+\nu)}
+}.
+\end{equation}
+
+For nearly incompressible tissue, where $\nu$ is close to $0.5$, so the above equation becomes\cite{GroupPhaseVelocity};
+
+\begin{equation}
+c_s \approx \sqrt{\frac{E}{3\rho}}.
+\end{equation}
+
+\section{Finite Element Method}
+
+The finite element method (FEM) is a numerical method that is widely used in computation of structural mechanics, solid mechanics, fluid mechanics, and thermodynamics. It is very important in solving the partial differential equations. This method is used to calculate the physical behavior of the system by dividing the material into a finite number of smaller parts called elements. These elements are connected through nodes. Finally, the behavior of whole system is calculated by assembling the behavior of individual elements.
+
+FEM is really helpful in the biological tissue simulation because the geometry, material properties, and boundary conditions can be defined in detail and the tools like Abaqus allow setting these properties and boundary condition directly from GUI. So, we can use it to simulate the propagation of wave in tissue models with different shapes and material properties.
+
+
+\subsection{Basic Principles of the Finite Element Method}
+
+To start with the finite element method, we need to first divide the material into a mesh as shown in the figure Fig.~\ref{fig:abaqus_mesh_cube}. The mesh consists of nodes and element. The nodes defines the positions where are unknown variables are calculated and the elements are the regions between those nodes.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/mesh.png}
+    \caption{Finite element mesh of a 3D block generated in Abaqus/CAE.}
+    \label{fig:abaqus_mesh_cube}
+\end{figure}
+
+The continuous displacement field is calculated using the nodal displacements. It can be written as,
+
+\begin{equation}
+\mathbf{u}(\mathbf{x})
+=
+\mathbf{N}(\mathbf{x})\mathbf{u}_e,
+\end{equation}
+
+where $\mathbf{N}$ contains the shape functions and $\mathbf{u}_e$ contains the displacement values at the element nodes.
+
+There is no fixed element size. But the computational cost and the accuracy required should be considered when creating a mesh, because the quality of finite element result partially depends on the mesh size. A mesh with smaller elements is more accurate but since it increases the number of unknowns, it is computationally very expensive. A good mesh follows some basic rules \cite{FiniteElementMethod}.
+
+\begin{enumerate}
+    \item Neighboring elements should share their vertices.
+    \item Very large angles and big differences in element size should be avoided.
+    \item Areas with large changes in displacement should have a finer mesh, while areas with small changes can use a larger element mesh.
+    \item For wave propagation, the element size must be smaller than the wavelength. Otherwise there can be numerical errors.
+\end{enumerate}
+
+When the element equations have been calculated, the contributions from all the elements are combined to create the global finite element system.
+
+\subsection{Material Law Calculations and the Main Solver}
+
+During the finite element simulation, a load or disturbance is applied to the material which changes the displacement of the nodes. This change in displacement is used to approximate the strain inside the elements. The strain is calculated at the integration points within each element. One element in mesh can have multiple integration points.
+
+The material laws define how the material will behave when some load or deformation is applied. It uses the previous stress, applied strain and the material specific properties to calculated the new stress. In case of Viscoelastic material, the new stress also depends on the previous deformation history \cite{winemanNonlinearViscoelasticSolids2009}. In Abaqus, these material laws are defined in VUMAT user subroutines when a user defined material model is required \cite{VUMAT}.
+
+The material laws calculation of one element does not depend any other element in the mesh. This is because the calculation at one element requires only the local strain increment, material properties and the previous stress of the same element. We do not need the stress of neighboring elements which make the calculation independent and an ideal candidate for parallel processing.
+
+However, this independence applies to the local material law calculations and not to the complete finite element simulation. Once the new stress is calculated at each material point, the main solver uses it to compute the internal forces produced by the elements which are then combined at the nodes. Since the neighboring elements can share the same nodes, the main solver has to process them all at once.
+
+For this thesis, we have moved this material calculation part of FE simulation from CPU to GPU. However, the main solver is still the same default solver of Abaqus/Explicit.
+
+% \subsection{Element Equations}
+% The equations showing mechanical behavior of the finite element can be obtained from the governing equations of mechanics. For a dynamic problem, the solver calculates the motion based on the forces acting on the nodes. The dynamic equilibrium equation can be written in matrix form as
+
+% \begin{equation}
+% [\mathbf{k}]\{\mathbf{q}\}
+% +
+% [\mathbf{m}]\{\ddot{\mathbf{q}}\}
+% =
+% \{\mathbf{Q}(t)\}
+% \label{eq:finite_element}
+% \end{equation}
+% where $[\mathbf{k}]$ is the stiffness matrix, $\{\mathbf{q}\}$ is the displacement vector, $[\mathbf{m}]$ is the mass matrix, $\{\ddot{\mathbf{q}}\}$ is the acceleration vector, and $\{\mathbf{Q}\}$ is the force vector at nodes.
+
+\subsection{Boundary Conditions}
+
+After the mesh is created, we also need to set the boundary conditions. These conditions define how the material model is allowed to move and interact with the surroundings. The boundary conditions are applied to the nodes and the displacement can be fixed in one or more directions. For example, if we want to keep a boundary fixed, we can set it's displace to zero. These boundary condition are quite important because they have impact on wave propagation and material deformation.
+
+Especially for a shear wave simulation, we need to select the boundary conditions carefully because unwanted reflections from the boundaries can affect the wave propagation.
+
+\subsection{Loading and External Forces}
+
+After setting the boundary conditions, we apply some external load to the model. Depending on the problem, this load can be either pressure, displacement or excitation. The applied load produces some motion or displacement based on the boundary conditions.
+
+In case of shear waves, an excitation is applied to a small region that generates the waves in the tissue model. As a result of this wave, a displacement propagates through the material and we calculate the response of material at every time step.
+
+\subsection{Time Integration}
+
+The wave propagation through biological tissue is a dynamic problem and for dynamic problems, the simulation equations must be calculated at different time steps and for each time step, the displacement, stress and velocity of the nodes are calculated. During the simulation, the resulting values or previous step are used to calculate the unknowns in the next step.
+
+For wave propagation, we need to choose the time step carefully. Because selecting a very large time step may introduce some numerical errors or inconsistent solution. However, even though a too small time step is good for accurate results, it can be computationally expensive. So, we need to select the time step that fulfills our need while keeping the computation time reasonable.
+
+\section{Abaqus/Explicit and VUMAT}
+
+In this thesis, we are using Abaqus for simulation of shear wave propagation through tissue. Abaqus is a FE simulation tool that provides various builtin material models for simulations of different physical problems.
+
+In addition to the builtin material models, Abaqus allows users to define their own material models though user subroutines. This is very helpful when we need to implement some custom material behavior. For example, implementing the mechanical behavior that is not supported by the default Abaqus material model. In this thesis, the VUMAT subroutine is used to define material behavior of biological tissue. The following sections discuss the role of Abaqus/Explicit, the VUMAT subroutine and the Voigt Notation.
+
+
+\subsection{Abaqus/Explicit for Dynamic Finite Element Simulation}
+
+Abaqus/Explicit for Dynamic Finite Element Simulation is a analysis process that is used for dynamic problems where the response of material changes over time. As the shear wave propagation is a dynamic problem, we need to calculate the response from tissue over time. Abaqus/Explicit provides this in a time integration method, where the response is calculated through a series of small time increments. Although each time increment is computationally inexpensive, but the whole simulation can require a large number of increments. Each increment uses the values from previous increment to calculate the new velocity and displacement. The calculation is repeated in time increments until it reaches the defined simulation time.
+
+The selection of time increment is one of the most important part of Abaqus/Explicit. The integration method is stable only when the time increments are smaller than a certain limit. This limit depends on the material properties and size of elements. Due to this, a mesh with small elements requires more time increments.
+
+\subsection{User-Defined Material Behavior with VUMAT}
+
+Abaqus provides a way for users to define material models, that are not available in the Abaqus's standard material definition, via VUMAT subroutine. Since we need to make VUMAT calculations for each material point, abaqus uses a block-based format and creates blocks of these material points. Each block is of size 'nblock' and the subroutine is called for each block instead of individual material point. Also the input and output arrays are arranged in a way to include all the data for all material point of the block.
+
+For example the array \texttt{stressOld} contains the stresses at the beginning of the current increment and the array \texttt{strainInc} contains the strain increments.
+
+The materials properties defined in abaqus (such as density of material) are passed through \texttt{props} array. In our case of viscoelastic material, this array contains coefficients of Prony series.
+
+During each call, abaqus provides stress information, state variables from previous increments and material properties to the VUMAT. The VUMAT subroutine uses these values to calculate the \texttt{stressNew} and state variables and sends the updated information back to abaqus. Usually a loop from 1 to 'nblock' is used to perform these calculation for each material point in block.
+
+For this thesis, the value of nblock is quite important as it defines the number of element processed in each VUMAT call. This does not represents the total number of element in a mesh rather the number of elements processed together in a single block. The nblock can be less the or equal to the total number of elements. By default, abaqus sets this value based on the CPU architecture and cache.
+
+\subsection{Stress and Strain Components in Voigt Notation}
+
+In the FE simulations, the stress and strain are represented as tensors in matrix. The stress matrix contains three normal stress elements and six shear stress elements. In a similar way, the strain matrix consists of three normal strain elements and six shear stain elements. Since these matrices are symmetric, we only need a total of six elements to represent them rather than nine.
+
+We can write the matrix form for stress and strain as following;
+
+\begin{equation}
+\boldsymbol{\sigma} =
+\begin{bmatrix}
+\sigma_{11} & \sigma_{12} & \sigma_{13} \\
+\sigma_{12} & \sigma_{22} & \sigma_{23} \\
+\sigma_{13} & \sigma_{23} & \sigma_{33}
+\end{bmatrix},
+\qquad
+\boldsymbol{\varepsilon} =
+\begin{bmatrix}
+\varepsilon_{11} & \varepsilon_{12} & \varepsilon_{13} \\
+\varepsilon_{12} & \varepsilon_{22} & \varepsilon_{23} \\
+\varepsilon_{13} & \varepsilon_{23} & \varepsilon_{33}
+\end{bmatrix}.
+\end{equation}
+
+In the above matrices, the diagonals represent the normal stress and strain element while non diagonal entries represent the shear elements. As they are symmetric matrix the corresponding non diagonal elements such as  $\sigma_{12} and \sigma_{21}$ are equal.
+
+Abaqus uses Voigt notation in VUMAT subroutine to store stress and strain. For this, the values are stored in a one dimensional array of size six instead of full $3 \times 3$ matrices. This makes material calculations easy and reduces some computational and memory cost. However, the order of elements is important inside the one-dimensional array. 
+
+Abaqus stores the stress elements as follows:
+
+\begin{equation}
+\boldsymbol{\sigma}_V =
+\begin{bmatrix}
+\sigma_{11} &
+\sigma_{22} &
+\sigma_{33} &
+\sigma_{12} &
+\sigma_{23} &
+\sigma_{31}
+\end{bmatrix}^{T}.
+\end{equation}
+
+And the strain elements follow the same order:
+
+\begin{equation}
+\boldsymbol{\varepsilon}_V =
+\begin{bmatrix}
+\varepsilon_{11} &
+\varepsilon_{22} &
+\varepsilon_{33} &
+\varepsilon_{12} &
+\varepsilon_{23} &
+\varepsilon_{31}
+\end{bmatrix}^{T}.
+\end{equation}
+
+Table~\ref{tab:vumat_voigt_mapping} shows the relationship between
+the positions in the tensor matrices and the corresponding entries
+in the VUMAT arrays.
+
+\begin{table}[htbp]
+\centering
+\caption{Mapping between tensor components and VUMAT array positions
+for three-dimensional elements.}
+\label{tab:vumat_voigt_mapping}
+\begin{tabular}{c c c}
+\hline
+VUMAT array index & Component & Matrix position(s) \\
+\hline
+1 & $\sigma_{11}$, $\varepsilon_{11}$ & $(1,1)$ \\
+2 & $\sigma_{22}$, $\varepsilon_{22}$ & $(2,2)$ \\
+3 & $\sigma_{33}$, $\varepsilon_{33}$ & $(3,3)$ \\
+4 & $\sigma_{12}$, $\varepsilon_{12}$ & $(1,2)$ and $(2,1)$ \\
+5 & $\sigma_{23}$, $\varepsilon_{23}$ & $(2,3)$ and $(3,2)$ \\
+6 & $\sigma_{31}$, $\varepsilon_{31}$ & $(3,1)$ and $(1,3)$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Here, the first three components represent the normal components in
+the three spatial directions. The remaining three components represent
+the shear components in the $1$--$2$, $2$--$3$, and $3$--$1$ planes,
+respectively. Since the tensors are symmetric,
+$\sigma_{31} = \sigma_{13}$ and
+$\varepsilon_{31} = \varepsilon_{13}$
+\cite{abaqusVUMAT2025}.
+
+An important difference between VUMAT and some other material
+interfaces is the representation of shear strain. VUMAT uses tensor
+shear strain components instead of engineering shear strain components.
+The relationship between them is
+
+\begin{equation}
+\gamma_{ij} = 2\varepsilon_{ij},
+\end{equation}
+
+where $\gamma_{ij}$ is the engineering shear strain and
+$\varepsilon_{ij}$ is the tensor shear strain. Therefore, the shear
+strain values passed to VUMAT must be interpreted correctly when
+implementing the material equations \cite{abaqusVUMAT2025}.
+
+This representation is important for the implementation in this thesis
+because the material calculation uses stress, strain increments, and
+state variables at each material point. The components must be read
+and updated in the correct order so that the calculated stress values
+correspond to the correct directions. The same component ordering
+must also be maintained when transferring the material data between
+the Fortran VUMAT and the CUDA implementation.
+
+
+\subsection{GPU Acceleration Constraints and the Scope of Offloading}
+
+GPU acceleration can be used to perform suitable calculations in parallel. However, the availability of GPU acceleration in a simulation software does not mean that every part of the simulation, including user-defined material calculations, is automatically executed on the GPU. According to the Abaqus execution documentation, the \texttt{gpus} execution parameter is used for GPU acceleration of the direct solver in Abaqus/Standard. This is different from running a custom material calculation inside a VUMAT on the GPU \cite{abaqusExecution2025}.
+
+For this reason, this thesis uses a different approach to GPU acceleration. The main finite element solver remains the default solver of Abaqus/Explicit, while the selected material calculations are implemented in CUDA. The original Fortran VUMAT is connected to the CUDA implementation through a C++ interface. In this way, Abaqus continues to control the finite element simulation, but the material calculation is performed on the GPU when the CUDA implementation is called.
+
+In this approach, the input data required by the material calculation must be transferred from the CPU to the GPU. After the CUDA kernel has completed the calculation, the resulting values must be transferred back so that the VUMAT can return the updated material response to Abaqus. These additional operations introduce overhead in the GPU implementation. If the amount of material calculation in one call is small, the additional overhead can reduce or remove the performance benefit obtained from parallel execution.
+
+Therefore, the aim of this implementation is not to replace the complete Abaqus/Explicit solver with a GPU solver. Instead, it is to investigate whether moving the material calculations to the GPU can improve the overall performance of the simulation. The influence of the \texttt{nblock} size, GPU calculation time, data-transfer time, and total simulation runtime is studied in the following chapters.
+
+\section{Related Work}
+\subsection{Finite Element Simulation of Shear-Wave Propagation}
+\subsection{GPU Acceleration of Finite Element and Material Calculations}
+\subsection{Research Gap and Positioning of This Thesis}
+
+
+\chapter{Methodology}
+
+\section{Overview of the Research Approach}
+\section{Simulation Problem and Scope}
+\section{CPU Baseline and GPU-Offloading Approach}
+\subsection{CPU-Based Reference Implementation}
+\subsection{GPU-Based Material Calculation}
+\subsection{Data Flow Between Abaqus, Fortran, C++, and CUDA}
+
+\section{Experimental Design and Performance Metrics}
+\subsection{Selection of \texttt{nblock} Configurations}
+\subsection{Runtime and Data-Transfer Measurements}
+
+\section{Validation Approach}
+
+
+\chapter{Implementation and Experimental Setup}
+
+\section{Hardware and Software Environment}
+\subsection{Hardware Configuration}
+\subsection{Software, Compiler, and CUDA Versions}
+\subsection{Abaqus Execution Configuration}
+
+\section{CPU-Based VUMAT Implementation}
+\subsection{Fortran Material-Calculation Implementation}
+\subsection{Material State Variables and Data Layout}
+
+\section{GPU-Based Material-Calculation Implementation}
+\subsection{Fortran-to-C++ Interface}
+\subsection{CUDA Kernel Implementation}
+\subsection{CPU-to-GPU and GPU-to-CPU Data Transfers}
+\subsection{Memory Management and GPU Optimizations}
+
+\section{Abaqus Simulation Configuration}
+\subsection{Geometry and Finite Element Mesh}
+\subsection{Material Parameters and Prony-Series Coefficients}
+\subsection{Loading, Boundary Conditions, and Simulation Time}
+
+\section{Benchmark Execution and Timing Collection}
+
+
+\chapter{Validation and Results}
+
+\section{Validation of Material-Calculation Results}
+\section{CPU and GPU Material-Calculation Performance}
+\section{GPU Kernel Execution and Data-Transfer Times}
+\section{Effect of \texttt{nblock} Size on Performance}
+\section{Total Abaqus Simulation Runtime}
+
+
+\chapter{Discussion}
+
+\section{Interpretation of Material-Calculation Performance}
+\section{Impact of GPU Execution and Data-Transfer Overhead}
+\section{Effect of \texttt{nblock} Size on CPU and GPU Performance}
+\section{Impact on Overall Simulation Runtime}
+\section{Implications for Large-Scale Synthetic SWE Data Generation}
+\section{Limitations and Threats to Validity}
+
+
+\chapter{Conclusion and Future Work}
+
+\section{Summary of Findings and Answers to the Research Questions}
+\section{Future Work}
