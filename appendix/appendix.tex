@@ -1,0 +1,229 @@
+\chapter{Appendix: Implementation Details}
+\label{app:implementation}
+
+
+\section{CPU VUMAT implementation}
+\label{app:cpu-vumat}
+
+\lstinputlisting[
+    language={[90]Fortran},
+    caption={CPU VUMAT implementation used as the baseline reference.},
+    label={lst:cpu-vumat}
+]{appendix/VUMAT_cpu.f90}
+
+\section{GPU VUMAT implementation}
+\label{app:gpu-vumat}
+
+\lstinputlisting[
+    language={[90]Fortran},
+    caption={Fortran wrapper that launches the GPU material update through the CUDA bridge.},
+    label={lst:gpu-vumat}
+]{appendix/VUMAT_gpu.f90}
+
+\section{CUDA material kernel}
+\label{app:cuda-kernel}
+
+\lstinputlisting[
+    language=C++,
+    caption={CUDA implementation of the viscoelastic material model.},
+    label={lst:cuda-kernel}
+]{appendix/gpu_viscoelastic_material.cu}
+
+\section{Detailed Results for Unoptimized GPU Runs}
+\label{app:unoptimized-gpu-results}
+
+The unoptimized GPU implementation was executed once for each nblock configuration. During these experiments, the execution time of different operations was measured separately.
+
+The measurements include device memory allocation, host-to-device transfers, kernel launch-to-completion, device-to-host transfers, device memory deallocation and other host-side operations.
+
+The cumulative timing results are summarized in Table~\ref{tab:unoptimized-gpu-timing}.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lrrrrrrr}
+\hline
+nblock &
+Allocation (s) &
+H2D (s) &
+Kernel (s) &
+D2H (s) &
+Deallocation (s) &
+Other host (s) &
+Total (s) \\
+\hline
+144  & 495.156 & 213.526 & 109.258 & 154.827 & 417.820 & 15.908 & 1406.495 \\
+512  & 130.494 & 80.827  & 39.308  & 62.580  & 110.693 & 4.796  & 428.700 \\
+1024 & 66.828  & 56.888  & 19.911  & 43.118  & 56.103  & 2.636  & 245.484 \\
+2048 & 34.734  & 44.757  & 10.122  & 34.602  & 28.542  & 1.576  & 154.334 \\
+\hline
+\end{tabular}
+}
+\caption{Detailed cumulative timing results from the unoptimized GPU implementation.}
+\label{tab:unoptimized-gpu-timing}
+\end{table}
+
+The average execution time per VUMAT call for the different operations is shown in Table~\ref{tab:unoptimized-gpu-average}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrrrrr}
+\hline
+nblock &
+Allocation &
+H2D &
+Kernel &
+D2H &
+Deallocation &
+Other host &
+Total \\
+&
+\multicolumn{7}{c}{$\mu$s per call} \\
+\hline
+144  & 89.057 & 38.404 & 19.651 & 27.847 & 75.147 & 2.861 & 252.967 \\
+512  & 83.223 & 51.548 & 25.069 & 39.911 & 70.595 & 3.059 & 273.405 \\
+1024 & 85.240 & 72.561 & 25.397 & 54.998 & 71.560 & 3.362 & 313.118 \\
+2048 & 88.607 & 114.177 & 25.822 & 88.271 & 72.810 & 4.021 & 393.708 \\
+\hline
+\end{tabular}
+\caption{Average execution time per VUMAT call for the unoptimized GPU implementation.}
+\label{tab:unoptimized-gpu-average}
+\end{table}
+
+The total time in these tables represents the cumulative execution time measured inside the C++ GPU function. It can differ slightly from the total GPU VUMAT time reported by the Fortran wrapper because the two measurements cover different parts of the execution.
+
+The total GPU VUMAT times reported by the Fortran wrapper were 1420.697, 432.529, 247.299 and 155.134 seconds for nblock sizes of 144, 512, 1024 and 2048, respectively.
+
+\section{Individual Results for Optimized GPU Runs}
+\label{app:optimized-gpu-results}
+
+The optimized GPU implementation was executed three times for each nblock configuration. The following table contains the individual results from these runs.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{r r r r r r r r r}
+\hline
+nblock & Job ID & Run & VUMAT total (s) & H2D (s) & D2H (s) & Device allocation (s) & Pinned allocation (s) & Wall-clock (s) \\
+\hline
+144  & 6099 & 1 & 240.526348 & 64.059519 & 38.837538 & 0.318843 & 0.000997 & 852 \\
+144  & 6142 & 2 & 245.696797 & 66.970674 & 39.328214 & 0.329351 & 0.001011 & 854 \\
+144  & 6145 & 3 & 245.888472 & 67.238255 & 38.944674 & 0.318673 & 0.000992 & 861 \\
+\hline
+512  & 6100 & 1 & 113.470259 & 28.404169 & 19.891552 & 0.324620 & 0.000998 & 816 \\
+512  & 6139 & 2 & 114.311685 & 28.424769 & 20.001049 & 0.313166 & 0.001059 & 811 \\
+512  & 6140 & 3 & 114.194707 & 28.451196 & 20.007587 & 0.314271 & 0.001021 & 813 \\
+\hline
+1024 & 6101 & 1 & 80.039215 & 21.139424 & 14.914879 & 0.315335 & 0.001089 & 803 \\
+1024 & 6137 & 2 & 78.951011 & 20.539832 & 14.653429 & 0.322855 & 0.001026 & 800 \\
+1024 & 6138 & 3 & 80.327681 & 21.267073 & 14.791407 & 0.326013 & 0.001036 & 806 \\
+\hline
+2048 & 6105 & 1 & 63.292761 & 17.668292 & 12.349933 & 0.320512 & 0.000995 & 973 \\
+2048 & 6135 & 2 & 63.273864 & 17.720495 & 12.332026 & 0.321390 & 0.001051 & 971 \\
+2048 & 6136 & 3 & 63.302958 & 17.710268 & 12.349603 & 0.323163 & 0.001037 & 972 \\
+\hline
+\end{tabular}
+}
+\caption{Individual timing results from the optimized GPU experiments.}
+\label{tab:optimized-gpu-individual}
+\end{table}
+
+
+\section{Detailed Results for CPU Runs}
+\label{app:cpu-results}
+
+The CPU implementation was executed three times for each nblock configuration. 
+The individual results are presented below. The measurements include the 
+execution time of the CPU material update function and the total Abaqus 
+simulation runtime.
+
+\subsection{CPU VUMAT Execution Times}
+
+The first table shows the cumulative execution time measured inside the 
+\texttt{ViscoelasticMaterialCPU} function. It also includes the number of 
+VUMAT calls and the average execution time per call.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{r r r r r}
+\hline
+nblock &
+Job ID &
+VUMAT Calls &
+Total Time (s) &
+Average per Call ($\mu$s) \\
+\hline
+144  & 5655 & 5,560,000 & 72.974085 & 13.125 \\
+144  & 6162 & 5,560,000 & 72.427981 & 13.027 \\
+144  & 6163 & 5,560,000 & 71.913684 & 12.934 \\
+\hline
+512  & 6030 & 1,568,000 & 69.730882 & 44.471 \\
+512  & 6165 & 1,568,000 & 69.725015 & 44.467 \\
+512  & 6166 & 1,568,000 & 69.615145 & 44.397 \\
+\hline
+1024 & 6031 & 784,000 & 67.857844 & 86.553 \\
+1024 & 6168 & 784,000 & 69.425863 & 88.553 \\
+1024 & 6169 & 784,000 & 68.060614 & 86.812 \\
+\hline
+2048 & 6033 & 392,000 & 97.205610 & 247.973 \\
+2048 & 6170 & 392,000 & 96.941449 & 247.300 \\
+2048 & 6171 & 392,000 & 95.974053 & 244.832 \\
+\hline
+\end{tabular}
+}
+\caption{Individual CPU VUMAT execution times for all nblock configurations.}
+\label{tab:cpu-vumat-timing}
+\end{table}
+
+\subsection{Total Abaqus Simulation Runtime}
+
+The complete simulation runtime was also recorded for each experiment 
+using the Abaqus/Explicit executable time summary. The following table 
+shows the user time, system time, initialization time, main execution 
+time and total wall-clock time.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{r r r r r r r}
+\hline
+nblock &
+Job ID &
+User (s) &
+System (s) &
+Init (s) &
+Main (s) &
+Wall-clock (s) \\
+\hline
+144  & 5655 & 398.36 & 28.420 & 11 & 626 & 637 \\
+144  & 6162 & 399.43 & 27.780 & 13 & 652 & 665 \\
+144  & 6163 & 394.77 & 27.530 & 12 & 646 & 658 \\
+\hline
+512  & 6030 & 516.24 & 13.180 & 11 & 706 & 717 \\
+512  & 6165 & 516.02 & 12.610 & 13 & 753 & 766 \\
+512  & 6166 & 514.99 & 11.830 & 13 & 751 & 764 \\
+\hline
+1024 & 6031 & 540.68 & 11.230 & 12 & 746 & 758 \\
+1024 & 6168 & 541.82 & 9.520  & 14 & 775 & 789 \\
+1024 & 6169 & 542.05 & 9.600  & 13 & 774 & 787 \\
+\hline
+2048 & 6033 & 760.02 & 9.470  & 11 & 951 & 962 \\
+2048 & 6170 & 760.28 & 7.900  & 13 & 991 & 1004 \\
+2048 & 6171 & 761.45 & 7.910  & 13 & 993 & 1006 \\
+\hline
+\end{tabular}
+}
+\caption{Individual Abaqus/Explicit runtime measurements for all CPU runs.}
+\label{tab:cpu-abaqus-runtime}
+\end{table}
+
+The VUMAT execution times represent the cumulative time measured inside 
+the CPU material update function. The wall-clock times represent the 
+complete Abaqus simulation runtime, including initialization and other 
+solver operations. Therefore, these measurements cover different parts 
+of the execution and should be considered separately.

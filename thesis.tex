@@ -1,3 +1,4 @@
+% !TeX root = thesis.tex
 \documentclass[a4paper]{scrbook}
 
 \usepackage[utf8]{inputenc}
@@ -11,6 +12,18 @@
 \usepackage{fancyhdr}
 \usepackage{float}
 \usepackage{amsmath}
+\usepackage{listings}
+\lstset{
+    literate={_}{{\_}}1,
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    showstringspaces=false,
+    columns=fullflexible,
+    keepspaces=true
+}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Replace these values
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -57,9 +70,9 @@
 
 This thesis is about GPU acceleration for shear wave simulation in biological tissue with Abaqus. This simulation will be used to generate input training data for AI to detect cancer. Since Abaqus by default does not support the simulation run for explicit material on GPU, we used a different method to offload a part of this simulation to GPU. The main idea is to move the material calculation from CPU to GPU by using CUDA. This can be useful because a large number of simulations can be required for generating data for AI models.
 
-For this work, a Fortran VUMAT was first used as the CPU version baseline. After that, a CUDA version is connected with the VUMAT through a C++ bridge. For the optimization of gpu calculations, different optimization techniques were used, for example we have used pinned memory. Even with these optimizations, the GPU version is still slower than the CPU version mainly because the problem is too small for the GPU as Abaqus uses default 144 nblock sizes. To further improve the GPU performance, we tested different nblock sizes.
+For this work, a Fortran VUMAT was first used as the CPU version baseline. After that, a CUDA version is connected with the VUMAT through a C++ bridge. For the optimization of gpu calculations, different optimization techniques were used, for example we have used persistent memory. Even with these optimizations, the GPU version is still slower than the CPU version mainly because the problem is too small for the GPU as Abaqus uses default 144 nblock sizes. To further improve the GPU performance, we tested different nblock sizes.
 
-The results show the even though the GPU calculation becomes faster when we increase the nblock size, the increment is not significant and most of the calculation (the main solver) is still done on CPU. Also, since increasing the nblock size increase the size of arrays, due to which cpu cache overflows and the overall performance of CPU decreases.
+The results show the even though the GPU calculation becomes faster when we increase the nblock size, the increment is not significant and most of the calculation (the main solver) is still done on CPU. Also, increasing the nblock size increases the size of the arrays, which can exceed the CPU cache capacity and reduce overall CPU performance.
 
 \tableofcontents
 
@@ -68,6 +81,9 @@ The results show the even though the GPU calculation becomes faster when we incr
 \pagenumbering{arabic}
 
 \input{main}
+
+\appendix
+\input{appendix/appendix}
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

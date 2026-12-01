@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cuda-transfer" name="CPU-GPU data transfer">
+    <mxGraphModel dx="1030" dy="562" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cpu" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=13;" value="CPU (host)" vertex="1">
+          <mxGeometry height="420" width="320" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="cpu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="Abaqus input arrays" vertex="1">
+          <mxGeometry height="50" width="260" x="30" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="cpu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="Abaqus output arrays" vertex="1">
+          <mxGeometry height="50" width="260" x="30" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="gpu" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=13;" value="GPU (device)" vertex="1">
+          <mxGeometry height="420" width="320" x="640" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="g1" parent="gpu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="Device input buffer" vertex="1">
+          <mxGeometry height="50" width="260" x="30" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" parent="gpu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;" value="(2) Execute CUDA kernel" vertex="1">
+          <mxGeometry height="60" width="260" x="30" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="g3" parent="gpu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="Device output buffer" vertex="1">
+          <mxGeometry height="50" width="260" x="30" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="c2" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontColor=#000000;" target="g1" value="(1) Transfer input buffer&lt;br&gt;CPU → GPU">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3a" edge="1" parent="1" source="g1" style="endArrow=block;html=1;strokeColor=#000000;" target="g2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3b" edge="1" parent="1" source="g2" style="endArrow=block;html=1;strokeColor=#000000;" target="g3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="g3" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontColor=#000000;" target="c3" value="(3) Transfer output buffer&lt;br&gt;GPU → CPU">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

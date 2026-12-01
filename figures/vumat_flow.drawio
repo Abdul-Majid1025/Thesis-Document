@@ -1,0 +1,45 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="vumat-simple" name="VUMAT data flow">
+    <mxGraphModel dx="1000" dy="500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="abq" value="Abaqus/Explicit" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="260" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="abq1" value="Material points are grouped into blocks&lt;br&gt;(block size = nblock ≤ maxblk)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="abq">
+          <mxGeometry x="20" y="50" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="abq2" value="Receives updated stresses&lt;br&gt;and state variables" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="abq">
+          <mxGeometry x="20" y="150" width="220" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="vum" value="VUMAT subroutine" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="580" y="60" width="260" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="vum1" value="Loop over material points&lt;br&gt;i = 1 … nblock" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="vum">
+          <mxGeometry x="20" y="50" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="vum2" value="Viscoelastic update (Prony series):&lt;br&gt;compute stressNew(i), stateNew(i)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="vum">
+          <mxGeometry x="20" y="150" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="vumE" style="endArrow=block;html=1;strokeColor=#000000;" edge="1" parent="vum" source="vum1" target="vum2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="in" value="Input (per block)&lt;br&gt;stressOld, strainInc,&lt;br&gt;stateOld, props" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontColor=#000000;verticalAlign=bottom;labelPosition=center;verticalLabelPosition=top;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="110" as="sourcePoint"/>
+            <mxPoint x="580" y="110" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="out" value="Output (per block)&lt;br&gt;stressNew, stateNew" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontColor=#000000;verticalAlign=top;labelPosition=center;verticalLabelPosition=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580" y="240" as="sourcePoint"/>
+            <mxPoint x="300" y="240" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

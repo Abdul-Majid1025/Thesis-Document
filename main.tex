@@ -6,7 +6,7 @@ However, the mechanical properties and behavior of the tissue can also help in p
 
 For measuring these mechanical properties, different ultrasound based methods such as compression or shear wave elastography can be used. In this thesis, we have focused on the shear wave elastography method. In this method, the shear wave is propagated to measure the stiffness of the biological tissue. The speed of this shear wave propagating through the tissue is related to the mechanical properties of that tissue\cite{taljanovicShearWaveElastographyBasic2017}. Hence, it helps in detecting the abnormalities.
 
-Using this information, we can create a dataset for AI training that can help in detection of cancer. In recent years, there are several examples of numerical simulation and AI being used together for medical image research. For generation of training data set, we can make use of Finite Element Simulation for the propagation of shear wave through biological tissue as the real medical data can be difficult to collect in large quantities especially due to the data-protection requirements and consent. It can also contain variations in patient anatomy and imaging conditions. Using the finite element simulation we can control the properties of the tissues and generate synthetic data for various tissue conditions.
+Using this information, we can create a dataset for AI training that can help in detection of cancer. In recent years, there are several examples of numerical simulation and AI being used together for medical image research. For generation of training data set, we can make use of Finite Element Simulation for the propagation of shear wave through biological tissue as the real medical data can be difficult to collect in large quantities especially due limited number of patients and consent required for collecting this data. It can also contain variations in patient anatomy and imaging conditions. Using the finite element simulation we can control the properties of the tissues and generate synthetic data for various tissue conditions.
 
 Similarly, there are several AI methods that are being researched for the analysis of data generated from ultrasound. For example, in a study the deep learning method was used for detection of breast cancer using shear wave elastography and achieved an accuracy of 93.4\%\cite{zhangDeepLearningBased2016}. There is also a recent example of work done on deep learning on shear wave elastography that reduced false-positive rates by 62.1\%\cite{caiDeepLearningModel2025}. These studies show that SWE data can be very helpful in accurate detection of tumor or cancer automatically.
 
@@ -16,27 +16,23 @@ For generation of large dataset with different variations of tissue, a lot of si
 
 The main motivation and focus of this thesis is on the need to generate thousands of simulations of shear wave propagation through biological tissue in a short time. In broader context of the project, the results from these simulation runs will be used as input training data for AI based cancer detection. As mentioned before, that simulations will be required for various tissue properties so a large number of simulation runs will be required.
 
-There are already some previous researches and studies that have used the finite element models for shear wave elastography. In one study, Palmeri et al. presented Guidelines for Finite Element Modeling of Acoustic Radiation Force-Induced Shear Wave Propagation in Tissue-Mimicking Media\cite{palmeriGuidelinesFiniteElement2017a}. Other studies have also used finite element models to study the effect of material properties, viscoelasticity, and other parameters on shear wave propagation\cite{qiangModelingTransverselyIsotropic2015}. In case of complex material models, these simulations can become computationally expensive.
+Previous research studies have already used the finite element models for shear wave elastography. In one study, Palmeri et al. presented Guidelines for Finite Element Modeling of Acoustic Radiation Force-Induced Shear Wave Propagation in Tissue-Mimicking Media\cite{palmeriGuidelinesFiniteElement2017a}. Other studies have also used finite element models to study the effect of material properties, viscoelasticity, and other parameters on shear wave propagation\cite{qiangModelingTransverselyIsotropic2015}. In case of complex material models, these simulations can become computationally expensive.
 
-To reduce this computations cost and to make the simulation run faster, one possible way is the use of GPUs. Since GPUs can handle a lot of operations in parallel, it can be helpful in FE simulations as we can calculate material laws for each element in parallel. So, the main goal of this thesis is to study whether we can benefit from the use of the GPU in Abaqus or does it introduces some additional overhead. For this implementation, we will not be offloading the complete FE solver. Rather just the material laws computations will be offloaded to the GPU in the VUMAT user subroutine of Abaqus.
+To reduce this computations cost and to make the simulation run faster, one possible way is the use of GPUs. Since GPUs can handle a lot of operations in parallel, it can be helpful in FE simulations as we can calculate material laws for each element in parallel. So, the main goal of this thesis is to study whether using the GPU in Abaqus improves the performance or introduces additional overhead. For this implementation, we will not be offloading the complete simulation to GPU. Rather just the material laws computations will be offloaded to the GPU in the VUMAT user subroutine of Abaqus.
 
 \section{MedFE-AI Research Project}
 
 This thesis is a small part of a bigger MedFE-AI research project. The main focus of this project is on the finite element simulation and AI training for cancer detection. One part of the project is to create synthetic data from FE simulation and the next part uses that data to train AI. This project proposes the use of Abaqus/Explicit for the simulation of shear wave propagation in a biological tissue. Since the Abaqus/Explicit by default does not support the simulation run on GPU, the material calculation in VUMAT was identified as a bottleneck in the performance of this simulation that can be offloaded and optimized. 
 
-The general workflow of this whole project can be described as follows
+The general workflow of this whole project can be described as in the figure Fig.~\ref{fig:project_workflow}
 
-\begin{equation}
-\text{Tissue model}
-\rightarrow
-\text{FE simulation}
-\rightarrow
-\text{Synthetic SWE data}
-\rightarrow
-\text{AI model}
-\rightarrow
-\text{Tumor detection}.
-\end{equation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/project_workflow.png}
+    \caption{General Workflow of MedFE-AI Project}
+    \label{fig:project_workflow}
+\end{figure}
 
 This thesis focuses on the FE simulation part of this workflow and aims to study whether the use of GPUs can reduce the time taken in material calculations to support generation of large simulation datasets.
 
@@ -45,7 +41,7 @@ This thesis focuses on the FE simulation part of this workflow and aims to study
 In this FE simulation, Abaqus/Explicit is used to propagate the shear waves in biological tissue. The material laws for tissue are implemented in the VUMAT user subroutine. 
 % During the simulation, abaqus creates chunks of integration points of size 'nblock' and then sends the chunk to the VUMAT. The VUMAT then performs the material calculations and returns the updated stress and strain for those integration points. 
 
-The default VUMAT user subroutines that is implemented in fortran, performs these material calculations on the CPU. This can be quite slow when we have a bigger mesh or material calculations become complex. 
+The default VUMAT user subroutines that is implemented in Fortran, performs these material calculations on the CPU. This can become computationally expensive when we have a finer mesh or complex material calculations. 
 
 GPUs can process these material laws in parallel to save time and resources. All the material point calculations happen independently so they are very suitable to be processed on a GPU. 
 
@@ -88,11 +84,11 @@ Based on the above mentioned objectives of this thesis, the following research q
 
 \end{enumerate}
 
-\section{Contributions of This Thesis}
+\section{Contributions of this Thesis}
 
 The main contribution of this thesis is the in-depth study of GPU acceleration of material calculations at different chunk sizes. In this study, the main Finite Element Solver stays the default one from Abaqus/Explicit. Only the VUMAT user subroutine is offloaded to the GPU. 
 
-The thesis studies the development of material laws of biological tissues and a C++ bridge for running CUDA code through fortran VUMAT. This thesis also evaluates the CPU to GPU material calculation workflow and different optimization approaches to reduce the GPU overhead. 
+The thesis studies the development of material laws of biological tissues and a C++ bridge for running CUDA code through Fortran VUMAT. This thesis also evaluates the CPU to GPU material calculation workflow and different optimization approaches to reduce the GPU overhead. 
 
 For the final results, this thesis compares the execution times on CPU and GPU for both the whole simulation and the material laws at different nblock sizes. The execution times also include the detailed information about different parts such as transfer of memory and execution of the kernel. These results are then used to study the conditions in which the use of GPU can give us a proper performance improvement.
 
@@ -141,7 +137,7 @@ In elastography, there are mainly two methods:
 \label{fig}
 \end{figure}
 
-In strain elastography a mechanical force is applied on the tissue and the resulting deformation is measured. If the stiffness of tissue has changes than the deformation will be different as well. However, in shear wave elastography, a shear wave is generated in the tissue and the propagation is measured. The stiffness of the tissue is calculated based on this result \cite{gennissonUltrasoundElastographyPrinciples2013}.
+In strain elastography a mechanical force is applied on the tissue and the resulting deformation is measured. If the stiffness of tissue has changes then the deformation will be different as well. However, in shear wave elastography, a shear wave is generated in the tissue and the propagation is measured. The stiffness of the tissue is calculated based on this result \cite{gennissonUltrasoundElastographyPrinciples2013}.
 
 This thesis focuses only on the shear wave elastography as the simulation is used to the model the propagation of shear waves in biological tissues.
 
@@ -149,11 +145,7 @@ This thesis focuses only on the shear wave elastography as the simulation is use
 
 The main idea of shear wave elastography is that its propagation depends on the type of material that it is passing through. The basic principle behind this method is that we create a short mechanical disturbance within a small region of the tissue for example using the radiation from ultrasound. This disturbance generates some local displacement and produces a shear wave. The shear wave then propagates away from the source location \cite{sarvazyanShearWaveElasticity1998, bercoffSupersonicShearImaging2004}.
 
-This generated wave contain motion in both directions;
-\begin{enumerate}
-    \item In the direction of propagation
-    \item Perpendicular to the direction of propagation
-\end{enumerate}
+In a shear wave, particle motion is perpendicular to the direction of wave propagation. For example, if the wave propagates along the x-axis, the particles move in a perpendicular direction, such as along the y-axis. This is different from a longitudinal wave, where particle motion is parallel to the direction of propagation.
 
 For the numerical simulation of this thesis, we can define the disturbance as some force or displacement that changes with position and time.
 
@@ -194,16 +186,17 @@ c_s \approx \sqrt{\frac{E}{3\rho}}.
 
 \section{Finite Element Method}
 
-The finite element method (FEM) is a numerical method that is widely used in computation of structural mechanics, solid mechanics, fluid mechanics, and thermodynamics. It is very important in solving the partial differential equations. This method is used to calculate the physical behavior of the system by dividing the material into a finite number of smaller parts called elements. These elements are connected through nodes. Finally, the behavior of whole system is calculated by assembling the behavior of individual elements.
+The finite element method (FEM) is a numerical method that is used to find approximate solutions to problems that can be described by partial differential equations (PDEs) \cite{liuEightyYearsFinite2022,zienkiewiczFiniteElementMethod2010}. It is used in different areas such as structural mechanics, fluid flow, heat transfer and biological applications \cite{liuEightyYearsFinite2022}. In this method, the material is divided into smaller parts called elements. These elements are connected through nodes. Finally, the behavior of the whole system is calculated by combining the contributions of all elements \cite{zienkiewiczFiniteElementMethod2010}.
 
-FEM is really helpful in the biological tissue simulation because the geometry, material properties, and boundary conditions can be defined in detail and the tools like Abaqus allow setting these properties and boundary condition directly from GUI. So, we can use it to simulate the propagation of wave in tissue models with different shapes and material properties.
+FEM is really helpful in the biological tissue simulation because the geometry, material properties, and boundary conditions can be defined in detail and the tools like Abaqus allow setting these properties and boundary condition directly from GUI \cite{UnderstandingAbaqusCAE}. So, we can use it to simulate the propagation of waves in tissue models with different shapes and material properties \cite{palmeriGuidelinesFiniteElement2017a}.
 
 
 \subsection{Basic Principles of the Finite Element Method}
 
-To start with the finite element method, we need to first divide the material into a mesh as shown in the figure Fig.~\ref{fig:abaqus_mesh_cube}. The mesh consists of nodes and element. The nodes defines the positions where are unknown variables are calculated and the elements are the regions between those nodes.
+To start with the finite element method, we first divide the material into a mesh, as shown in Fig.~\ref{fig:abaqus_mesh_cube}. The mesh consists of nodes and elements. The nodes define the positions where the unknown values are calculated. The elements are the smaller parts into which the material is divided \cite{zienkiewiczFiniteElementMethod2010}.
 
-\begin{figure}[htbp]
+
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{figures/mesh.png}
     \caption{Finite element mesh of a 3D block generated in Abaqus/CAE.}
@@ -220,63 +213,55 @@ The continuous displacement field is calculated using the nodal displacements. I
 
 where $\mathbf{N}$ contains the shape functions and $\mathbf{u}_e$ contains the displacement values at the element nodes.
 
-There is no fixed element size. But the computational cost and the accuracy required should be considered when creating a mesh, because the quality of finite element result partially depends on the mesh size. A mesh with smaller elements is more accurate but since it increases the number of unknowns, it is computationally very expensive. A good mesh follows some basic rules \cite{FiniteElementMethod}.
+There is no fixed element size that is suitable for every simulation. The computational cost and the required accuracy should be considered when creating a mesh. A mesh with smaller elements can give more accurate results, but it also increases the number of unknowns and the computational cost \cite{palmeriGuidelinesFiniteElement2017a}. A good mesh should follow some basic rules:
 
 \begin{enumerate}
-    \item Neighboring elements should share their vertices.
-    \item Very large angles and big differences in element size should be avoided.
-    \item Areas with large changes in displacement should have a finer mesh, while areas with small changes can use a larger element mesh.
-    \item For wave propagation, the element size must be smaller than the wavelength. Otherwise there can be numerical errors.
+    \item For shear wave simulations, the mesh should be fine enough to represent the wave propagation and the resulting displacement \cite{palmeriGuidelinesFiniteElement2017a}.
+
+    \item The mesh size should be checked by using different mesh resolutions and comparing the displacement results. If further mesh refinement does not change the results significantly, the selected mesh can be considered sufficiently fine for the simulation \cite{palmeriGuidelinesFiniteElement2017a}.
 \end{enumerate}
 
 When the element equations have been calculated, the contributions from all the elements are combined to create the global finite element system.
 
 \subsection{Material Law Calculations and the Main Solver}
 
-During the finite element simulation, a load or disturbance is applied to the material which changes the displacement of the nodes. This change in displacement is used to approximate the strain inside the elements. The strain is calculated at the integration points within each element. One element in mesh can have multiple integration points.
+During the finite element simulation, a load or disturbance is applied to the material, which changes the displacement of the nodes. This change in displacement is used to calculate the strain inside the elements. The strain is calculated at the integration points within each element. One element can have multiple integration points.
 
-The material laws define how the material will behave when some load or deformation is applied. It uses the previous stress, applied strain and the material specific properties to calculate the new stress. In case of Viscoelastic material, the new stress also depends on the previous deformation history \cite{winemanNonlinearViscoelasticSolids2009}. In Abaqus, these material laws are defined in VUMAT user subroutines when a user defined material model is required \cite{VUMAT}.
+The material laws define how the material behaves when some load or deformation is applied. They use the previous stress, applied strain increment and material-specific properties to calculate the new stress. In the case of viscoelastic material, the new stress also depends on the previous deformation history \cite{winemanNonlinearViscoelasticSolids2009}. Abaqus provides a range of built-in material models that can be used directly. However, when a custom material model is required, it can be implemented using a VUMAT user subroutine in Abaqus/Explicit \cite{VUMAT}.
 
 The material laws calculation of one element does not depend on any other element in the mesh. This is because the calculation at one element requires only the local strain increment, material properties and the previous stress of the same element. We do not need the stress of neighboring elements which make the calculation independent and an ideal candidate for parallel processing.
 
 However, this independence applies to the local material law calculations and not to the complete finite element simulation. Once the new stress is calculated at each material point, the main solver uses it to compute the internal forces produced by the elements which are then combined at the nodes. Since the neighboring elements can share the same nodes, the main solver has to process them all at once.
 
-For this thesis, we have moved this material calculation part of FE simulation from CPU to GPU. However, the main solver is still the same default solver of Abaqus/Explicit.
+For this thesis, we have moved this material calculation part of the FE simulation from the CPU to the GPU. However, the main solver is still the default solver of Abaqus/Explicit.
 
-% \subsection{Element Equations}
-% The equations showing mechanical behavior of the finite element can be obtained from the governing equations of mechanics. For a dynamic problem, the solver calculates the motion based on the forces acting on the nodes. The dynamic equilibrium equation can be written in matrix form as
-
-% \begin{equation}
-% [\mathbf{k}]\{\mathbf{q}\}
-% +
-% [\mathbf{m}]\{\ddot{\mathbf{q}}\}
-% =
-% \{\mathbf{Q}(t)\}
-% \label{eq:finite_element}
-% \end{equation}
-% where $[\mathbf{k}]$ is the stiffness matrix, $\{\mathbf{q}\}$ is the displacement vector, $[\mathbf{m}]$ is the mass matrix, $\{\ddot{\mathbf{q}}\}$ is the acceleration vector, and $\{\mathbf{Q}\}$ is the force vector at nodes.
 
 \subsection{Boundary Conditions}
 
-After the mesh is created, we also need to set the boundary conditions. These conditions define how the material model is allowed to move and interact with the surroundings. The boundary conditions are applied to the nodes and the displacement can be fixed in one or more directions. For example, if we want to keep a boundary fixed, we can set its displacement to zero. These boundary condition are quite important because they have impact on wave propagation and material deformation.
+After the mesh is created, we also need to set the boundary conditions. These conditions define how the material is allowed to move. They are applied to the nodes, and the displacement can be fixed in one or more directions. For example, if we want to keep a boundary fixed, we can set its displacement to zero. These boundary conditions are important because they affect wave propagation and material deformation.
 
-Especially for a shear wave simulation, we need to select the boundary conditions carefully because unwanted reflections from the boundaries can affect the wave propagation.
+Especially for a shear wave simulation, we need to select the boundary conditions carefully because unwanted reflections from the boundaries can affect the wave propagation. Absorbing boundary conditions can be used to reduce these reflections in the simulation \cite{palmeriGuidelinesFiniteElement2017a}.
+
 
 \subsection{Loading and External Forces}
 
-After setting the boundary conditions, we apply some external load to the model. Depending on the problem, this load can be either pressure, displacement or excitation. The applied load produces some motion or displacement based on the boundary conditions.
+After setting the boundary conditions, we apply some external load to the model. Depending on the problem, this load can be pressure, displacement or another type of excitation. The applied load produces some motion or displacement in the material.
 
-In case of shear waves, an excitation is applied to a small region that generates the waves in the tissue model. As a result of this wave, a displacement propagates through the material and we calculate the response of material at every time step.
+In the case of shear waves, an excitation is applied to a small region that generates the waves in the tissue model. As a result, a displacement propagates through the material, and we calculate the response of the material at every time step \cite{palmeriGuidelinesFiniteElement2017a}.
+
 
 \subsection{Time Integration}
 
-The wave propagation through biological tissue is a dynamic problem and for dynamic problems, the simulation equations must be calculated at different time steps and for each time step, the displacement, stress and velocity of the nodes are calculated. During the simulation, the resulting values or previous step are used to calculate the unknowns in the next step.
+The wave propagation through biological tissue is a dynamic problem. For dynamic problems, the simulation equations are calculated at different time steps. At each time step, the displacement and velocity of the nodes are updated using the values from the previous step. Abaqus/Explicit uses the central-difference method for this time integration.
 
-For wave propagation, we need to choose the time step carefully. Because selecting a very large time step may introduce some numerical errors or inconsistent solution. However, even though a too small time step is good for accurate results, it can be computationally expensive. So, we need to select the time step that fulfills our need while keeping the computation time reasonable.
+For wave propagation, we need to choose the time step carefully. Selecting a time step that is too large can make the simulation unstable or produce incorrect results. The maximum stable time step depends on the element size and material properties. However, a very small time step can also increase the computational cost because more time steps are required to complete the simulation. So, we need to select a time step that gives sufficiently accurate results while keeping the computation time reasonable.
 
 \section{Abaqus/Explicit and VUMAT}
 
-In this thesis, we are using Abaqus for simulation of shear wave propagation through tissue. Abaqus is a FE simulation tool that provides various builtin material models for simulations of different physical problems.
+In this thesis, Abaqus is used to simulate shear wave propagation through biological tissue. Abaqus is a commercial finite element analysis (FEA) software package developed by Dassault Systemes under its SIMULIA brand \cite{Abaqus2023}. According to its documentation, Abaqus has been
+used in different industries for complex engineering simulations \cite{IntroductionAbaqus}. For example, BMW adopted Abaqus for its vehicle crash worthiness simulations, while Airbus selected it as its preferred software for nonlinear FEA of aircraft structures \cite{ABAQUSSoftwareAdopted2005,AirbusSelectsDassault2007}. It provides different analysis methods, including Abaqus/Standard and Abaqus/Explicit.
+
+Abaqus/Standard is a general-purpose solver that can be used for both static and dynamic analyses. At each time step, it calculates the solution for the whole model \cite{IntroductionAbaqus}. Abaqus/Explicit uses an explicit method and is mainly used for dynamic problems, such as impact, collision and wave propagation. It is also suitable for problems with large deformations and complex contact between objects\cite{IntroductionAbaqus}.
 
 In addition to the builtin material models, Abaqus allows users to define their own material models though user subroutines. This is very helpful when we need to implement some custom material behavior. For example, implementing the mechanical behavior that is not supported by the default Abaqus material model. In this thesis, the VUMAT subroutine is used to define material behavior of biological tissue. The following sections discuss the role of Abaqus/Explicit, the VUMAT subroutine and the Voigt Notation.
 
@@ -285,7 +270,7 @@ In addition to the builtin material models, Abaqus allows users to define their 
 
 Abaqus/Explicit for Dynamic Finite Element Simulation is a analysis process that is used for dynamic problems where the response of material changes over time. As the shear wave propagation is a dynamic problem, we need to calculate the response from tissue over time. Abaqus/Explicit provides this in a time integration method, where the response is calculated through a series of small time increments. Although each time increment is computationally inexpensive, but the whole simulation can require a large number of increments. Each increment uses the values from previous increment to calculate the new velocity and displacement. The calculation is repeated in time increments until it reaches the defined simulation time \cite{ExplicitDynamicAnalysis}.
 
-The selection of time increment is one of the most important part of Abaqus/Explicit. The integration method is stable only when the time increments are smaller than a certain limit. This limit depends on the material properties and size of elements. Due to this, a mesh with small elements requires more time increments \cite{ExplicitDynamicAnalysis}.
+The selection of time increment is one of the most important part of Abaqus/Explicit. The integration method is stable only when the time increments are smaller than a certain limit. This limit depends on the material properties and size of elements. Due to this, a mesh with small elements must use small time increments \cite{ExplicitDynamicAnalysis}.
 
 \subsection{User-Defined Material Behavior with VUMAT}
 
@@ -294,15 +279,23 @@ the maximum block size. Also the input and output arrays are arranged in a way t
 
 For example the array stressOld contains the stresses at the beginning of the current increment and the array strainInc contains the strain increments \cite{VUMAT}.
 
-The materials properties defined in abaqus are passed through props array. In our case of viscoelastic material, this array contains coefficients of Prony series.
+The materials properties defined in Abaqus are passed through props array. In our case of viscoelastic material, this array contains coefficients of Prony series.
 
-During each call, abaqus provides stress information, state variables from previous increments and material properties to the VUMAT. The VUMAT subroutine uses these values to calculate the stressNew and state variables and sends the updated information back to abaqus. Usually a loop from 1 to 'nblock' is used to perform these calculation for each material point in block.
+During each call, Abaqus provides stress information, state variables from previous increments and material properties to the VUMAT. The VUMAT subroutine uses these values to calculate the stressNew and state variables and sends the updated information back to Abaqus. Usually a loop from 1 to 'nblock' is used to perform these calculation for each material point in block. The flow of VUMAT is shown in the figure Fig.~\ref{fig:vumat_flow}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/vumat_flow.png}
+    \caption{Data flow between Abaqus/Explicit and the VUMAT subroutine.}
+    \label{fig:vumat_flow}
+\end{figure}
 
 For this thesis, the value of nblock is quite important as it defines the number of material points processed in each VUMAT call. This does not represents the total number of element in a mesh (as a single element can have multiple material integration points) rather the number of material points processed together in a single block. The nblock can be less the or equal to the total number of material points. By default, Abaqus sets this value based on the CPU architecture and cache.
 
 \subsection{Stress and Strain in Voigt Notation}
 
-In the FE simulations, the stress and strain are represented as tensors in matrix. The stress matrix contains three normal stress elements and three shear stress elements. In a similar way, the strain matrix consists of three normal strain elements and three shear stain elements. Since these matrices are symmetric, we only need a total of six elements to represent \cite{VUMAT}.
+In the FE simulations, the stress and strain are represented as tensors in matrix. The stress matrix contains three normal stress elements and three shear stress elements. In a similar way, the strain matrix consists of three normal strain elements and three shear stain elements. Since these matrices are symmetric, we only need a total of six elements to represent the full stress or strain tensor \cite{VUMAT}.
 
 We can write the matrix form for stress and strain as following;
 
@@ -356,7 +349,7 @@ And the strain elements follow the same order:
 
 The table~\ref{tab:vumat_voigt_mapping} show the mapping between the matrix elements and the VUMAT arrays.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{c c c}
 \hline
@@ -408,67 +401,918 @@ In addition of the results, the study also discusses some of challenges that are
 
 Since the FEM simulations have long execution times, some studies try to accelerate these simulations by the use of GPUs. One example study is done by Huthwaite \cite{huthwaiteAcceleratedFiniteElement2014}. The main focus of this study was to accelerate the FE simulations for elastodynamic problems using GPUs.
 
-For this implementation, they have developed a GPU-based finite element software called Pogo using CUDA. There main novel implementation is the arrangement of data in GPU memory. They compared the execution time of Pogo with the CPU-based Abaqus implementation and observed the speed improvement of around two orders of magnitude.
+For this implementation, they have developed a GPU-based finite element software called Pogo using CUDA. Their main novel implementation is the arrangement of data in GPU memory. They compared the execution time of Pogo with the CPU-based Abaqus implementation and observed the speed improvement of around two orders of magnitude.
 
 But, this approach uses a custom GPU-based finite element solver. Therefore, the resulting performance improvement is not directly comparable to the approach used in this thesis.
 
 \subsection{GPU-Based Material Models in Abaqus}
 
-There is a study that uses GPU based material models in Abaqus. This work is presented by Eghtesad et al and is most related to this thesis. In this study, they implemented a elasto-visco-plastic fast Fourier transform model in Abaqus/Standard using UMAT user material subroutine. Their main solver is the default abaqus solver but the material model implemented in CUDA is offloaded to the GPUs. "The implementation is a parallel computing approach involving multi-core central processing units (CPUs) and graphics processing units (GPUs) for computationally efficient simulations of large plastic deformation of metallic components with arbitrary geometry and loading boundary conditions." \cite{eghtesadCouplingMultiGPUAccelerated2022}
+There is a study that uses GPU based material models in Abaqus. This work is presented by Eghtesad et al and is most related to this thesis. In this study, they implemented a elasto-visco-plastic fast Fourier transform model in Abaqus/Standard using UMAT user material subroutine. Their main solver is the default Abaqus solver but the material model implemented in CUDA is offloaded to the GPUs. "The implementation is a parallel computing approach involving multi-core central processing units (CPUs) and graphics processing units (GPUs) for computationally efficient simulations of large plastic deformation of metallic components with arbitrary geometry and loading boundary conditions." \cite{eghtesadCouplingMultiGPUAccelerated2022}
 
 It is relevant to our work because we are also using Abaqus for our main solver and offloading the material model (implemented in CUDA) to the GPU. However, we are using VUMAT subroutine because we run our simulation on Abaqus explicit. 
 
 
 \chapter{Methodology}
+This chapter discusses the methodology that is used for GPU acceleration of material calculations in Abaqus/Explicit. First we provide the overview of the research approach. Followed by simulation problem and scope. In the end, we discuss the experimental setup and the selection of nblock size.
 
 \section{Overview of the Research Approach}
+
+The main focus of this research is to study whether the use of GPU can reduce the time taken by material calculations in Abaqus/Explicit. For this, an experimental approach is used where the performance of two different implementations is compared.
+
+First, a CPU based implementation of the material model is developed using Fortran. This implementation is used as the baseline for the performance comparison. After that, the same material calculation is implemented using CUDA. The CUDA implementation is connected with the Fortran VUMAT through a C++ interface. This allows Abaqus to execute the CUDA code through Fortran VUMAT subroutine.
+
+After developing both implementations, different experiments are performed using Abaqus/Explicit. The experiments focus on the following points:
+
+\begin{enumerate}
+    \item Comparing the numerical results from CPU and GPU implementations.
+    \item Comparing the execution time of material calculations on CPU and GPU.
+    \item Studying the effect of different nblock sizes on the execution time.
+    \item Analyzing the additional overhead caused by communication between CPU and GPU.
+    \item Comparing the total execution time of the Abaqus simulation.
+\end{enumerate}
+
+
 \section{Simulation Problem and Scope}
 
+The simulation problem in this thesis is the propagation of shear waves through biological tissue. For this purpose, a viscoelastic material model with two Prony series terms is implemented.
+
+The material calculation is performed at each material integration point. During each VUMAT call, Abaqus provides the input data required for the calculation. This includes the strain increments, previous stress values, state variables and material properties.
+
+Both CPU and GPU implementations use these same input values to calculate the updated stress and state variables. The material model uses six stress and strain components and twelve state variables, where six state variables are used for each Prony series term.
+
+The scope of this thesis is limited to the material calculation part of the FE simulation. The main Abaqus/Explicit solver stays the same and continues to execute the other operations required for the simulation, while the VUMAT material calculations are performed either on the CPU or GPU.
+
 \section{Experimental Design and Performance Metrics}
+
+For the performance evaluation, two different implementations are compared:
+
+\begin{enumerate}
+    \item CPU based Fortran VUMAT.
+    \item GPU based CUDA implementation connected through Fortran and C++.
+\end{enumerate}
+
+The CPU implementation is used as the reference for the comparison. The GPU implementation uses the same material calculation but processes the material points in parallel.
+
+For a fair comparison, the same material properties, mesh, loading conditions, boundary conditions and simulation time are used for both implementations. The main parameter that is changed during the experiments is the nblock size. This allows us to study how the amount of data processed in one VUMAT call affects the performance.
+
+The following performance metrics are considered:
+
+\begin{itemize}
+    \item Material calculation time: Time taken by the VUMAT material calculation.
+    \item GPU execution overhead: Time required for communication/data transfer between CPU and GPU.
+    \item Total simulation time: Time required to execute the complete Abaqus simulation.
+\end{itemize}
+
+These measurements are used to understand whether the performance improvement from parallel processing on GPU is enough to compensate for the additional overhead.
+
 \subsection{Selection of nblock Configurations}
-\subsection{Runtime and Data-Transfer Measurements}
 
-\section{Validation Approach}
+One of the main parameters studied in this thesis is the nblock size. As explained in the previous chapter, this value defines how many material points are processed together during one VUMAT call.
 
+By default, Abaqus uses an nblock size of 144 for the simulations in this work. This means that only a relatively small number of material points are processed during each call. Such a small workload may not be enough to fully utilize the GPU.
+
+To study this effect, different nblock sizes are considered in the experiments. The default configuration is used as the baseline and larger block sizes are tested to increase the amount of work processed during each GPU call.
+
+The main idea behind this experiment is that a larger nblock size provides more independent material calculations that can be processed in parallel on the GPU. At the same time, it also increases the amount of data that needs to be transferred between CPU and GPU.
+
+By comparing the execution times at different nblock sizes, we can study how the workload affects the performance of both implementations.
 
 \chapter{Implementation and Experimental Setup}
+\label{chap:implementation}
+
+This chapter explains the implementation of the CPU and GPU based material calculations and the experimental environment used for this thesis. First, the hardware and software configurations are introduced. After that, the implementation of the CPU based VUMAT is explained, which is used as the reference implementation. Then, the GPU implementation and its connection with the Fortran VUMAT are discussed. In the last part, the Abaqus simulation configuration is described.
 
 \section{Hardware and Software Environment}
-\subsection{Hardware Configuration}
+
+The experiments in this thesis were performed on the HEXHPC computing cluster \cite{Documentation}. The cluster provides access to CPUs and NVIDIA GPUs which can be used for the finite element simulations and GPU calculations.
+
+For the GPU implementation, the CUDA programming environment is used together with the Intel Fortran compiler. Abaqus/Explicit is used as the main finite element solver. The CUDA code is compiled separately and connected with the Fortran VUMAT through the C++ interface.
+
+The hardware and software configuration used for the experiments is summarized in Table~\ref{tab:hardware_config}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+    \hline
+    \textbf{Component} & \textbf{Configuration} \\
+    \hline
+    Computing cluster & HEXHPC \\
+    Compute node & ant13 \\
+    CPU model & Intel Xeon E5-2620 v3 @ 2.40 GHz \\
+    CPU sockets & 2 \\
+    Physical CPU cores & 12 \\
+    Logical CPU cores & 24 \\
+    CPUs configured for Abaqus & 1 \\
+    System memory & 62 GiB \\
+    Allocated memory & 60 GB \\
+    GPU & NVIDIA GeForce RTX 3060 \\
+    GPU memory & 12 GB \\
+    GPU compute capability & 8.6 \\
+    NVIDIA driver & 615.71.09 \\
+    CUDA toolkit & 13.0 (V13.0.48) \\
+    Programming language (CPU) & Fortran \\
+    Programming language (GPU) & CUDA C++ \\
+    Abaqus & 2025 \\
+    Intel Fortran Compiler (ifx) & 2025.0.4 \\
+    \hline
+\end{tabular}
+\caption{Hardware and software configuration used for GPU experiments}
+\label{tab:hardware_config}
+\end{table}
+
+
 \subsection{Abaqus Execution Configuration}
 
+Abaqus/Explicit is used for the complete finite element simulation. The user-defined material behavior is provided through the VUMAT subroutine. Abaqus passes the material point data to this subroutine in blocks, and the updated stress and state variables are returned to the solver after the material calculation \cite{VUMAT}.
+
+For the CPU experiment, the Fortran VUMAT calculates the material law directly. However, for the GPU experiment, the Fortran VUMAT calls the external C++ function which executes the CUDA implementation.
+
+\subsection{Compiler, Linker and CUDA Environment Settings}
+
+The compiler and linker settings for the user subroutines were added in the abaqus\_v6.env file. For the CPU VUMAT, we have used the following settings with the Intel Fortran compiler:
+
+\begin{lstlisting}[language=Python]
+academic = RESEARCH
+
+compile_fortran = ['ifx', '-c', '-fPIC', '-free', '%P']
+\end{lstlisting}
+
+We also added the link\_sl setting in the same file. This was needed to fix a linking issue when Abaqus created the user-subroutine library:
+
+\begin{lstlisting}[language=Python, breaklines=true, basicstyle=\ttfamily\small]
+link_sl = [
+    'ifx',
+    '-fPIC', '-shared', '-Wl,--add-needed',
+    '%E', '-Wl,-soname,%U', '-o', '%U',
+    '%F', '%A', '%L', '%B',
+    '-Wl,-Bdynamic'
+]
+\end{lstlisting}
+
+For the GPU VUMAT, we added the CUDA object file and the required libraries to the existing link\_sl setting. These lines are added after the first link\_sl definition in the same environment file:
+
+\begin{lstlisting}[language=Python, breaklines=true, basicstyle=\ttfamily\small]
+link_sl = link_sl + [
+    '${path_to_the_CUDA_object_file}',
+    '-L/opt/ohpc/pub/compiler/gcc/15.2.0/lib64',
+    '-lstdc++',
+    '-L/opt/nvidia/hpc_sdk/Linux_x86_64/25.9/cuda/13.0/lib64',
+    '-Wl,-Bstatic', '-lcudart_static',
+    '-Wl,-Bdynamic', '-lrt', '-lpthread', '-ldl',
+]
+\end{lstlisting}
+
+The CUDA object file is compiled separately before running the Abaqus job. The path in the environment file must match the location of this object file. The library paths and linker options are used to link the C++ runtime and CUDA runtime with the VUMAT.
+
+We also set the CUDA environment variables in the job submission script before starting Abaqus. The following commands were used:
+
+\begin{lstlisting}[language=bash]
+export CUDA_HOME=/opt/nvidia/hpc_sdk/Linux_x86_64/25.9/cuda/13.0
+export PATH=$CUDA_HOME/bin:$PATH
+export LD_LIBRARY_PATH=$CUDA_HOME/lib64:$LD_LIBRARY_PATH
+\end{lstlisting}
+
+These commands set the CUDA paths for the job. The CPU version uses the Fortran compiler and linker settings. For the GPU version, the linker command is extended with the CUDA object file and the required libraries.
+
 \section{CPU-Based VUMAT Implementation}
+
+The CPU implementation is developed first and is used as the reference for the GPU implementation. It is written in Fortran and follows the standard VUMAT interface provided by Abaqus/Explicit \cite{VUMAT}.
+
+The implementation consists of two subroutines:
+
+\begin{enumerate}
+    \item VUMAT: The main subroutine called by Abaqus.
+    \item ViscoelasticMaterialCPU: The subroutine that performs the actual material calculations.
+\end{enumerate}
+
+The main VUMAT receives the input and output arrays from Abaqus. It then passes the required information to the ViscoelasticMaterialCPU subroutine.
+
+This separation makes it easier to keep the material calculation independent from the Abaqus interface. It also makes the implementation easier to compare with the GPU version.
+
+The complete CPU implementation is provided in Appendix~\ref{app:cpu-vumat}.
+
 \subsection{Fortran Material-Calculation Implementation}
 
+The material calculation is implemented for an isotropic linear viscoelastic material using two terms of the Prony series. The material properties are passed to the VUMAT through the props array. The first two entries contain the long-term Young's modulus and Poisson's ratio, respectively. The remaining entries contain the Prony series coefficients and their corresponding relaxation times. The mapping of the material properties is shown in Table~\ref{tab:material_properties}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{cl}
+\hline
+\textbf{Array position} & \textbf{Material property} \\
+\hline
+1 & Long-term Young's modulus ($E_\infty$) \\
+2 & Poisson's ratio ($\nu_\infty$) \\
+3 & First Prony coefficient ($g_1$) \\
+4 & First relaxation time ($\tau_1$) \\
+5 & Second Prony coefficient ($g_2$) \\
+6 & Second relaxation time ($\tau_2$) \\
+\hline
+\end{tabular}
+\caption{Material property mapping in the props array}
+\label{tab:material_properties}
+\end{table}
+
+In a material, stress can be divided into two parts: volumetric stress and deviatoric stress.
+
+Volumetric stress is related to a change in the volume of the material. It defines how a material expands or contracts when a load is applied. It acts equally in all three normal directions.
+
+On the other hand, Deviatoric stress is the part of stress that is related to a change in the shape of the material without a change in its volume. It includes both normal and shear stress components.
+
+In this implementation, these two parts are calculated separately. The volumetric part is calculated using the bulk modulus, while the deviatoric part is calculated using the shear modulus and the viscoelastic material history.
+
+The long-term shear modulus and bulk modulus are calculated from Young's modulus and Poisson's ratio using the standard relationships for isotropic linear elasticity:
+
+\begin{equation}
+G_\infty = \frac{E_\infty}{2(1+\nu_\infty)},
+\qquad
+K_\infty = \frac{E_\infty}{3(1-2\nu_\infty)}.
+\end{equation}
+
+Here, $G_\infty$ and $K_\infty$ represent the long-term shear and bulk modulus, respectively. $E_\infty$ is the long-term Young's modulus, and $\nu_\infty$ is the Poisson's ratio. These values are used in the viscoelastic stress calculation.
+
+The shear relaxation behaviour is represented using the Prony series. According to the Abaqus documentation, the shear relaxation function is written as \cite{TimeDomainViscoelasticity}:
+
+\begin{equation}
+g_R(t) =
+1-\sum_{k=1}^{2}g_k
+\left(1-e^{-t/\tau_k}\right).
+\end{equation}
+
+Here, $g_k$ and $\tau_k$ are the Prony coefficients and their corresponding relaxation times.
+
+These material values are calculated before looping over the material points because the same material properties are used for all material points in a block.
+
+The code processes each material point in a loop from 1 to nblock. For each point, the volumetric and deviatoric strain increments are calculated. The twelve state variables (six for each Prony term) are then updated using the previous values and the current strain increment. These values are used to calculate the new stress components. Finally, the internal energy is updated. The updated stresses, state variables and energy values are then returned to Abaqus.
+
 \section{GPU-Based Material-Calculation Implementation}
+
+After developing the CPU baseline implementation, we implemented the same material calculations using CUDA. The main idea is to perform the calculations in parallel on the GPU instead of processing the material points one after another in a CPU loop.
+
+Since Abaqus requires the VUMAT implementation in Fortran, we use a C++ interface inside the Fortran VUMAT to call the CUDA code.
+
+Two GPU implementations were developed for this thesis. The first implementation is an unoptimized version where GPU memory is allocated and freed during every VUMAT call. This version is used as a baseline for studying the effect of memory management.
+
+The second implementation is an optimized version. It uses persistent device memory buffers and pinned host memory buffers that can be reused during the simulation. It also combines the input and output arrays to reduce the number of data transfer operations.
+
+Both implementations use the same CUDA kernel for the material calculations. The main difference is how memory is allocated and how the data is transferred between CPU and GPU.
+
+The GPU implementation consists of three main parts:
+
+\begin{enumerate}
+    \item Fortran VUMAT interface.
+    \item C++ interface for calling the CUDA kernel.
+    \item CUDA kernel for parallel material calculations.
+\end{enumerate}
+
+The complete CUDA implementation source code is provided in Appendix~\ref{app:cuda-kernel}. The Fortran VUMAT is provided in Appendix~\ref{app:gpu-vumat}.
+
 \subsection{Fortran-to-C++ Interface}
+
+The first and most important part of the implementation is the connection between Fortran VUMAT and C++ function because the CUDA kernel is called from the C++ function. Also, all the communication between GPU and CPU happens in this function.
+
+In our implementation this function as implemented as:
+
+\begin{lstlisting}[language=C++]
+gpu_viscoelastic_material(...)
+\end{lstlisting}
+
+On the Fortran side, the function is declared inside an interface block using the bind(C) attribute. but the main implementation of this function is in the CUDA source file.
+
+The Fortran module iso\_c\_binding is used to connect the Fortran code with the C-compatible interface of the C++ code. It provides data types such as c\_double and c\_int, which correspond to the C types double and int. This allows both languages to use matching data types \cite{NamedConstantsISO_C_BINDING}.
+
+The function receives the number of material points, number of material properties, time increment, material properties and the required input arrays.
+
+The input data includes:
+
+\begin{itemize}
+    \item Strain increments.
+    \item Previous stress values.
+    \item Previous state variables.
+    \item Previous internal energy.
+    \item Previous inelastic energy.
+\end{itemize}
+
+The function then calls the CUDA kernel to calculate the new stress values, state variables and energy values and returns them to the Fortran VUMAT.
+
+The other VUMAT arguments are not passed to the GPU function because the communication between CPU and GPU is expensive and they are not required by the material calculation implemented.
+
 \subsection{CUDA Kernel Implementation}
+
+The main material calculations are implemented inside the CUDA kernel called updateViscoelasticMaterial. These calculations are the same as done before in CPU baseline implementation.
+
+However, instead of using a loop over all material points, the GPU implementation assigns one CUDA thread to each material point. So the threads calculate the new values for each material point in parallel.
+
+The index of thread is calculated as:
+
+\begin{equation}
+i = blockIdx.x \times blockDim.x + threadIdx.x
+\end{equation}
+
+Each thread checks whether its index is smaller than the total number of material points. If the index is outside the current block, the thread returns without performing any calculation.
+
+For the kernel configuration, 256 threads are used in each CUDA block. The total number of CUDA blocks is calculated as:
+
+\begin{equation}
+N_{\mathrm{blocks}} =
+\left\lceil
+\frac{nblock}{256}
+\right\rceil
+\end{equation}
+
+This means that each thread processes one material point, and different threads process different material points in parallel.
+
 \subsection{CPU-to-GPU and GPU-to-CPU Data Transfers}
+
+Before the CUDA kernel can perform the material calculations, the required input data must be transferred from CPU memory to GPU memory.
+
+In the optimized implementation, we first copy the required Abaqus input arrays into a combined pinned host memory buffer. Pinned host memory is allocated using cudaMallocHost. It is used because CUDA can transfer data from pinned memory more efficiently than from normal pageable host memory.
+
+The input arrays include the strain increments, previous stress values, state variables, energy values and material properties. Instead of transferring each array separately, all these values are stored together in one continuous buffer.
+
+The combined input buffer is then transferred to the GPU using a single cudaMemcpy operation \cite{625MemoryManagement}. The CUDA kernel uses pointers to the different sections of this buffer to access the required input data.
+
+After the kernel has finished the material calculations, the output arrays are stored in one combined GPU buffer. This buffer is transferred back to the CPU using a single cudaMemcpy operation.
+
+The results are first copied into a pinned host output buffer. Finally, the updated stress, state variables and energy values are copied from this buffer into the original Abaqus output arrays.
+
+The complete process can be described as follows:
+
+\begin{enumerate}
+    \item Copy the required input arrays from Abaqus memory into the combined pinned host input buffer.
+    \item Transfer the combined input buffer from CPU to GPU.
+    \item Execute the CUDA kernel.
+    \item Transfer the combined output buffer from GPU to CPU.
+    \item Copy the output values from the pinned host buffer into the original Abaqus output arrays.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/cpu_gpu_communication.png}
+    \caption{Data transfer process between Abaqus (CPU) and the CUDA kernel (GPU).}
+    \label{fig:cpu_gpu_communication}
+\end{figure}
+
+This approach reduces the number of separate data transfer operations. However, the input and output data still need to be transferred during every VUMAT call.
+
 \subsection{Memory Management and GPU Optimizations}
 
+One of the main problems with the GPU implementation is the additional overhead caused by memory allocation. Since the VUMAT subroutine is called many times during the simulation, allocating and freeing GPU memory during every call can introduce a large amount of additional execution time.
+
+In the first GPU implementation, the required device memory buffers are allocated at the beginning of each VUMAT call and freed after the material calculation is completed. This means that the memory allocation and deallocation operations are repeated millions of times during a simulation.
+
+To reduce this overhead, we developed an optimized implementation that uses persistent memory buffers.
+
+In this implementation, two combined device memory buffers are allocated using cudaMalloc. One is used for the input data and the other for the output data. The memory is kept for future VUMAT calls and is only resized when the required capacity becomes larger than the existing capacity.
+
+We also allocate two pinned host memory buffers using cudaMallocHost. These buffers are used to prepare the input data and receive the output data before copying the values to the original Abaqus arrays.
+
+Another optimization is the combination of multiple input and output arrays into single buffers. This reduces the number of separate CPU-to-GPU and GPU-to-CPU transfer operations.
+
+
 \section{Abaqus Simulation Configuration}
+
+The CPU and GPU implementations are evaluated using the same Abaqus simulation model. This is done to make sure that the performance differences are related to the material calculation implementation and not to changes in the simulation model.
+
+The main simulation settings include the geometry, finite element mesh, material properties, loading conditions and boundary conditions.
+
 \subsection{Geometry and Finite Element Mesh}
+
+The geometry used for the simulation represents the tissue model through which the shear wave propagates.
+
+The geometry is divided into finite elements using the mesh generation tools provided by Abaqus/CAE. Each element contains integration points where the material calculations are performed.
+
+The selected element type and mesh size affect the number of material points processed by the VUMAT. Therefore, we keep these settings same for both CPU and GPU experiments.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Geometry & $5 \times 5 \times 4$ model units \\
+Element type & C3D8 (8-node linear brick) \\
+Element size & $0.1 \times 0.1 \times 0.1$ model units \\
+Number of elements & 100,000 \\
+Number of nodes & 106,641 \\
+\hline
+\end{tabular}
+\caption{Finite element mesh configuration}
+\label{tab:mesh_configuration}
+\end{table}
+
 \subsection{Material Parameters and Prony-Series Coefficients}
-\subsection{Loading, Boundary Conditions, and Simulation Time}
+
+The material behavior is defined using the user-defined VUMAT subroutine. The material parameters are provided through the Abaqus material definition and passed to the subroutine using the props array.
+
+For the experiments in this thesis, the viscoelastic material model uses two Prony series terms. Therefore, six material properties are required, consisting of Young's modulus, Poisson's ratio and two pairs of Prony coefficients and relaxation times.
+
+The values used in the simulation are summarized in Table~\ref{tab:simulation_material_parameters}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lll}
+\hline
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Value} \\
+\hline
+Young's modulus & $E_\infty$ & 0.03 \\
+Poisson's ratio & $\nu_\infty$ & 0.495 \\
+Prony coefficient 1 & $g_1$ & 0.1 \\
+Relaxation time 1 & $\tau_1$ & 0.001 \\
+Prony coefficient 2 & $g_2$ & 0.1 \\
+Relaxation time 2 & $\tau_2$ & 0.002 \\
+Density & $\rho$ & $1 \times 10^{-9}$ \\
+\hline
+\end{tabular}
+\caption{Material parameters used in the simulation}
+\label{tab:simulation_material_parameters}
+\end{table}
+
+The same material parameters are used for both CPU and GPU implementations.
+
+\subsection{Loading, Boundary Conditions and Simulation Time}
+
+To generate the shear wave, a mechanical excitation is applied to a selected region of the tissue model. This excitation produces local displacement and generates the shear wave which then propagates through the material.
+
+The boundary conditions define how the model can move during the simulation. They are selected to represent the required simulation conditions and reduce unwanted effects from the boundaries.
+
+The same loading conditions and boundary conditions are used in both CPU and GPU experiments.
+
+The complete simulation is performed using Abaqus/Explicit. The analysis is divided into a number of small time increments, and the VUMAT is called by Abaqus during the simulation to update the material response at the integration points \cite{VUMAT}.
+
+The loading and simulation settings used in the experiments are summarized in Table~\ref{tab:loading_configuration}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Analysis procedure & Abaqus/Explicit (direct user control) \\
+Loading type & Body force in the global X direction ($B_X$) \\
+Loading amplitude & $1 \times 10^{-6}$ \\
+Loading duration & $0.00011$ s ($110$ $\mu$s) \\
+Boundary conditions & $U_1=U_2=U_3=0$ at four nodes in Set-3 \\
+Total simulation time & $0.001$ s ($1$ ms) \\
+Time increment & $1 \times 10^{-6}$ s (user-specified) \\
+\hline
+\end{tabular}
+\caption{Loading and simulation configuration}
+\label{tab:loading_configuration}
+\end{table}
+
+\section{Execution and Integration of the Implementations}
+
+After preparing the CPU and GPU implementations, both versions are compiled and executed with Abaqus/Explicit.
+
+For the CPU experiment, the Fortran VUMAT directly calls the material calculation subroutine. For the GPU experiment, the Fortran VUMAT calls the C++ function, which manages the data transfers and CUDA kernel execution.
+
+During execution, the implementation records the number of VUMAT calls and the execution time. For the GPU version, the time spent on device memory allocation, pinned host memory allocation, host-to-device transfers and device-to-host transfers is also recorded separately.
+
+The total Abaqus wall-clock time is collected after each simulation has completed.
+
+The optimized GPU experiments are repeated three times for every nblock configuration. The average values are used in the results chapter. The individual results from each run are provided in the appendix.
+
+The collected information is used in the next chapter to compare the performance of both implementations and study the overhead introduced by the GPU.
 
 \chapter{Validation and Results}
 
-\section{Validation of Material-Calculation Results}
-\section{CPU and GPU Material-Calculation Performance}
-\section{GPU Kernel Execution and Data-Transfer Times}
-\section{Effect of \texttt{nblock} Size on Performance}
-\section{Total Abaqus Simulation Runtime}
+This chapter presents the validation and performance results of the CPU and GPU based material calculations. First, we compare the numerical results from both implementations to make sure that they produce the same material response. After that, we compare the execution time of the material calculations on CPU and GPU.
 
+In addition, we study the effect of different nblock sizes on the GPU execution time and the complete Abaqus simulation runtime. All experiments were performed on the same computing node ant13 using the same hardware.
+
+The simulation model used for these experiments contains 100,000 elements, arranged in a 50 x 50 x 40 mesh. Each simulation was performed until the simulation time reached 1 ms.
+
+
+\section{Comparison of CPU and GPU Simulation Results}
+
+To check whether both implementations produce the same simulation results, we compare the CPU and GPU simulations using their Abaqus output database (ODB) files. The CPU-based Fortran VUMAT is used as the reference implementation.
+
+The comparison is performed for the nodal displacement ($U$) and velocity ($V$) fields. These values are extracted from every simulation frame in both ODB files. The absolute and relative differences are then calculated for each frame, and the maximum differences over all frames are reported.
+
+The relative difference is calculated by dividing the maximum absolute difference in each frame by the maximum absolute CPU value in that frame. The largest value over all frames is then used.
+
+The comparison results for displacement and velocity are shown in Table~\ref{tab:numerical_validation}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\hline
+Field & Maximum absolute difference & Maximum relative difference \\
+\hline
+Displacement ($U$) & $1.0842 \times 10^{-19}$ & $8.1290 \times 10^{-14}$ \\
+Velocity ($V$) & $1.7764 \times 10^{-15}$ & $2.3303 \times 10^{-13}$ \\
+\hline
+\end{tabular}
+\caption{Numerical comparison of the CPU and GPU simulation results.}
+\label{tab:numerical_validation}
+\end{table}
+
+The results show that the differences between the CPU and GPU simulations are extremely small. The maximum relative difference is approximately $8.13 \times 10^{-14}$ for displacement and $2.33 \times 10^{-13}$ for velocity.
+
+This indicates that both implementations produce practically identical displacement and velocity fields for the tested simulation. The results also show that moving the material calculations from the CPU to the GPU does not introduce a noticeable difference in the overall simulation response.
+
+
+\section{CPU and GPU Material-Calculation Performance}
+
+After completing the GPU implementation, we compare the execution time of the CPU and GPU material calculations.
+
+For the CPU implementation, we measure the time taken by the Fortran material calculation function. For the GPU implementation, the timer measures the complete call to the external GPU function. This includes data transfers, kernel execution and other operations performed by the C++ and CUDA interface.
+
+The optimized GPU implementation was executed three times for each nblock configuration. The average execution times are used for the comparison. The CPU baseline was also executed three time for each configuration.
+
+The measured results are summarized in Table~\ref{tab:cpu-gpu-performance}.
+
+\begin{table}[H]
+\centering
+\small
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lccccc}
+    \hline
+    nblock &
+    Number of calls &
+    CPU total (s) &
+    CPU avg. ($\mu$s/call) &
+    GPU optimized (s) &
+    GPU avg. ($\mu$s/call) \\
+    \hline
+    144  & 5,560,000 & 72.974 & 13.12  & 244.037 & 43.89 \\
+    512  & 1,568,000 & 69.731 & 44.47  & 113.992 & 72.70 \\
+    1024 & 784,000   & 67.858 & 86.55  & 79.773  & 101.75 \\
+    2048 & 392,000   & 97.206 & 247.97 & 63.290  & 161.45 \\
+    \hline
+\end{tabular}
+}
+\caption{CPU material calculation and optimized GPU function execution times for different nblock configurations.}
+\label{tab:cpu-gpu-performance}
+\end{table}
+
+The results show different performance behavior for the CPU and GPU implementations. For the CPU implementation, the accumulated material calculation time decreases slightly when increasing nblock from 144 to 1024. It decreases from 72.974 seconds to 67.858 seconds. However, when increasing nblock to 2048, the execution time increases to 97.206 seconds.
+
+The average CPU calculation time per call also increases with larger nblock sizes. It increases from 13.12 microseconds at nblock 144 to 247.97 microseconds at nblock 2048. This shows that processing a larger number of material points in one call also increases the time required for each individual call.
+
+For the optimized GPU implementation, the accumulated execution time decreases for every increase in nblock size. It decreases from 244.037 seconds at nblock 144 to 63.290 seconds at nblock 2048. Although the average execution time per call increases, the lower number of VUMAT calls results in a lower accumulated execution time.
+
+At nblock sizes of 144, 512 and 1024, the measured GPU function time is approximately 3.34, 1.63 and 1.18 times higher than the CPU material calculation time, respectively. However, at nblock 2048, the GPU function requires 63.290 seconds, compared with 97.206 seconds for the CPU material calculation.
+
+It is important to consider that the GPU measurement includes data transfers and additional interface operations, while the CPU measurement only includes the material calculation.
+
+The results indicate that increasing the nblock size improves the accumulated GPU execution time. However, this does not necessarily mean that the complete Abaqus simulation becomes faster. The overall simulation runtime is discussed separately in Section~\ref{sec:total-runtime}.
+
+\section{Effect of GPU Optimizations}
+
+One of the main differences between the two GPU implementations is the way memory is managed and data is transferred.
+
+In the unoptimized implementation, the required GPU memory is allocated and freed during every VUMAT call. The input and output arrays are also transferred separately between CPU and GPU.
+
+In the optimized implementation, persistent device memory buffers and pinned host memory buffers are used. The allocated buffers are reused for all following VUMAT calls. Additionally, the input and output arrays are combined into single buffers to reduce the number of transfer operations.
+
+To study the effect of these changes, we compare both GPU implementations for different nblock sizes.
+
+The accumulated GPU VUMAT execution times are summarized in Table~\ref{tab:memory-allocation}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccc}
+    \hline
+    nblock & Number of calls & Unoptimized (s) & Optimized (s) & Reduction (\%) \\
+    \hline
+    144  & 5,560,000 & 1420.697 & 244.037 & 82.82 \\
+    512  & 1,568,000 & 432.529  & 113.992 & 73.65 \\
+    1024 & 784,000   & 247.299  & 79.773  & 67.74 \\
+    2048 & 392,000   & 155.134  & 63.290  & 59.20 \\
+    \hline
+\end{tabular}
+\caption{Comparison of GPU VUMAT execution time for the unoptimized and optimized implementations.}
+\label{tab:memory-allocation}
+\end{table}
+
+The results show that the optimized implementation has a lower accumulated VUMAT execution time for all tested nblock sizes.
+
+For the default nblock size of 144, the execution time is reduced from 1420.697 seconds to an average of 244.037 seconds. This represents a reduction of approximately 82.82\%.
+
+A similar improvement can be observed for the larger nblock configurations. The reduction is 73.65\% for nblock 512, 67.74\% for nblock 1024 and 59.20\% for nblock 2048.
+
+To understand the reason for this improvement, we also compare the individual execution stages of both implementations.
+
+\subsection{Memory Allocation and Deallocation Time}
+
+In the unoptimized implementation, device memory is allocated and freed during every VUMAT call. The timing information for these operations is collected separately.
+
+In comparison, the optimized implementation allocates the device and pinned host memory only once during the simulation and reuses the allocated buffers.
+
+The measured allocation times are summarized in Table~\ref{tab:gpu-memory-timing}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccccc}
+    \hline
+    nblock &
+    Unopt. allocation (s) &
+    Unopt. deallocation (s) &
+    Opt. device allocation (s) &
+    Opt. pinned allocation (s) \\
+    \hline
+    144  & 495.156 & 417.820 & 0.322289 & 0.001000 \\
+    512  & 130.494 & 110.693 & 0.317352 & 0.001026 \\
+    1024 & 66.828  & 56.103  & 0.321401 & 0.001051 \\
+    2048 & 34.734  & 28.542  & 0.321688 & 0.001028 \\
+    \hline
+\end{tabular}
+\caption{Comparison of memory allocation and deallocation times for both GPU implementations.}
+\label{tab:gpu-memory-timing}
+\end{table}
+
+The results show that memory allocation and deallocation require a considerable amount of time in the unoptimized implementation.
+
+For example, at nblock 144, device memory allocation requires 495.156 seconds, while device memory deallocation requires another 417.820 seconds. Together, these operations take approximately 912.975 seconds.
+
+In comparison, the optimized implementation requires only around 0.323 seconds for the initial allocation of device and pinned host memory.
+
+This shows that reusing the allocated buffers removes most of the repeated memory allocation overhead during the simulation.
+
+The optimized implementation also uses pinned host memory, which is not used in the unoptimized implementation. The time required for its initial allocation is very small, approximately 0.001 seconds.
+
+It is important to know that the allocation times in the optimized implementation represent the initial allocation of the buffers. The buffers are not allocated again during every VUMAT call.
+
+\subsection{CPU-to-GPU and GPU-to-CPU Transfer Times}
+
+Another important part of the GPU execution time is the transfer of data between CPU and GPU.
+
+For both implementations, the host-to-device and device-to-host transfer times are measured separately.
+
+The comparison of the host-to-device transfer times is shown in Table~\ref{tab:h2d-comparison}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccc}
+    \hline
+    nblock &
+    Unoptimized (s) &
+    Unoptimized ($\mu$s/call) &
+    Optimized (s) &
+    Optimized ($\mu$s/call) \\
+    \hline
+    144  & 213.526 & 38.404 & 66.089 & 11.887 \\
+    512  & 80.827  & 51.548 & 28.427 & 18.129 \\
+    1024 & 56.888  & 72.561 & 20.982 & 26.763 \\
+    2048 & 44.757  & 114.177 & 17.700 & 45.152 \\
+    \hline
+\end{tabular}
+\caption{Comparison of host-to-device transfer times.}
+\label{tab:h2d-comparison}
+\end{table}
+
+The results show that the optimized implementation requires less time for host-to-device transfers for all tested nblock sizes.
+
+For nblock 144, the total transfer time decreases from 213.526 seconds to an average of 66.089 seconds. This represents a reduction of approximately 69.05\%.
+
+A similar improvement can be observed for the other configurations. This is mainly related to the use of pinned host memory and the combination of multiple input arrays into one buffer.
+
+The comparison of device-to-host transfer times is shown in Table~\ref{tab:d2h-comparison}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccc}
+    \hline
+    nblock &
+    Unoptimized (s) &
+    Unoptimized ($\mu$s/call) &
+    Optimized (s) &
+    Optimized ($\mu$s/call) \\
+    \hline
+    144  & 154.827 & 27.847 & 39.037 & 7.021 \\
+    512  & 62.580  & 39.911 & 19.967 & 12.734 \\
+    1024 & 43.118  & 54.998 & 14.787 & 18.860 \\
+    2048 & 34.602  & 88.271 & 12.344 & 31.489 \\
+    \hline
+\end{tabular}
+\caption{Comparison of device-to-host transfer times.}
+\label{tab:d2h-comparison}
+\end{table}
+
+The same behavior can be observed for device-to-host transfers. For nblock 144, the transfer time decreases from 154.827 seconds to an average of 39.037 seconds. This represents a reduction of approximately 74.79\%.
+
+The results show that the optimized implementation reduces the time required for both types of data transfers.
+
+\section{Total Abaqus Simulation Runtime}
+\label{sec:total-runtime}
+
+The previous experiments mainly focused on the material calculation part of the simulation. However, the material calculation is only one part of the complete Abaqus/Explicit solver.
+
+For this reason, we also compare the wall-clock time required to execute the complete Abaqus simulation.
+
+The optimized GPU implementation was executed three times for each nblock configuration. The average wall-clock time is used in the comparison. The CPU and unoptimized GPU values are the available baseline measurements.
+
+The results are summarized in Table~\ref{tab:total-simulation-runtime}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccc}
+    \hline
+    nblock & CPU baseline (s) & GPU unoptimized (s) & GPU optimized (s) \\
+    \hline
+    144  & 637 & 2081 & 855.7 \\
+    512  & 717 & 1143 & 813.3 \\
+    1024 & 758 & 978  & 803.0 \\
+    2048 & 962 & 1068 & 972.0 \\
+    \hline
+\end{tabular}
+\caption{Total Abaqus simulation wall-clock time for the different configurations.}
+\label{tab:total-simulation-runtime}
+\end{table}
+
+For the default nblock size of 144, the CPU implementation completes the simulation in 637 seconds. In comparison, the optimized GPU implementation requires an average of 855.7 seconds.
+
+This means that the optimized GPU implementation takes approximately 34.33\% more wall-clock time than the CPU implementation for this configuration.
+
+We can also observe a large difference between the two GPU implementations. For nblock 144, the unoptimized implementation requires 2081 seconds, while the optimized implementation requires an average of 855.7 seconds.
+
+A similar improvement can be observed for the other nblock sizes. The optimized implementation has a lower wall-clock time for all tested configurations when compared with the unoptimized version.
+
+For the optimized GPU implementation, the lowest average wall-clock time is measured at nblock 1024, where the complete simulation requires 803 seconds.
+
+However, even for this configuration, the CPU baseline completes the simulation faster, with a runtime of 758 seconds.
+
+Therefore, although the optimizations reduce the GPU execution time, the current implementation does not demonstrate an overall simulation speedup compared with the CPU baseline.
+
+Figure~\ref{fig:total-runtime} shows the total Abaqus simulation runtime for the different configurations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {figures/abaqus_wallclock.png}
+    \caption{Total Abaqus simulation wall-clock time for the CPU and GPU configurations.}
+    \label{fig:total-runtime}
+\end{figure}
 
 \chapter{Discussion}
 
-\section{Impact of GPU Execution and Data-Transfer Overhead}
-\section{Effect of nblock Size on CPU and GPU Performance}
-\section{Impact on Overall Simulation Runtime}
-\section{Limitations and Threats to Validity}
+This chapter discusses the results from the previous chapter and explains the performance differences between the CPU and GPU implementations. First, we discuss the overhead caused by GPU execution and memory allocation. After that, we discuss the effect of nblock size on the GPU performance, including the impact of CPU cache.
 
+\section{Impact of GPU Execution and Data-Transfer Overhead}
+
+One of the main challenges of using the GPU in this implementation is the additional overhead caused by communication between CPU and GPU. Unlike the CPU implementation, where the material calculation is performed directly inside the Fortran VUMAT, the GPU implementation requires several additional operations.
+
+The detailed timing results show that memory allocation and data transfer have a large impact on the GPU execution time.
+
+In the unoptimized implementation, GPU memory is allocated and freed during every VUMAT call. For the default nblock size of 144, memory allocation requires 495.156 seconds, while memory deallocation requires another 417.820 seconds.
+
+Together, these operations require approximately 912.975 seconds. This is a large part of the total GPU function execution time.
+
+In comparison, the optimized implementation allocates the device and pinned host memory only once. The average total allocation time is approximately 0.323 seconds.
+
+Therefore, reusing the allocated buffers removes most of the repeated memory management operations from the execution path.
+
+Data transfers also have a large contribution to the total execution time.
+
+For nblock 144, the unoptimized implementation requires 213.526 seconds for host-to-device transfers and 154.827 seconds for device-to-host transfers. Together, these operations require approximately 368.353 seconds.
+
+In the optimized implementation, the corresponding average transfer times are 66.089 seconds and 39.037 seconds. The combined transfer time is reduced to approximately 105.126 seconds.
+
+This represents a reduction of around 71.46\% in the combined data transfer time.
+
+A similar improvement can be observed for the larger nblock sizes. The combined transfer time is reduced by approximately 66.25\% for nblock 512, 64.23\% for nblock 1024 and 62.14\% for nblock 2048.
+
+These results show that the use of pinned host memory and combined data buffers also has a large effect on the transfer performance.
+
+The experiments show that the optimized implementation reduces both memory management and data transfer overhead. However, data transfer and other GPU-related operations still take a considerable amount of time.
+
+This explains why the optimized GPU implementation is still slower than the CPU material calculation for the default nblock size, even though the GPU implementation has a much lower execution time than the unoptimized version.
+
+\section{Effect of nblock Size on CPU and GPU Performance}
+
+Another important observation from our experiments is the effect of nblock size on performance. As explained in the previous chapters, nblock defines how many material points are processed during one VUMAT call.
+
+For the optimized GPU implementation, we observe that increasing the nblock size reduces the accumulated material calculation time. When increasing nblock from 144 to 2048, the accumulated GPU VUMAT execution time decreases from an average of 244.037 seconds to 63.290 seconds.
+
+One reason for this behavior is the reduction in the total number of VUMAT calls. For example, with nblock 144, the VUMAT is called 5.56 million times, while with nblock 2048, the number of calls is reduced to 392,000.
+
+Although the execution time of one call increases with larger nblock sizes, the reduction in the number of calls results in a lower accumulated execution time.
+
+However, we observe a different behavior in the complete simulation runtime. The total runtime decreases when increasing nblock from 144 to 1024, but increases again for nblock 2048.
+
+For the optimized GPU implementation, the lowest average wall-clock time is measured at nblock 1024, where the simulation requires 803 seconds. When increasing nblock to 2048, the runtime increases to 972 seconds.
+
+This shows that reducing the GPU VUMAT execution time does not always reduce the total simulation runtime. Other operations performed by the main Abaqus solver can also affect the overall performance.
+
+\subsection{CPU Cache Performance Analysis}
+
+To investigate the possible effect of CPU cache on simulation performance, we also collected hardware performance counter measurements using LIKWID.
+
+For this purpose, we used the L2CACHE performance group with the following command:
+
+\begin{lstlisting}[language=bash]
+likwid-perfctr -c 0-7 -g L2CACHE --perfpid <PID> -S 60s
+\end{lstlisting}
+
+The measurements were collected for 60 seconds for each nblock configuration. The following metrics were considered:
+
+\begin{itemize}
+    \item L2 request rate: Number of L2 requests relative to the number of retired instructions.
+    \item L2 miss rate: Number of L2 misses relative to the number of retired instructions.
+    \item L2 miss ratio: Percentage of L2 requests that result in a cache miss.
+    \item CPI: Number of CPU clock cycles required per retired instruction.
+\end{itemize}
+
+The results reported by LIKWID are summarized in Table~\ref{tab:l2cache-results}.
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+    \hline
+    nblock & L2 miss rate & L2 miss ratio (\%) & CPI \\
+    \hline
+    144  & 0.0473 & 30.62 & 1.5997 \\
+    512  & 0.0512 & 31.10 & 1.5974 \\
+    1024 & 0.0816 & 32.24 & 1.8353 \\
+    2048 & 0.0887 & 35.46 & 2.3574 \\
+    \hline
+\end{tabular}
+\caption{L2 cache performance measurements for different nblock sizes using LIKWID.}
+\label{tab:l2cache-results}
+\end{table}
+
+The results show that the L2 miss ratio generally increases with larger nblock sizes. For nblock 144, the average miss ratio is 30.62\%. This increases to 31.10\% for nblock 512, 32.24\% for nblock 1024 and 35.46\% for nblock 2048.
+
+A more noticeable increase can be observed in the L2 miss rate. It increases from 0.0473 for nblock 144 to 0.0887 for nblock 2048.
+
+We can also observe a change in the CPI value. For nblock 144 and 512, the average CPI values are almost the same, with 1.5997 and 1.5974, respectively. However, it increases to 1.8353 for nblock 1024 and 2.3574 for nblock 2048.
+
+This means that the CPU requires more clock cycles per retired instruction for the larger nblock configurations. The increase in CPI together with the higher L2 miss rate suggests that memory access may have a larger effect on CPU performance when larger blocks are processed.
 
 \chapter{Conclusion and Future Work}
 
+This chapter summarizes the work performed in this thesis and presents the main findings from the experiments. Finally, some possible future work is mentioned as well.
+
 \section{Summary of Findings and Answers to the Research Questions}
+
+The main objective of this thesis was to study whether GPU acceleration can improve the performance of material calculations in Abaqus/Explicit.
+
+The GPU implementation uses CUDA to process multiple material points in parallel. We also developed an optimized version to reduce the overhead caused by communication between CPU and GPU.
+
+The experiments were performed using a shear wave simulation model containing 100,000 finite elements. For each nblock configuration, the optimized GPU implementation was executed three times. The average results are used for the following comparison.
+
+The main results and answers to the research questions are summarized below.
+
+\paragraph{1. How can a Fortran VUMAT be connected with a C++/CUDA implementation?}
+
+We implemented a C++ interface that connects the Fortran VUMAT with the CUDA material calculation. The Fortran interface uses the ISO C Binding module to call the external C++ function.
+
+The C++ function handles the memory management, data transfer and CUDA kernel execution. The CUDA kernel performs the material calculations for different material points in parallel.
+
+This implementation makes it possible to execute GPU-based material calculations through the existing Abaqus VUMAT interface while keeping the main Abaqus solver unchanged.
+
+\paragraph{2. How does the nblock size affect performance?}
+
+The results show that increasing the nblock size reduces the accumulated GPU VUMAT execution time.
+
+For the optimized implementation, the average execution time decreases from 244.037 seconds at nblock 144 to 63.290 seconds at nblock 2048.
+
+This reduction is mainly related to the lower number of VUMAT calls, although the average execution time of one call increases with the nblock size.
+
+However, the complete simulation runtime does not follow the same trend. The lowest average GPU simulation runtime is observed at nblock 1024, where the simulation requires 803 seconds.
+
+\paragraph{3. How does GPU execution time compare with the CPU implementation?}
+
+For the default nblock size of 144, the CPU material calculation requires 72.974 seconds, while the optimized GPU implementation requires an average of 244.037 seconds.
+
+This means that the measured GPU VUMAT function takes approximately 3.34 times longer than the CPU material calculation.
+
+However, the GPU measurement also includes data handling and communication operations, while the CPU measurement only includes the Fortran material calculation. Therefore, this result does not represent a direct comparison of only the computational performance of CPU and GPU.
+
+The current GPU implementation is still slower than the CPU baseline for the default configuration.
+
+\paragraph{4. How large is the overhead caused by memory allocation and data transfer?}
+
+The experiments show that the memory allocation strategy has a large impact on GPU VUMAT execution time.
+
+For nblock 144, the unoptimized GPU implementation requires 1420.697 seconds, while the optimized implementation requires an average of 244.037 seconds. This represents a reduction of approximately 82.82\%.
+
+The optimized implementation also allows us to measure the data transfers separately.
+
+For nblock 144, the average host-to-device transfer time is 66.089 seconds, while the device-to-host transfer time is 39.037 seconds. Together, they require approximately 105.13 seconds.
+
+The initial device and pinned host memory allocations require only around 0.323 seconds in total.
+
+These results show that memory allocation overhead can be reduced significantly by reusing the allocated buffers. However, data transfer still takes a considerable amount of time during the simulation.
+
+\paragraph{5. Under which conditions can GPU acceleration be useful?}
+
+The results show that GPU acceleration can reduce the accumulated material calculation time when larger nblock sizes are used and memory is allocated only once.
+
+The use of pinned host memory and combined data transfers also reduces the overhead compared with the unoptimized implementation.
+
+However, for the current simulation, the optimized GPU implementation does not reduce the total simulation runtime compared with the available CPU baseline.
+
+The lowest average GPU runtime is 803 seconds at nblock 1024, while the CPU baseline completes the same configuration in 758 seconds.
+
+Therefore, the current implementation does not demonstrate an overall simulation speedup.
+
 \section{Future Work}
+
+Future work could focus on investigating MFEM as an alternative finite element framework. In the current approach, only the VUMAT material calculation is executed on the GPU. MFEM supports CUDA and GPU memory management \cite{MFEMFiniteElement}, which could allow more parts of the simulation to run on the GPU. However, this would require implementing the simulation model and material behaviour in MFEM.
+
+

@@ -1,0 +1,5 @@
+nblock,persistent_memory_graphs_on_vumat_s,persistent_memory_graphs_off_vumat_s,persistent_memory_graphs_on_wallclock_s,persistent_memory_graphs_off_wallclock_s
+144,252.019672,221.184508,832,778
+512,98.718807,105.705131,783,740
+1024,73.598068,76.671223,840,842
+2048,61.197962,62.347221,964,961

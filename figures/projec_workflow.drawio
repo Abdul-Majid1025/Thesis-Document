@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-11-20T10:45:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="thesis-workflow" name="Thesis Workflow">
+    <mxGraphModel dx="1200" dy="500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="tissue" value="Tissue Model" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#E8EEF5;strokeColor=#52718F;strokeWidth=1.5;fontSize=17;fontStyle=1;fontColor=#263442;align=center;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="fe" value="FE Simulation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#E6EFEA;strokeColor=#527D66;strokeWidth=1.5;fontSize=17;fontStyle=1;fontColor=#263442;align=center;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="270" y="190" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="swe" value="Synthetic SWE Data" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#F3EDE1;strokeColor=#A4874E;strokeWidth=1.5;fontSize=17;fontStyle=1;fontColor=#263442;align=center;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="190" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="ai" value="AI Model" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ECE8F2;strokeColor=#78658F;strokeWidth=1.5;fontSize=17;fontStyle=1;fontColor=#263442;align=center;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="730" y="190" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="tumor" value="Tumor Detection" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#F2E7E6;strokeColor=#A66B67;strokeWidth=1.5;fontSize=17;fontStyle=1;fontColor=#263442;align=center;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="960" y="190" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="tissue" target="fe">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="fe" target="swe">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="swe" target="ai">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="ai" target="tumor">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
