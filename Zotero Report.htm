@@ -1,0 +1,5019 @@
+<!DOCTYPE html>
+<html><head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline' data:">
+		<title>Zotero Report</title>
+		<link rel="stylesheet" type="text/css" href="data:text/css;base64,Ym9keSB7Cgljb2xvci1zY2hlbWU6IGxpZ2h0IGRhcms7CgkvKiBUaGVzZSBzaG91bGQgYmUgdGhlIGRlZmF1bHRzLCBidXQganVzdCBpbiBjYXNlOiAqLwoJYmFja2dyb3VuZDogQ2FudmFzOwoJY29sb3I6IENhbnZhc1RleHQ7Cn0KCmEgewoJdGV4dC1kZWNvcmF0aW9uOiB1bmRlcmxpbmU7Cn0KCmJvZHkgewoJcGFkZGluZzogMDsKfQoKdWwucmVwb3J0IGxpLml0ZW0gewoJYm9yZGVyLXRvcDogNHB4IHNvbGlkICM1NTU7CglwYWRkaW5nLXRvcDogMWVtOwoJcGFkZGluZy1sZWZ0OiAxZW07CglwYWRkaW5nLXJpZ2h0OiAxZW07CgltYXJnaW4tYm90dG9tOiAyZW07Cn0KCmgxLCBoMiwgaDMsIGg0LCBoNSwgaDYgewoJZm9udC13ZWlnaHQ6IG5vcm1hbDsKfQoKaDIgewoJbWFyZ2luOiAwIDAgLjVlbTsKfQoKaDIucGFyZW50SXRlbSB7Cglmb250LXdlaWdodDogNjAwOwoJZm9udC1zaXplOiAxZW07CglwYWRkaW5nOiAwIDAgLjVlbTsKCWJvcmRlci1ib3R0b206IDFweCBzb2xpZCAjY2NjOwp9CgovKiBJZiBjb21iaW5pbmcgY2hpbGRyZW4sIGRpc3BsYXkgcGFyZW50IHNsaWdodGx5IGxhcmdlciAqLwp1bC5yZXBvcnQuY29tYmluZUNoaWxkSXRlbXMgaDIucGFyZW50SXRlbSB7Cglmb250LXNpemU6IDEuMWVtOwoJcGFkZGluZy1ib3R0b206IC43NWVtOwoJbWFyZ2luLWJvdHRvbTogLjRlbTsKfQoKaDIucGFyZW50SXRlbSAudGl0bGUgewoJZm9udC13ZWlnaHQ6IG5vcm1hbDsKfQoKaDMgewoJbWFyZ2luLWJvdHRvbTogLjZlbTsKCWZvbnQtd2VpZ2h0OiA2MDAgIWltcG9ydGFudDsKCWZvbnQtc2l6ZTogMWVtOwoJZGlzcGxheTogYmxvY2s7Cn0KCi8qIE1ldGFkYXRhIHRhYmxlICovCnRoIHsKCXZlcnRpY2FsLWFsaWduOiB0b3A7Cgl0ZXh0LWFsaWduOiByaWdodDsKCXdpZHRoOiAxNSU7Cgl3aGl0ZS1zcGFjZTogbm93cmFwOwp9Cgp0ZCB7CglwYWRkaW5nLWxlZnQ6IC41ZW07Cn0KCgp1bC5yZXBvcnQsIHVsLm5vdGVzLCB1bC50YWdzIHsKCWxpc3Qtc3R5bGU6IG5vbmU7CgltYXJnaW4tbGVmdDogMDsKCXBhZGRpbmctbGVmdDogMDsKfQoKLyogVGFncyAqLwpoMy50YWdzIHsKCWZvbnQtc2l6ZTogMS4xZW07Cn0KCnVsLnRhZ3MgewoJbGluZS1oZWlnaHQ6IDEuNzVlbTsKCWxpc3Qtc3R5bGU6IG5vbmU7Cn0KCnVsLnRhZ3MgbGkgewoJZGlzcGxheTogaW5saW5lOwp9Cgp1bC50YWdzIGxpOm5vdCg6bGFzdC1jaGlsZCk6YWZ0ZXIgewoJY29udGVudDogJywgJzsKfQoKCi8qIENoaWxkIG5vdGVzICovCmgzLm5vdGVzIHsKCWZvbnQtc2l6ZTogMS4xZW07Cn0KCnVsLm5vdGVzIHsKCW1hcmdpbi1ib3R0b206IDEuMmVtOwp9Cgp1bC5ub3RlcyA+IGxpOmZpcnN0LWNoaWxkIHAgewoJbWFyZ2luLXRvcDogMDsKfQoKdWwubm90ZXMgPiBsaSB7CglwYWRkaW5nOiAuN2VtIDA7Cn0KCnVsLm5vdGVzID4gbGk6bm90KDpsYXN0LWNoaWxkKSB7Cglib3JkZXItYm90dG9tOiAxcHggI2NjYyBzb2xpZDsKfQoKCnVsLm5vdGVzID4gbGkgcDpmaXJzdC1jaGlsZCB7CgltYXJnaW4tdG9wOiAwOwp9Cgp1bC5ub3RlcyA+IGxpIHA6bGFzdC1jaGlsZCB7CgltYXJnaW4tYm90dG9tOiAwOwp9CgovKiBBZGQgcXVvdGF0aW9uIG1hcmtzIGFyb3VuZCBibG9ja3F1b3RlICovCnVsLm5vdGVzID4gbGkgYmxvY2txdW90ZSBwOm5vdCg6ZW1wdHkpOmJlZm9yZSwKbGkubm90ZSBibG9ja3F1b3RlIHA6bm90KDplbXB0eSk6YmVmb3JlIHsKCWNvbnRlbnQ6ICfigJwnOwp9Cgp1bC5ub3RlcyA+IGxpIGJsb2NrcXVvdGUgcDpub3QoOmVtcHR5KTpsYXN0LWNoaWxkOmFmdGVyLApsaS5ub3RlIGJsb2NrcXVvdGUgcDpub3QoOmVtcHR5KTpsYXN0LWNoaWxkOmFmdGVyIHsKCWNvbnRlbnQ6ICfigJ0nOwp9CgovKiBQcmVzZXJ2ZSB3aGl0ZXNwYWNlIG9uIHBsYWludGV4dCBub3RlcyAqLwp1bC5ub3RlcyBsaSBwLnBsYWludGV4dCwgbGkubm90ZSBwLnBsYWludGV4dCwgZGl2Lm5vdGUgcC5wbGFpbnRleHQgewoJd2hpdGUtc3BhY2U6IHByZS13cmFwOwp9CgovKiBEaXNwbGF5IHRhZ3Mgd2l0aGluIGNoaWxkIG5vdGVzIGlubGluZSAqLwp1bC5ub3RlcyBoMy50YWdzIHsKCWRpc3BsYXk6IGlubGluZTsKCWZvbnQtc2l6ZTogMWVtOwp9Cgp1bC5ub3RlcyBoMy50YWdzOmFmdGVyIHsKCWNvbnRlbnQ6ICcgJzsKfQoKdWwubm90ZXMgdWwudGFncyB7CglkaXNwbGF5OiBpbmxpbmU7Cn0KCnVsLm5vdGVzIHVsLnRhZ3MgbGk6bm90KDpsYXN0LWNoaWxkKTphZnRlciB7Cgljb250ZW50OiAnLCAnOwp9CgoKLyogQ2hpbGQgYXR0YWNobWVudHMgKi8KaDMuYXR0YWNobWVudHMgewoJZm9udC1zaXplOiAxLjFlbTsKfQoKdWwuYXR0YWNobWVudHMgbGkgewoJcGFkZGluZy10b3A6IC41ZW07Cn0KCnVsLmF0dGFjaG1lbnRzIGRpdi5ub3RlIHsKCW1hcmdpbi1sZWZ0OiAyZW07Cn0KCnVsLmF0dGFjaG1lbnRzIGRpdi5ub3RlIHA6Zmlyc3QtY2hpbGQgewoJbWFyZ2luLXRvcDogLjc1ZW07Cn0KCmRpdiB0YWJsZSB7Cglib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOwp9CgpkaXYgdGFibGUgdGQsIGRpdiB0YWJsZSB0aCB7Cglib3JkZXI6IDFweCAjY2NjIHNvbGlkOwoJYm9yZGVyLWNvbGxhcHNlOiBjb2xsYXBzZTsKCXdvcmQtYnJlYWs6IGJyZWFrLWFsbDsKfQoKZGl2IHRhYmxlIHRkIHA6ZW1wdHk6OmFmdGVyLCBkaXYgdGFibGUgdGggcDplbXB0eTo6YWZ0ZXIgewoJY29udGVudDogIlwwMGEwIjsKfQoKZGl2IHRhYmxlIHRkICo6Zmlyc3QtY2hpbGQsIGRpdiB0YWJsZSB0aCAqOmZpcnN0LWNoaWxkIHsKCW1hcmdpbi10b3A6IDA7Cn0KCmRpdiB0YWJsZSB0ZCAqOmxhc3QtY2hpbGQsIGRpdiB0YWJsZSB0aCAqOmxhc3QtY2hpbGQgewoJbWFyZ2luLWJvdHRvbTogMDsKfQo=">
+		<link rel="stylesheet" type="text/css" media="screen,projection" href="data:text/css;base64,LyogR2VuZXJpYyBzdHlsZXMgKi8KYm9keSB7Cglmb250OiA2Mi41JSBHZW9yZ2lhLCBUaW1lcywgc2VyaWY7Cgl3aWR0aDogNzgwcHg7CgltYXJnaW46IDAgYXV0bzsKfQoKaDIgewoJZm9udC1zaXplOiAxLjVlbTsKCWxpbmUtaGVpZ2h0OiAxLjVlbTsKCWZvbnQtZmFtaWx5OiBHZW9yZ2lhLCBUaW1lcywgc2VyaWY7Cn0KCnAgewoJbGluZS1oZWlnaHQ6IDEuNWVtOwp9CgphOmFueS1saW5rIHsKCWNvbG9yOiAjOTAwOwp9CgphOmhvdmVyLCBhOmFjdGl2ZSB7Cgljb2xvcjogIzc3NzsKfQoKQG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykgewoJYTphbnktbGluayB7CgkJY29sb3I6ICNmMDA7Cgl9CgoJYTpob3ZlciwgYTphY3RpdmUgewoJCWNvbG9yOiAjOTk5OwoJfQp9CgoKdWwucmVwb3J0IHsKCWZvbnQtc2l6ZTogMS40ZW07Cgl3aWR0aDogNjgwcHg7CgltYXJnaW46IDAgYXV0bzsKCXBhZGRpbmc6IDIwcHggMjBweDsKfQoKLyogTWV0YWRhdGEgdGFibGUgKi8KdGFibGUgewoJYm9yZGVyOiAxcHggI2NjYyBzb2xpZDsKCW92ZXJmbG93OiBhdXRvOwoJd2lkdGg6IDEwMCU7CgltYXJnaW46IC4xZW0gYXV0byAuNzVlbTsKCXBhZGRpbmc6IDAuNWVtOwp9Cg==">
+		<link rel="stylesheet" type="text/css" media="print" href="data:text/css;base64,Ym9keSB7Cglmb250OiAxMnB0ICJUaW1lcyBOZXcgUm9tYW4iLCBUaW1lcywgR2VvcmdpYSwgc2VyaWY7CgltYXJnaW46IDA7Cgl3aWR0aDogYXV0bzsKfQoKLyogUGFnZSBCcmVha3MgKHBhZ2UtYnJlYWstaW5zaWRlIG9ubHkgcmVjb2duaXplZCBieSBPcGVyYSkgKi8KaDEsIGgyLCBoMywgaDQsIGg1LCBoNiB7CglwYWdlLWJyZWFrLWFmdGVyOiBhdm9pZDsKCXBhZ2UtYnJlYWstaW5zaWRlOiBhdm9pZDsKfQoKdWwsIG9sLCBkbCB7CglwYWdlLWJyZWFrLWluc2lkZTogYXZvaWQ7Cgljb2xvci1hZGp1c3Q6IGV4YWN0Owp9CgpoMiB7Cglmb250LXNpemU6IDEuM2VtOwoJbGluZS1oZWlnaHQ6IDEuM2VtOwp9CgphIHsKCWNvbG9yOiBpbmhlcml0OwoJdGV4dC1kZWNvcmF0aW9uOiBub25lOwp9Cg==">
+	</head>
+	<body>
+		<ul class="report combineChildItems">
+			<li id="item_AJ4YA4JR" class="item blogPost">
+			<h2>1 new message</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Blog Post</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Learn UMAT Abaqus &amp; VUMAT from scratch with step-by-step 
+guide diving in subroutine variables. Get your FREE pdf guide + example 
+code inside.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2026-01-27T10:32:02+03:30</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>1NewMessage2026</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://caeassistant.com/blog/start-umat-abaqus/">https://caeassistant.com/blog/start-umat-abaqus/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>6/12/2026, 1:21:51 PM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en-US</td>
+					</tr>
+					<tr>
+					<th>Extra</th>
+						<td>Running Time: 1520
+Section: Blog</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>6/12/2026, 1:21:51 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>6/12/2026, 1:21:51 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_C322DULP">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_BB63GDHN" class="item webpage">
+			<h2>2. Finite Element Method — MUDE textbook</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>2FiniteElement</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://mude.citg.tudelft.nl/book/2025/fem/intro.html">https://mude.citg.tudelft.nl/book/2025/fem/intro.html</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/28/2026, 10:47:50 AM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/28/2026, 10:47:50 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/28/2026, 10:47:50 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_ZVGEFK3D">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_DRSLEPHD" class="item webpage">
+			<h2>4.2. CUDA Graphs — CUDA Programming Guide</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>42CUDAGraphs</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://docs.nvidia.com/cuda/archive/13.4.2/cuda-programming-guide/04-special-topics/cuda-graphs.html">https://docs.nvidia.com/cuda/archive/13.4.2/cuda-programming-guide/04-special-topics/cuda-graphs.html</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/20/2026, 4:30:22 PM</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/20/2026, 4:30:22 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/20/2026, 4:30:22 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_URFH3HX3">4.2. CUDA Graphs — CUDA Programming Guide					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_FV8CRY5B" class="item webpage">
+			<h2>4.3. Elastic Model — LAMÉ Manual</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>43ElasticModel</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.sandia.gov/files/sierra/SM_LAME_5_24/main/models/elastic.html">https://www.sandia.gov/files/sierra/SM_LAME_5_24/main/models/elastic.html</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>6/28/2026, 2:24:51 PM</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>6/28/2026, 2:24:51 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>6/28/2026, 2:24:51 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_VZ7B48CE">4.3. Elastic Model — LAMÉ Manual					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_HBF3ATB8" class="item webpage">
+			<h2>6.25. Memory Management — CUDA Runtime API Reference Manual 13.5 documentation</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>625MemoryManagement</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://docs.nvidia.com/cuda/cuda-runtime-api/cuda_runtime_api/group__CUDART__MEMORY.html">https://docs.nvidia.com/cuda/cuda-runtime-api/cuda_runtime_api/group__CUDART__MEMORY.html</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/20/2026, 4:11:52 PM</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/20/2026, 4:11:52 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/20/2026, 4:11:52 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_3K3X3BUZ">6.25. Memory Management — CUDA Runtime API Reference Manual 13.5 documentation					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_KSBS8BHL" class="item webpage">
+			<h2>Abaqus</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Finite Element Analysis for Mechanical Engineering and Civil Engineering</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2023-07-25T13:25:29+0000</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>Abaqus2023</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.3ds.com/products/simulia/abaqus">https://www.3ds.com/products/simulia/abaqus</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/20/2026, 2:16:34 PM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Title</th>
+						<td>Dassault Systèmes</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/20/2026, 2:16:34 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/20/2026, 2:16:34 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_E6XSC3SC">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_5WF2CEAM" class="item webpage">
+			<h2>Abaqus Analysis User's Guide (2016)</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>AbaqusAnalysisUsers</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="http://130.149.89.49:2080/v2016/books/usb/default.htm?startat=pt05ch22s07abm13.html">http://130.149.89.49:2080/v2016/books/usb/default.htm?startat=pt05ch22s07abm13.html</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>7/6/2026, 10:24:33 AM</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>7/6/2026, 10:24:33 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>7/6/2026, 10:24:33 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_XL3VJRVF">Abaqus Analysis User's Guide (2016)					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_8WMABUKF" class="item webpage">
+			<h2>ABAQUS Software Adopted by Major Automotive OEM for Crash Simulation</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>October 24, 2005</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2005-10-24T14:43:22+0000</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>ABAQUSSoftwareAdopted2005</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.3ds.com/newsroom/press-releases/abaqus-software-adopted-major-automotive-oem-crash-simulation">https://www.3ds.com/newsroom/press-releases/abaqus-software-adopted-major-automotive-oem-crash-simulation</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/20/2026, 2:34:09 PM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Title</th>
+						<td>Dassault Systèmes</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/20/2026, 2:34:09 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/20/2026, 2:34:09 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_L2C3QPQG">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_YJYWVTGH" class="item videoRecording">
+			<h2>Abaqus Tutorial #3 | 3D Cube with Layers | FEA | Learn Partitions</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Video Recording</td>
+					</tr>
+					<tr>
+						<th class="creator">Creator</th>
+						<td>Real Engineering Tutorials</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>In this Abaqus tutorial, we simulate the behavior of 3D printed concrete using a layered geometry approach 
+
+You'll learn:</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2025-08-09</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>realengineeringtutorialsAbaqusTutorial32025</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.youtube.com/watch?v=m2nLnaxKpjc">https://www.youtube.com/watch?v=m2nLnaxKpjc</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>6/2/2026, 9:54:43 AM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>YouTube</td>
+					</tr>
+					<tr>
+					<th>Running Time</th>
+						<td>25:54</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>6/2/2026, 9:54:43 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>6/2/2026, 9:54:43 AM</td>
+					</tr>
+				</tbody></table>
+			</li>
+
+
+			<li id="item_N8F4UZQC" class="item videoRecording">
+			<h2>Abaqus VUMAT Tutorial | Writing a Simple Elastic VUMAT Beginner Guide</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Video Recording</td>
+					</tr>
+					<tr>
+						<th class="creator">Creator</th>
+						<td>EngSoft Abaqus</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Download the Elastic VUMAT used in this video + learn Abaqus, get plug-ins, Python codes &amp; engineering consultation:
+https://www.engssoft.com
+engsofteducation@gmail.com</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2024-11-18</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>engsoftabaqusAbaqusVUMATTutorial2024</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.youtube.com/watch?v=tgfLz6aDwPk">https://www.youtube.com/watch?v=tgfLz6aDwPk</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>5/31/2026, 11:33:27 AM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>YouTube</td>
+					</tr>
+					<tr>
+					<th>Running Time</th>
+						<td>08:16</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>5/31/2026, 11:33:27 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>5/31/2026, 11:33:27 AM</td>
+					</tr>
+				</tbody></table>
+			</li>
+
+
+			<li id="item_3CTTJSK4" class="item webpage">
+			<h2>About User Subroutines and Utilities</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>UserSubroutinesUtilities</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://docs.software.vt.edu/abaqusv2025/English/SIMACAESUBRefMap/simasub-c-subroutineover.htm">https://docs.software.vt.edu/abaqusv2025/English/SIMACAESUBRefMap/simasub-c-subroutineover.htm</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/30/2026, 1:50:17 PM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Type</th>
+						<td>concept</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/30/2026, 1:50:17 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/30/2026, 1:50:17 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_P72WLT8U">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_RAUWME8Q" class="item journalArticle">
+			<h2>Accelerated finite element elastodynamic simulations using the GPU</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Peter Huthwaite</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>An approach is developed to perform explicit time domain 
+finite element simulations of elastodynamic problems on the graphical 
+processing unit, using Nvidiaʼs CUDA. Of critical importance for this 
+problem is the arrangement of nodes in memory, allowing data to be 
+loaded efficiently and minimising communication between the 
+independently executed blocks of threads. The initial stage of memory 
+arrangement is partitioning the mesh; both a well established ‘greedy’ 
+partitioner and a new, more efficient ‘aligned’ partitioner are 
+investigated. A method is then developed to efficiently arrange the 
+memory within each partition. The software is applied to three models 
+from the fields of non-destructive testing, vibrations and geophysics, 
+demonstrating a memory bandwidth of very close to the cardʼs maximum, 
+reflecting the bandwidth-limited nature of the algorithm. Comparison 
+with Abaqus, a widely used commercial CPU equivalent, validated the 
+accuracy of the results and demonstrated a speed improvement of around 
+two orders of magnitude. A software package, Pogo, incorporating these 
+developments, is released open source, downloadable from 
+http://www.pogo-fea.com/ to benefit the community.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2014-01-15</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1016/j.jcp.2013.10.017">10.1016/j.jcp.2013.10.017</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>huthwaiteAcceleratedFiniteElement2014</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.sciencedirect.com/science/article/pii/S0021999113006931">https://www.sciencedirect.com/science/article/pii/S0021999113006931</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/31/2026, 12:06:53 PM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>ScienceDirect</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>257</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>687-707</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Journal of Computational Physics</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>0021-9991</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Journal of Computational Physics</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/31/2026, 12:06:53 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/31/2026, 12:06:53 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="tags">Tags:</h3>
+				<ul class="tags">
+					<li>Elastodynamic</li>
+					<li>Finite element</li>
+					<li>GPU</li>
+					<li>Graphical processing unit</li>
+					<li>Ultrasound</li>
+				</ul>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_GCV8FS35">Full Text PDF					</li>
+					<li id="item_MPNDSGFK">ScienceDirect Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_AAHLIYM4" class="item journalArticle">
+			<h2>Advances in ultrasound elasticity imaging</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Sung Jae Kwon</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Mok Kun Jeong</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>The most troublesome of ultrasonic B-mode imaging is the 
+difficulty of accurately diagnosing cancers, benign tumors, and cysts 
+because they appear similar to each other in B-mode images. The human 
+soft tissue has different physical characteristics of ultrasound 
+depending on whether it is normal or not. In particular, cancers in soft
+ tissue tend to be harder than the surrounding tissue. Thus, ultrasound 
+elasticity imaging can be advantageously used to detect cancers. To 
+measure elasticity, a mechanical force is applied to a region of 
+interest, and the degree of deformation measured is rendered as an 
+image. Depending on the method of applying stress and measuring strain, 
+different elasticity imaging modalities have been reported, including 
+strain imaging, sonoelastography, vibro-acoustography, transient 
+elastography, acoustic radiation force impulse imaging, supersonic 
+imaging, and strain-rate imaging. In this paper, we introduce various 
+elasticity imaging methods and explore their technical principles and 
+characteristics.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2017-2-2</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1007/s13534-017-0014-7">10.1007/s13534-017-0014-7</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>kwonAdvancesUltrasoundElasticity2017</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6208475/">https://pmc.ncbi.nlm.nih.gov/articles/PMC6208475/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>9/27/2026, 12:59:38 PM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>PubMed Central</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>7</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>71-79</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Biomedical Engineering Letters</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>2093-9868</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>2</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Biomed Eng Lett</td>
+					</tr>
+					<tr>
+					<th>PMID</th>
+						<td>30603153</td>
+					</tr>
+					<tr>
+					<th>PMCID</th>
+						<td>PMC6208475</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>9/27/2026, 12:59:38 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>9/27/2026, 12:59:38 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_4R75CANV">Catalog Page					</li>
+					<li id="item_K7TARVWW">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_6LQS4PV7" class="item webpage">
+			<h2>Airbus Selects Dassault Systèmes’ SIMULIA Realistic Simulation Solutions for</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>May 21, 2007</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2007-05-21T19:42:41+0000</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>AirbusSelectsDassault2007</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.3ds.com/newsroom/press-releases/airbus-selects-dassault-systemes-simulia-realistic-simulation-solutions">https://www.3ds.com/newsroom/press-releases/airbus-selects-dassault-systemes-simulia-realistic-simulation-solutions</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/20/2026, 2:35:25 PM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Title</th>
+						<td>Dassault Systèmes</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/20/2026, 2:35:25 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/20/2026, 2:35:25 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_YSB9H3RE">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_F6C22KAL" class="item journalArticle">
+			<h2>Algebraic mesh quality metrics</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Patrick M. Knupp</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Quality metrics for structured and unstructured mesh 
+generation are placed within an algebraic framework to form a 
+mathematical theory of mesh quality metrics. The theory, based on the 
+Jacobian and related matrices, provides a means of constructing, 
+classifying, and evaluating mesh quality metrics. The Jacobian matrix is
+ factored into geometrically meaningful parts. A nodally invariant 
+Jacobian matrix can be defined for simplicial elements using a weight 
+matrix derived from the Jacobian matrix of an ideal reference element. 
+Scale and orientation-invariant algebraic mesh quality metrics are 
+defined. The singular value decomposition is used to study relationships
+ between metrics. Equivalence of the element condition number and mean 
+ratio metrics is proved. The condition number is shown to measure the 
+distance of an element to the set of degenerate elements. Algebraic 
+measures for skew, length ratio, shape, volume, and orientation are 
+defined abstractly, with specific examples given. Two combined metrics, 
+shape-volume and shape-volume orientation, are algebraically defined and
+ examples of such metrics are given. Algebraic mesh quality metrics are 
+extended to nonsimplicial elements. A series of numerical tests verifies
+ the theoretical properties of the metrics defined.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2001</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1137/S1064827500371499">10.1137/S1064827500371499</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>doi:10.1137/S1064827500371499</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://doi.org/10.1137/S1064827500371499">https://doi.org/10.1137/S1064827500371499</a></td>
+					</tr>
+					<tr>
+					<th>Extra</th>
+						<td>tex.eprint: https://doi.org/10.1137/S1064827500371499</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>23</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>193-218</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>SIAM Journal on Scientific Computing</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>1</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/28/2026, 10:56:23 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/28/2026, 10:56:23 AM</td>
+					</tr>
+				</tbody></table>
+			</li>
+
+
+			<li id="item_QLAG3DXP" class="item journalArticle">
+			<h2>An efficient and robust VUMAT implementation of elastoplastic constitutive laws in Abaqus/Explicit finite element code</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Lu Ming</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Olivier Pantalé</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>This paper describes the development of an efficient and 
+robust numerical algorithm for the implementation of elastoplastic 
+constitutive laws in the commercial non-linear finite element software 
+Abaqus/Explicit through a VUMAT FORTRAN subroutine. In the present 
+paper, while the Abaqus/Explicit uses an explicit time integration 
+scheme, the implicit radial return mapping algorithm is used to compute 
+the plastic strain, the plastic strain rate and the temperature at the 
+end of each increment instead of the widely used forward Euler approach.
+ This more complex process allows us to obtain more precise results with
+ only a slight increase of the total computational time. Corrector term 
+of the radial return scheme is obtained through the implementation of a 
+safe and robust Newton–Raphson algorithm able to converge even when the 
+piecewise defined hardening curve is not derivable everywhere. The 
+complete method of how to implement a user-defined elastoplastic 
+material model using the radial return mapping integration scheme is 
+presented in details with the application to the widely used 
+Johnson–Cook constitutive law. Five benchmark tests including one 
+element tests, necking of a circular bar and 2D and 3D Taylor impact 
+tests show the efficiency and robustness of the proposed algorithm and 
+confirm the improved efficiency in terms of precision, stability and 
+solution CPU time. Finally, three alternative constitutive laws (the 
+TANH, modified TANH and Bäker laws) are presented, implemented through 
+our VUMAT routine and tested.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2018</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1051/meca/2018021">10.1051/meca/2018021</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>mingEfficientRobustVUMAT2018</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.mechanics-industry.org/articles/meca/abs/2018/03/mi170114/mi170114.html">https://www.mechanics-industry.org/articles/meca/abs/2018/03/mi170114/mi170114.html</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>5/31/2026, 11:30:00 AM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>www.mechanics-industry.org</td>
+					</tr>
+					<tr>
+					<th>License</th>
+						<td>© AFM, EDP Sciences 2018</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>19</td>
+					</tr>
+					<tr>
+					<th>Publisher</th>
+						<td>EDP Sciences</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>308</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Mechanics &amp; Industry</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>2257-7777, 2257-7750</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>3</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Mechanics &amp; Industry</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>5/31/2026, 11:30:00 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>5/31/2026, 11:30:00 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_TFSWMVHV">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_TUGVM4PQ" class="item journalArticle">
+			<h2>Analyzing the potential of GPGPUs for real-time explicit finite element analysis of soft tissue deformation using CUDA</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Vukasin Strbac</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Jos Vander Sloten</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Nele Famaey</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>As the presence of finite element implementations on General 
+Purpose Graphics Processing Units (GPGPUs) is the literature increases, 
+detailed and in-breadth testing of the hardware is somewhat lacking. We 
+present an implementation and detailed analysis of an FE algorithm 
+designed for real-time solution, particularly aimed at elasticity 
+problems applied to soft tissue deformation. An efficient parallel 
+implementation of Total Lagrangian Explicit Dynamics implementation is 
+elucidated and the potential for real-time execution is examined. It is 
+shown that in conjunction with modern computing architectures, solution 
+times can be significantly reduced, depending on the solution strategy. 
+The usability of the method is investigated by conducting a broad assay 
+on ranging model sizes and different cards and comparing to an 
+industry-proven FE code Abaqus. In doing so, we study the effect of 
+using single/double precision computation, quantify and present error 
+measurements as a function of the number of time-steps. We also examine 
+the usage of a special texture memory space and its effect on 
+computation for different devices. Adding material complexity in the 
+form of a tissue damage model is presented and its computational impact 
+elucidated. The aggregate results show that, for a particular set of 
+problems, it is possible to compute a simple set of test cases 30–120 
+times faster than current commercial solutions. According to the 
+speedups achieved, an indication is provided that the GPGPU technology 
+shows promise in the undertaking of real-time FE computation.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2015-11-01</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1016/j.finel.2015.07.005">10.1016/j.finel.2015.07.005</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>strbacAnalyzingPotentialGPGPUs2015</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.sciencedirect.com/science/article/pii/S0168874X15001080">https://www.sciencedirect.com/science/article/pii/S0168874X15001080</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>8/26/2026, 10:01:31 AM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>ScienceDirect</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>105</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>79-89</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Finite Elements in Analysis and Design</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>0168-874X</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Finite Elements in Analysis and Design</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>8/26/2026, 10:01:31 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>8/26/2026, 10:01:31 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="tags">Tags:</h3>
+				<ul class="tags">
+					<li>Finite element method</li>
+					<li>Biomechanics</li>
+					<li>Explicit</li>
+					<li>GPGPU</li>
+					<li>Nonlinear solver</li>
+					<li>Parallelization</li>
+					<li>Real-time</li>
+					<li>Soft tissue deformation</li>
+					<li>Time integration</li>
+				</ul>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_TFDI2HAK">ScienceDirect Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_5J37MJZM" class="item journalArticle">
+			<h2>Artificial intelligence - based ultrasound elastography for disease evaluation -&nbsp;a narrative review</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Xian-Ya Zhang</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Qi Wei</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Ge-Ge Wu</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Qi Tang</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Xiao-Fang Pan</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Gong-Quan Chen</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Di Zhang</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Christoph F. Dietrich</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Xin-Wu Cui</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Ultrasound elastography (USE) provides complementary 
+information of tissue stiffness and elasticity to conventional 
+ultrasound imaging. It is noninvasive and free of radiation, and has 
+become a valuable tool to improve diagnostic performance with 
+conventional ultrasound imaging. However, the diagnostic accuracy will 
+be reduced due to high operator-dependence and intra- and inter-observer
+ variability in visual observations of radiologists. Artificial 
+intelligence (AI) has great potential to perform automatic medical image
+ analysis tasks to provide a more objective, accurate and intelligent 
+diagnosis. More recently, the enhanced diagnostic performance of AI 
+applied to USE have been demonstrated for various disease evaluations. 
+This review provides an overview of the basic concepts of USE and AI 
+techniques for clinical radiologists and then introduces the 
+applications of AI in USE imaging that focus on the following anatomical
+ sites: liver, breast, thyroid and other organs for lesion detection and
+ segmentation, machine learning (ML) - assisted classification and 
+prognosis prediction. In addition, the existing challenges and future 
+trends of AI in USE are also discussed.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2023-6-02</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.3389/fonc.2023.1197447">10.3389/fonc.2023.1197447</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>zhangArtificialIntelligenceBased2023</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10272784/">https://pmc.ncbi.nlm.nih.gov/articles/PMC10272784/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>8/26/2026, 9:46:06 AM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>PubMed Central</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>13</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>1197447</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Frontiers in Oncology</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>2234-943X</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Front Oncol</td>
+					</tr>
+					<tr>
+					<th>PMID</th>
+						<td>37333814</td>
+					</tr>
+					<tr>
+					<th>PMCID</th>
+						<td>PMC10272784</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>8/26/2026, 9:46:06 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>8/26/2026, 9:46:06 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_VDFIQQTP">Catalog Page					</li>
+					<li id="item_U3ABTC49">Full Text					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_W5P8EVG4" class="item journalArticle">
+			<h2>Artificial Intelligence-Aided Detection of Breast Cancer Using Elastography: A Meta-Analysis of Diagnostic Test Accuracy</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Ibrahim Elmakaty</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Ruba Abdo</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Amr Ouda</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Mohamed Elmarasi</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Mohamed Elahtem</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Yaman Khamis</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Mohammed Imad Malki</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Breast cancer (BC) remains a major global health burden, 
+consistently standing as the foremost contributor to cancer-related 
+illness and death among women across the world. This meta-analysis aimed
+ to evaluate the diagnostic accuracy of AI-assisted ultrasound 
+elastography (UE) for BC detection by considering various factors, such 
+as AI models, segmentation, cross-validation, data augmentation, the 
+evaluation phase, and the addition of conventional ultrasound. PubMed, 
+Cumulative Index to Nursing and Allied Health Literature, Embase, 
+Scopus, and Web of Science were searched from inception to 22 June 2025,
+ for observational studies using any AI-aided UE modality in BC 
+classification compared to histopathology. We extracted binary 
+diagnostic accuracy data and employed the split component synthesis 
+method for pooled outcomes. Out of 501 identified records, 39 studies 
+(6191 samples) were included in the meta-analysis. The overall 
+diagnostic performance showed 90.3% sensitivity (95% confidence interval
+ [CI] 86.4–93.1%), 88.0% specificity (95% CI 83.6%–91.4), a positive 
+likelihood ratio of 7.5 (95% CI 5.4–10.5), a negative likelihood ratio 
+of 0.110 (95% CI 0.078–0.156), and a diagnostic odds ratio of 68.3 (95% 
+CI 42.3–110.1). Heterogeneity was substantial (I2 = 78.0%), and the 
+funnel plot demonstrated mild positive asymmetry. Subgroup analyses 
+indicated improved diagnostic performance in studies that employed 
+automatic or no segmentation, cross-validation, data augmentation, 
+retrospective designs, models evaluated during the training phase, 
+classical machine learning approaches, and the combination of B-mode 
+ultrasound with elastography. Despite the presence of heterogeneity and 
+the possibility of overestimation, AI-aided UE demonstrated superior 
+diagnostic performance compared to UE alone. Researchers should consider
+ adopting automatic segmentation, cross-validation, augmentation, and 
+combining UE with conventional ultrasound. Our meta-analysis also 
+explored the potential integration of AI-aided UE into breast cancer 
+screening practices.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2026/3</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.3390/ai7030107">10.3390/ai7030107</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>elmakatyArtificialIntelligenceAidedDetection2026</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.mdpi.com/2673-2688/7/3/107">https://www.mdpi.com/2673-2688/7/3/107</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>8/26/2026, 9:50:16 AM</td>
+					</tr>
+					<tr>
+					<th>Short Title</th>
+						<td>Artificial Intelligence-Aided Detection of Breast Cancer Using Elastography</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>www.mdpi.com</td>
+					</tr>
+					<tr>
+					<th>License</th>
+						<td>http://creativecommons.org/licenses/by/3.0/</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>7</td>
+					</tr>
+					<tr>
+					<th>Publisher</th>
+						<td>Multidisciplinary Digital Publishing Institute</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>107</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>AI</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>2673-2688</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>3</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>8/26/2026, 9:50:16 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>8/26/2026, 9:50:16 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="tags">Tags:</h3>
+				<ul class="tags">
+					<li>artificial intelligence</li>
+					<li>breast cancer</li>
+					<li>detection</li>
+					<li>elastography</li>
+					<li>ultrasound</li>
+				</ul>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_QSI8499N">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_MCL2ZA3J" class="item journalArticle">
+			<h2>Can physics-informed neural networks beat the finite element method?</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Tamara G Grossmann</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Urszula Julia Komorowska</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Jonas Latz</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Carola-Bibiane Schönlieb</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Partial differential equations (PDEs) play a fundamental role 
+in the mathematical modelling of many processes and systems in physical,
+ biological and other sciences. To simulate such processes and systems, 
+the solutions of PDEs often need to be approximated numerically. The 
+finite element method, for instance, is a usual standard methodology to 
+do so. The recent success of deep neural networks at various 
+approximation tasks has motivated their use in the numerical solution of
+ PDEs. These so-called physics-informed neural networks and their 
+variants have shown to be able to successfully approximate a large range
+ of PDEs. So far, physics-informed neural networks and the finite 
+element method have mainly been studied in isolation of each other. In 
+this work, we compare the methodologies in a systematic computational 
+study. Indeed, we employ both methods to numerically solve various 
+linear and nonlinear PDEs: Poisson in 1D, 2D and 3D, Allen–Cahn in 1D, 
+semilinear Schrödinger in 1D and 2D. We then compare computational costs
+ and approximation accuracies. In terms of solution time and accuracy, 
+physics-informed neural networks have not been able to outperform the 
+finite element method in our study. In some experiments, they were 
+faster at evaluating the solved PDE.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2024-5-23</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1093/imamat/hxae011">10.1093/imamat/hxae011</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>grossmannCanPhysicsinformedNeural2024</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11197852/">https://pmc.ncbi.nlm.nih.gov/articles/PMC11197852/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/20/2026, 12:27:33 PM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>PubMed Central</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>89</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>143-174</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Ima Journal of Applied Mathematics</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>0272-4960</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>1</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>IMA J Appl Math</td>
+					</tr>
+					<tr>
+					<th>PMID</th>
+						<td>38933736</td>
+					</tr>
+					<tr>
+					<th>PMCID</th>
+						<td>PMC11197852</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/20/2026, 12:27:33 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/20/2026, 12:27:33 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_PU93CULL">Catalog Page					</li>
+					<li id="item_CL74AYFN">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_Y3SBE3BN" class="item webpage">
+			<h2>Cancer</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>WHO fact sheet on cancer providing information on the health 
+burden of different types of cancer, causes, risk factors, prevention, 
+early diagnosis, treatment, palliative care, and WHO's work in this 
+area.</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>Cancer</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.who.int/news-room/fact-sheets/detail/cancer">https://www.who.int/news-room/fact-sheets/detail/cancer</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/11/2026, 2:41:53 PM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/11/2026, 2:41:53 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/11/2026, 2:41:53 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_HDUWLYKQ">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_QXH38A3J" class="item webpage">
+			<h2>CINT2006 Result: NEC Corporation Express5800/T120f (Intel Xeon E5-2620 v3)</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>CINT2006ResultNEC</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://spec.org/cpu2006/results/res2015q1/cpu2006-20150309-35374.html">https://spec.org/cpu2006/results/res2015q1/cpu2006-20150309-35374.html</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/27/2026, 2:24:40 PM</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/27/2026, 2:24:40 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/27/2026, 2:24:40 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_RA3G7PLQ">CINT2006 Result: NEC Corporation Express5800/T120f (Intel Xeon E5-2620 v3)					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_4VA7QWXF" class="item journalArticle">
+			<h2>Coupling of a multi-GPU accelerated elasto-visco-plastic fast 
+Fourier transform constitutive model with the implicit finite element 
+method</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Adnan Eghtesad</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Kai Germaschewski</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Marko Knezevic</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>This paper presents an implementation of the 
+elasto-visco-plastic fast Fourier transform (EVPFFT) crystal plasticity 
+model in the implicit finite element (FE) method of Abaqus standard 
+through a user material (UMAT) subroutine to provide a constitutive 
+relationship between stress and strain at FE integration points. To 
+facilitate the implicit coupling ensuring fast convergence rates, an 
+analytical Jacobian is derived. The constitutive response at every 
+integration point is obtained by the full-field homogenization over an 
+explicit microstructural cell. The implementation is a parallel 
+computing approach involving multi-core central processing units (CPUs) 
+and graphics processing units (GPUs) for computationally efficient 
+simulations of large plastic deformation of metallic components with 
+arbitrary geometry and loading boundary conditions. To this end, the 
+EVPFFT solver takes advantages of GPU acceleration utilizing Nvidia’s 
+high performance computing software development kit (SDK) compiler and 
+compute unified device architecture (CUDA) FFT libraries, while the FE 
+solver leverages the message passing interface (MPI) for parallelism 
+across CPUs. The high-performance hybrid CPU-GPU multi-level framework 
+is referred to as FE-GPU-EVPCUFFT. Simulations of simple compression of 
+Cu and large strain cyclic reversals of dual phase (DP) 590 have been 
+used to benchmark the accuracy of the implementation in predicting the 
+mechanical response and texture evolution. Subsequently, two 
+applications are presented to illustrate the potential and utility of 
+the multi-level simulation strategy: 4-point bending of textured Zr 
+bars, in which the model captures the shape variations as a consequence 
+of texture with respect to the bending plane and another bending of 
+DP1180, in which the model reveals details of spatial micromechanical 
+fields.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2022-06-01</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1016/j.commatsci.2022.111348">10.1016/j.commatsci.2022.111348</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>eghtesadCouplingMultiGPUAccelerated2022</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.sciencedirect.com/science/article/pii/S092702562200132X">https://www.sciencedirect.com/science/article/pii/S092702562200132X</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>6/23/2026, 10:56:50 AM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>ScienceDirect</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>208</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>111348</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Computational Materials Science</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>0927-0256</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Computational Materials Science</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>6/23/2026, 10:56:50 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>6/23/2026, 10:56:50 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="tags">Tags:</h3>
+				<ul class="tags">
+					<li>Crystal plasticity</li>
+					<li>FE-GPU-EVPCUFFT</li>
+					<li>Finite element method</li>
+					<li>Microstructures</li>
+					<li>Parallel computing</li>
+				</ul>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_C83QWWDR">ScienceDirect Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_5INY4W2D" class="item webpage">
+			<h2>CUDA C++ Programming Guide — CUDA C++ Programming Guide</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>CUDAProgrammingGuide</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://docs.nvidia.com/cuda/archive/13.0.0/cuda-c-programming-guide/index.html">https://docs.nvidia.com/cuda/archive/13.0.0/cuda-c-programming-guide/index.html</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/20/2026, 4:22:33 PM</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/20/2026, 4:22:33 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/20/2026, 4:22:33 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_4H8LKPPT">CUDA C++ Programming Guide — CUDA C++ Programming Guide					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_PZI4IZ3T" class="item journalArticle">
+			<h2>Deep learning based classification of breast tumors with shear-wave elastography</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Qi Zhang</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Yang Xiao</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Wei Dai</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Jingfeng Suo</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Congzhi Wang</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Jun Shi</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Hairong Zheng</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>This study aims to build a deep learning (DL) architecture for
+ automated extraction of learned-from-data image features from the 
+shear-wave elastography (SWE), and to evaluate the DL architecture in 
+differentiation between benign and malignant breast tumors. We construct
+ a two-layer DL architecture for SWE feature extraction, comprised of 
+the point-wise gated Boltzmann machine (PGBM) and the restricted 
+Boltzmann machine (RBM). The PGBM contains task-relevant and 
+task-irrelevant hidden units, and the task-relevant units are connected 
+to the RBM. Experimental evaluation was performed with five-fold cross 
+validation on a set of 227 SWE images, 135 of benign tumors and 92 of 
+malignant tumors, from 121 patients. The features learned with our DL 
+architecture were compared with the statistical features quantifying 
+image intensity and texture. Results showed that the DL features 
+achieved better classification performance with an accuracy of 93.4%, a 
+sensitivity of 88.6%, a specificity of 97.1%, and an area under the 
+receiver operating characteristic curve of 0.947. The DL-based method 
+integrates feature learning with feature selection on SWE. It may be 
+potentially used in clinical computer-aided diagnosis of breast cancer.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2016-12-01</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1016/j.ultras.2016.08.004">10.1016/j.ultras.2016.08.004</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>zhangDeepLearningBased2016</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.sciencedirect.com/science/article/pii/S0041624X16301378">https://www.sciencedirect.com/science/article/pii/S0041624X16301378</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>9/19/2026, 11:18:18 AM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>ScienceDirect</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>72</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>150-157</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Ultrasonics</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>0041-624X</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Ultrasonics</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>9/19/2026, 11:18:18 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>9/19/2026, 11:18:18 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="tags">Tags:</h3>
+				<ul class="tags">
+					<li>Breast tumors</li>
+					<li>Computer-aided diagnosis</li>
+					<li>Deep learning</li>
+					<li>Point-wise gated Boltzmann machine</li>
+					<li>Shear-wave elastography</li>
+				</ul>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_ZEQUY95G">ScienceDirect Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_2PME9XXQ" class="item journalArticle">
+			<h2>Deep Learning Model for Breast Shear Wave Elastography to Improve
+ Breast Cancer Diagnosis (INSPiRED 006): An International, Multicenter 
+Analysis</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Lie Cai</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>André Pfob</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Richard G. Barr</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Volker Duda</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Zaher Alwafai</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Corinne Balleyguier</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Dirk-André Clevert</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Sarah Fastner</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Christina Gomez</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Manuela Goncalo</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Ines Gruber</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Markus Hahn</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Panagiotis Kapetas</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Juliane Nees</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Ralf Ohlinger</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Fabian Riedel</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Matthieu Rutten</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Anne Stieber</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Riku Togawa</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Chris Sidey-Gibbons</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Mitsuhiro Tozaki</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Sebastian Wojcinski</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Joerg Heil</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Michael Golatta</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>PurposeShear wave elastography (SWE) has been investigated as a
+ complement to B-mode ultrasound for breast cancer diagnosis. Although 
+multicenter trials suggest benefits for patients with Breast Imaging 
+Reporting and Data System (BI-RADS) 4(a) breast masses, widespread 
+adoption remains limited because of the absence of validated velocity 
+thresholds. This study aims to develop and validate a deep learning (DL)
+ model using SWE images (artificial intelligence [AI]-SWE) for BI-RADS 3
+ and 4 breast masses and compare its performance with human experts 
+using B-mode ultrasound.MethodsWe used data from an international, 
+multicenter trial (ClinicalTrials.gov identifier: NCT02638935) 
+evaluating SWE in women with BI-RADS 3 or 4 breast masses across 12 
+institutions in seven countries. Images from 11 sites were used to 
+develop an EfficientNetB1-based DL model. An external validation was 
+conducted using data from the 12th site. Another validation was 
+performed using the latest SWE software from a separate institutional 
+cohort. Performance metrics included sensitivity, specificity, 
+false-positive reduction, and area under the receiver operator curve 
+(AUROC).ResultsThe development set included 924 patients (4,026 images);
+ the external validation sets included 194 patients (562 images) and 176
+ patients (188 images, latest SWE software). AI-SWE achieved an AUROC of
+ 0.94 (95% CI, 0.91 to 0.96) and 0.93 (95% CI, 0.88 to 0.98) in the two 
+external validation sets. Compared with B-mode ultrasound, AI-SWE 
+significantly reduced false-positive rates by 62.1% (20.4% [30/147] v 
+53.8% [431/801]; P &lt; .001) and 38.1% (33.3% [14/42] v 53.8% 
+[431/801]; P &lt; .001), with comparable sensitivity (97.9% [46/47] and 
+97.8% [131/134] v 98.1% [311/317]; P = .912 and P = 
+.810).ConclusionAI-SWE demonstrated accuracy comparable with human 
+experts in malignancy detection while significantly reducing 
+false-positive imaging findings (ie, unnecessary biopsies). Future 
+studies should explore its integration into multimodal breast cancer 
+diagnostics.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2025-11-10</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1200/JCO-24-02681">10.1200/JCO-24-02681</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>caiDeepLearningModel2025</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://ascopubs.org/doi/abs/10.1200/JCO-24-02681">https://ascopubs.org/doi/abs/10.1200/JCO-24-02681</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>9/19/2026, 11:24:16 AM</td>
+					</tr>
+					<tr>
+					<th>Short Title</th>
+						<td>Deep Learning Model for Breast Shear Wave Elastography to Improve Breast Cancer Diagnosis (INSPiRED 006)</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>ascopubs.org (Atypon)</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>43</td>
+					</tr>
+					<tr>
+					<th>Publisher</th>
+						<td>Wolters Kluwer</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>3482-3493</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Journal of Clinical Oncology</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>0732-183X</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>32</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>J Clin Oncol</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>9/19/2026, 11:24:17 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>9/19/2026, 11:24:17 AM</td>
+					</tr>
+				</tbody></table>
+			</li>
+
+
+			<li id="item_PRJV97QN" class="item webpage">
+			<h2>Documentation</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>HexHPC Cluster Documentation# Welcome to the documentation. 
+Here you’ll find many different pages with general explanations and 
+specific instructions on how to use a HPC cluster.
+New to the Linux command line? Work through the Command line for 
+beginners tutorial first. You need it for everything on this cluster.
+Important Limitations# HexHPC is a demonstration and teaching system 
+created from old and existing hardware. While we try to to keep the 
+system stable, there is no guarantee that it will be available at all 
+times. It may be offline for maintenance, or even break down without 
+warning. If you need stable and reliable HPC resources for your work, 
+please consider using the LRZ Linux Cluster or a tier1 system like 
+Jupiter instead.</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>Documentation</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://hexhpc.th-deg.de/docs/">https://hexhpc.th-deg.de/docs/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/28/2026, 9:13:34 AM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en-us</td>
+					</tr>
+					<tr>
+					<th>Website Title</th>
+						<td>Welcome to the HexHPC cluster</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/28/2026, 9:13:34 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/28/2026, 9:13:34 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_4F8XVP75">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_YPHPBEAE" class="item journalArticle">
+			<h2>Eighty Years of the Finite Element Method: Birth, Evolution, and Future</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Wing Kam Liu</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Shaofan Li</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Harold S. Park</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>This document presents comprehensive historical accounts on 
+the developments of finite element methods (FEM) since 1941, with a 
+specific emphasis on developments related to solid mechanics. We present
+ a historical overview beginning with the theoretical formulations and 
+origins of the FEM, while discussing important developments that have 
+enabled the FEM to become the numerical method of choice for so many 
+problems rooted in solid mechanics.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2022-10-01</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1007/s11831-022-09740-9">10.1007/s11831-022-09740-9</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>liuEightyYearsFinite2022</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://doi.org/10.1007/s11831-022-09740-9">https://doi.org/10.1007/s11831-022-09740-9</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/28/2026, 11:27:08 AM</td>
+					</tr>
+					<tr>
+					<th>Short Title</th>
+						<td>Eighty Years of the Finite Element Method</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>Springer Link</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>29</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>4431-4453</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Archives of Computational Methods in Engineering</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>1886-1784</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>6</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Arch Computat Methods Eng</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/28/2026, 11:27:08 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/28/2026, 11:27:08 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_55G4HKUM">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_2X8ED3DP" class="item webpage">
+			<h2>Explicit Dynamic Analysis</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>ExplicitDynamicAnalysis</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://docs.software.vt.edu/abaqusv2025/English/SIMACAEANLRefMap/simaanl-c-expdynamic.htm">https://docs.software.vt.edu/abaqusv2025/English/SIMACAEANLRefMap/simaanl-c-expdynamic.htm</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/30/2026, 1:30:36 PM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Type</th>
+						<td>concept</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/30/2026, 1:30:36 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/30/2026, 1:30:36 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_SX765UNI">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_X39T4CKW" class="item webpage">
+			<h2>FIGURE 6. Ultrasound elastography techniques: (a) strain elastography,...</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Download scientific diagram | Ultrasound elastography 
+techniques: (a) strain elastography, (b) transient elastography and (c) 
+endoscopic ultrasound shear wave elastography (EUS-SWE). For strain 
+elastography, excitation methods include statically induced displacement
+ through active external compression or passively induced physiological 
+motion to produce normal stress. Dynamic vibration compression at the 
+tissue surface is to produce shear waves in transient elastography. 
+EUS-SWE induced tissue displacement and shear waves by acoustic 
+radiation force impulse excitation have been used in clinical endoscopes
+ for detecting bowel cancer in real time. 26 from publication: 
+Fundamentals of Bowel Cancer for Biomedical Engineers | Bowel cancer is a
+ multifactorial disease arising from a combination of genetic 
+predisposition and environmental factors. Detection of bowel cancer and 
+its precursor lesions is predominantly performed by either visual 
+inspection of the colonic mucosa during endoscopy or... | Cancer 
+Diagnostics, Colorectal Cancer and Lesion | ResearchGate, the 
+professional network for scientists.</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>FIGURE6Ultrasound</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.researchgate.net/figure/Ultrasound-elastography-techniques-a-strain-elastography-b-transient-elastography_fig4_367332606">https://
+www.researchgate.net/figure/Ultrasound-elastography-techniques-a-strain-
+elastography-b-transient-elastography_fig4_367332606</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/14/2026, 10:04:03 AM</td>
+					</tr>
+					<tr>
+					<th>Short Title</th>
+						<td>FIGURE 6. Ultrasound elastography techniques</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Title</th>
+						<td>ResearchGate</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/14/2026, 10:04:03 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/14/2026, 10:04:03 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_9UGDYFPK">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_PRE63VQA" class="item webpage">
+			<h2>Finite Element Method - an overview | ScienceDirect Topics</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>FiniteElementMethod</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.sciencedirect.com/topics/engineering/finite-element-method">https://www.sciencedirect.com/topics/engineering/finite-element-method</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/3/2026, 2:11:33 PM</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/3/2026, 2:11:33 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/3/2026, 2:11:33 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_F4FIKCFE">Finite Element Method - an overview | ScienceDirect Topics					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_6Z2WYSBW" class="item journalArticle">
+			<h2>From Anatomy to Functional and Molecular Biomarker Imaging, and 
+Therapy: Ultrasound is Safe, Ultrafast, Portable, and Inexpensive</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Shiying Wang</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>John A. Hossack</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Alexander L. Klibanov</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Ultrasound is the most widely used medical imaging modality 
+worldwide. It is abundant, extremely safe, portable and inexpensive. In 
+this review, we consider some of the current development trends for 
+ultrasound imaging, which build upon its current strength and the 
+popularity it experiences among medical imaging professional users., 
+Ultrasound has rapidly expanded beyond traditional radiology departments
+ and cardiology practices. Computing power and data processing 
+capabilities of commonly available electronics put ultrasound systems in
+ a labcoat pocket or on a user’s mobile phone. Taking advantage of new 
+contributions and discoveries in ultrasound physics, signal processing 
+algorithms, and electronics, the performance of ultrasound systems and 
+transducers have progressed in terms of them becoming smaller, with 
+higher imaging performance, and having lower cost. Ultrasound operates 
+in real time, now at ultrafast speeds: KHz frame rates are already 
+achieved by many systems., Ultrasound has progressed beyond anatomical 
+imaging and monitoring blood flow in large vessels. With clinical 
+approval of ultrasound contrast agents (gas-filled microbubbles) that 
+are administered in the bloodstream, tissue perfusion studies are now 
+routine. Through the use of modern ultrasound pulse sequences, 
+individual microbubbles, with sub-picogram mass, can be detected and 
+observed in real time, many centimeters deep in the body. Ultrasound 
+imaging has broken the wavelength barrier: by tracking positions of 
+microbubbles within the vasculature, super-resolution imaging has been 
+made possible. Ultrasound can now trace the smallest vessels and 
+capillaries, and obtain blood velocity data in those vessels., Molecular
+ ultrasound imaging has now moved closer to clinic: the use of 
+microbubbles with a specific affinity to endothelial biomarkers allows 
+selective accumulation and retention of ultrasound contrast in the areas
+ of ischemic injury, inflammation, or neoangiogenesis. This will aid in 
+non-invasive molecular imaging, and may provide additional help with 
+real-time guidance of biopsy, surgery, and ablation procedures., The 
+ultrasound field can be tightly focused inside the body, many 
+centimeters deep, with millimeter precision, and ablate lesions by 
+energy deposition, with thermal or mechanical bioeffects. Some of such 
+treatments are already in clinical use, with more indications 
+progressing through the clinical trial stage. In conjunction with 
+intravascular microbubbles, focused ultrasound can be used for 
+tissue-specific drug delivery: localized triggered release of 
+sequestered drugs from particles in the bloodstream may take time to get
+ to clinic. A combination of intravascular microbubbles with circulating
+ drug and low power ultrasound allows transient opening of vascular 
+endothelial barriers, including blood brain barrier; this approach has 
+reached clinical trial stage. Therefore, the drugs that normally would 
+not be getting to the target tissue in the brain will now have an 
+opportunity to produce therapeutic efficacy., Overall, medical 
+ultrasound is developing at a brisk rate, even in an environment where 
+other imaging modalities are also advancing rapidly and may be 
+considered more lucrative. With all the current advances that we 
+discuss, and many more to come, ultrasound may help solve many problems 
+that modern medicine is facing.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2020-9</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1097/RLI.0000000000000675">10.1097/RLI.0000000000000675</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>wangAnatomyFunctionalMolecular2020</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10290890/">https://pmc.ncbi.nlm.nih.gov/articles/PMC10290890/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/11/2026, 3:02:15 PM</td>
+					</tr>
+					<tr>
+					<th>Short Title</th>
+						<td>From Anatomy to Functional and Molecular Biomarker Imaging, and Therapy</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>PubMed Central</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>55</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>559-572</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Investigative radiology</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>0020-9996</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>9</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Invest Radiol</td>
+					</tr>
+					<tr>
+					<th>PMID</th>
+						<td>32776766</td>
+					</tr>
+					<tr>
+					<th>PMCID</th>
+						<td>PMC10290890</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/11/2026, 3:02:15 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/11/2026, 3:02:15 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_ESSGAG98">Catalog Page					</li>
+					<li id="item_622V86ZZ">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_A99MF5ET" class="item webpage">
+			<h2>Group versus Phase Velocity of Shear Waves in Soft Tissues - Kevin J. Parker, Juvenal Ormachea, Zaegyoo Hah, 2018</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>GroupPhaseVelocity</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://journals.sagepub.com/doi/full/10.1177/0161734618796217">https://journals.sagepub.com/doi/full/10.1177/0161734618796217</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/3/2026, 1:48:04 PM</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/3/2026, 1:48:04 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/3/2026, 1:48:04 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_H4YURXSK">Group versus Phase Velocity of Shear Waves in Soft Tissues - Kevin J. Parker, Juvenal Ormachea, Zaegyoo Hah, 2018					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_76KKTKP2" class="item journalArticle">
+			<h2>Guidelines for Finite Element Modeling of Acoustic Radiation Force-Induced Shear Wave Propagation in Tissue-Mimicking Media</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Mark L. Palmeri</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Bo Qiang</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Shigao Chen</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Matthew W. Urban</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Ultrasound shear wave elastography is emerging as an important
+ imaging modality for evaluating tissue material properties. In its 
+practice, some systematic biases have been associated with ultrasound 
+frequencies, focal depths and configuration, transducer types (linear 
+versus curvilinear), along with displacement estimation and shear wave 
+speed estimation algorithms. Added to that, soft tissues are not purely 
+elastic, so shear waves will travel at different speeds depending on 
+their spectral content, which can be modulated by the acoustic radiation
+ force excitation focusing, duration and the frequency-dependent 
+stiffness of the tissue. To understand how these different acquisition 
+and material property parameters may affect measurements of shear wave 
+velocity, simulations of the propagation of shear waves generated by 
+acoustic radiation force excitations in viscoelastic media are a very 
+important tool. This article serves to provide an in-depth description 
+of how these simulations are performed. The general scheme is broken 
+into three components: (1) simulation of the three-dimensional acoustic 
+radiation force push beam, (2) applying that force distribution to a 
+finite element model, and (3) extraction of the motion data for 
+post-processing. All three components will be described in detail and 
+combined to create a simulation platform that is powerful for developing
+ and testing algorithms for academic and industrial researchers involved
+ in making quantitative shear wave-based measurements of tissue material
+ properties.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2017-1</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1109/TUFFC.2016.2641299">10.1109/TUFFC.2016.2641299</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>palmeriGuidelinesFiniteElement2017</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5310216/">https://pmc.ncbi.nlm.nih.gov/articles/PMC5310216/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>8/26/2026, 9:52:23 AM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>PubMed Central</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>64</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>78-92</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>IEEE transactions on ultrasonics, ferroelectrics, and frequency control</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>0885-3010</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>1</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>IEEE Trans Ultrason Ferroelectr Freq Control</td>
+					</tr>
+					<tr>
+					<th>PMID</th>
+						<td>28026760</td>
+					</tr>
+					<tr>
+					<th>PMCID</th>
+						<td>PMC5310216</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>8/26/2026, 9:52:23 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>8/26/2026, 9:52:23 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_BZWPWAAM">Catalog Page					</li>
+					<li id="item_BB7234LF">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_LWE6677D" class="item journalArticle">
+			<h2>Guidelines for Finite Element Modeling of Acoustic Radiation Force-Induced Shear Wave Propagation in Tissue-Mimicking Media</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Mark L. Palmeri</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Bo Qiang</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Shigao Chen</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Matthew W. Urban</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Ultrasound shear wave elastography is emerging as an important
+ imaging modality for evaluating tissue material properties. In its 
+practice, some systematic biases have been associated with ultrasound 
+frequencies, focal depths and configuration, transducer types (linear 
+versus curvilinear), along with displacement estimation and shear wave 
+speed estimation algorithms. Added to that, soft tissues are not purely 
+elastic, so shear waves will travel at different speeds depending on 
+their spectral content, which can be modulated by the acoustic radiation
+ force excitation focusing, duration and the frequency-dependent 
+stiffness of the tissue. To understand how these different acquisition 
+and material property parameters may affect measurements of shear wave 
+velocity, simulations of the propagation of shear waves generated by 
+acoustic radiation force excitations in viscoelastic media are a very 
+important tool. This article serves to provide an in-depth description 
+of how these simulations are performed. The general scheme is broken 
+into three components: (1) simulation of the three-dimensional acoustic 
+radiation force push beam, (2) applying that force distribution to a 
+finite element model, and (3) extraction of the motion data for 
+post-processing. All three components will be described in detail and 
+combined to create a simulation platform that is powerful for developing
+ and testing algorithms for academic and industrial researchers involved
+ in making quantitative shear wave-based measurements of tissue material
+ properties.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2017-1</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1109/TUFFC.2016.2641299">10.1109/TUFFC.2016.2641299</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>palmeriGuidelinesFiniteElement2017a</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5310216/">https://pmc.ncbi.nlm.nih.gov/articles/PMC5310216/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>9/27/2026, 1:53:44 PM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>PubMed Central</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>64</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>78-92</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>IEEE transactions on ultrasonics, ferroelectrics, and frequency control</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>0885-3010</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>1</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>IEEE Trans Ultrason Ferroelectr Freq Control</td>
+					</tr>
+					<tr>
+					<th>PMID</th>
+						<td>28026760</td>
+					</tr>
+					<tr>
+					<th>PMCID</th>
+						<td>PMC5310216</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>9/27/2026, 1:53:44 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>9/27/2026, 1:53:44 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_FKM2CVIN">Catalog Page					</li>
+					<li id="item_3N5AK5KN">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_PL9RJ2C6" class="item webpage">
+			<h2>Introduction to Abaqus</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>The capabilities of the Abaqus finite element analysis 
+technology have been proven to be reliable, robust, and accurate for 
+many years in a variety of industries for mission-critical applications.</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>IntroductionAbaqus</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://docs.software.vt.edu/abaqusv2025/English/SIMACAEMODRefMap/simamod-c-general.htm">https://docs.software.vt.edu/abaqusv2025/English/SIMACAEMODRefMap/simamod-c-general.htm</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/20/2026, 2:26:05 PM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Type</th>
+						<td>concept</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/20/2026, 2:26:05 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/20/2026, 2:26:05 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_TWBYQHHN">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_7HECWNMC" class="item webpage">
+			<h2>Isotropic Linear Elastic Material - an overview | ScienceDirect Topics</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>IsotropicLinearElastic</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.sciencedirect.com/topics/engineering/isotropic-linear-elastic-material">https://www.sciencedirect.com/topics/engineering/isotropic-linear-elastic-material</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>6/28/2026, 5:55:57 PM</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>6/28/2026, 5:55:57 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>6/28/2026, 5:55:57 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_FRIJ5HJL">Isotropic Linear Elastic Material - an overview | ScienceDirect Topics					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_DGDDZXCD" class="item webpage">
+			<h2>Linear Elastic Behavior</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Linear elasticity is the simplest form of elasticity available
+ in Abaqus. The linear elastic model can define isotropic, orthotropic, 
+or anisotropic material behavior and is valid for small elastic strains.</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>LinearElasticBehavior</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://docs.software.vt.edu/abaqusv2024/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm">https://docs.software.vt.edu/abaqusv2024/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>6/28/2026, 10:45:20 AM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Type</th>
+						<td>concept</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>6/28/2026, 10:45:20 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>6/28/2026, 10:45:20 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_G4DG7TVM">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_ZWDXSJNZ" class="item webpage">
+			<h2>Main elastography methods In strain elastography (or quasi static...</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Download scientific diagram | Main elastography methods In 
+strain elastography (or quasi static elastography) (A), the operator 
+press the tissue with imaging transducer. In the second case, the shear 
+wave is generated by acoustic radiation force impulse excitation. 
+Several methods use this technique: point shear wave speed measurement 
+(average shear wave speed in a region of interest) or shear wave speed 
+imaging (in ShearWave™ Elastography SWE™, pushes are applied in several 
+zones, and the corresponding structure of diffraction is controlled) 
+(B). The last method (C) is transient elastography: the shear wave pulse
+ is generated by a surface impulse—thumper. In clinical practice, this 
+technique is used by the Fibroscan™ 1-D system (Echosens, France), 
+especially for the application of liver stiffness measurement. from 
+publication: Measurement of shear wave speed dispersion in the placenta 
+by transient elastography: A preliminary ex vivo study | Background 
+Placental elasticity may be modified in women with placental 
+insufficiency. Shear wave elastography (SWE) can measure this, using 
+acoustic radiation force, but the safety of its use in pregnant women 
+has not yet been demonstrated. Transient elastography (TE) is a... | 
+Placenta, Placentation and Preeclampsia | ResearchGate, the professional
+ network for scientists.</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>MainElastographyMethods</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.researchgate.net/figure/Main-elastography-methods-In-strain-elastography-or-quasi-static-elastography-A-the_fig1_324249406">https://
+www.researchgate.net/figure/Main-elastography-methods-In-strain-
+elastography-or-quasi-static-elastography-A-the_fig1_324249406</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/14/2026, 10:16:08 AM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Title</th>
+						<td>ResearchGate</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/14/2026, 10:16:08 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/14/2026, 10:16:08 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_9AK2SAJ9">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_TUUJJLS9" class="item journalArticle">
+			<h2>Mechanical properties of human tumour tissues and their implications for cancer development</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Andrew Massey</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Jamie Stewart</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Chynna Smith</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Cameron Parvini</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Moira McCormick</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Kun Do</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Alexander X. Cartagena-Rivera</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>The mechanical properties of cells and tissues help determine 
+their architecture, composition and function. Alterations to these 
+properties are associated with many diseases, including cancer. 
+Tensional, compressive, adhesive, elastic and viscous properties of 
+individual cells and multicellular tissues are mostly regulated by 
+reorganization of the actomyosin and microtubule cytoskeletons and 
+extracellular glycocalyx, which in turn drive many pathophysiological 
+processes, including cancer progression. This Review provides an 
+in-depth collection of quantitative data on diverse mechanical 
+properties of living human cancer cells and tissues. Additionally, the 
+implications of mechanical property changes for cancer development are 
+discussed. An increased knowledge of the mechanical properties of the 
+tumour microenvironment, as collected using biomechanical approaches 
+capable of multi-timescale and multiparametric analyses, will provide a 
+better understanding of the complex mechanical determinants of cancer 
+organization and progression. This information can lead to a further 
+understanding of resistance mechanisms to chemotherapies and 
+immunotherapies and the metastatic cascade.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2024-04</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1038/s42254-024-00707-2">10.1038/s42254-024-00707-2</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>masseyMechanicalPropertiesHuman2024</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.nature.com/articles/s42254-024-00707-2">https://www.nature.com/articles/s42254-024-00707-2</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>9/20/2026, 11:33:36 AM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>www.nature.com</td>
+					</tr>
+					<tr>
+					<th>License</th>
+						<td>2024 This is a U.S. Government work and not under copyright protection in the US; foreign copyright protection may apply</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>6</td>
+					</tr>
+					<tr>
+					<th>Publisher</th>
+						<td>Nature Publishing Group</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>269-282</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Nature Reviews Physics</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>2522-5820</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>4</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Nat Rev Phys</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>9/20/2026, 11:33:36 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>9/20/2026, 11:33:36 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="tags">Tags:</h3>
+				<ul class="tags">
+					<li>Biological physics</li>
+					<li>Biomaterials – cells</li>
+					<li>Nanoscale biophysics</li>
+				</ul>
+			</li>
+
+
+			<li id="item_PNNMIG5A" class="item webpage">
+			<h2>MFEM - Finite Element Discretization Library</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>MFEMFiniteElement</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://mfem.org/gpu-support/">https://mfem.org/gpu-support/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/27/2026, 2:39:52 PM</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/27/2026, 2:39:52 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/27/2026, 2:39:52 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_4QNTX9YZ">MFEM - Finite Element Discretization Library					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_SYLRH4HP" class="item journalArticle">
+			<h2>Micro–Macro Relationships in the Simulation of Wave Propagation Phenomenon Using the Discrete Element Method</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Jerzy Rojek</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Nikhil Madan</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Szymon Nosewicz</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>The present work is aimed to investigate the capability of the
+ discrete element method (DEM) to model properly wave propagation in 
+solid materials, with special focus on the determination of elastic 
+properties through wave velocities. Reference micro–macro relationships 
+for elastic constitutive parameters have been based on the kinematic 
+hypothesis as well as obtained numerically by simulation of a 
+quasistatic uniaxial compression test. The validity of these 
+relationships in the dynamic analysis of the wave propagation has been 
+checked. Propagation of the longitudinal and shear wave pulse in 
+rectangular sample discretized with discs has been analysed. Wave 
+propagation velocities obtained in the analysis have been used to 
+determine elastic properties. Elastic properties obtained in the dynamic
+ analysis have been compared with those determined by simulation of the 
+quasistatic compression test.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2019-12-17</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.3390/ma12244241">10.3390/ma12244241</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>rojekMicroMacroRelationships2019</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6947539/">https://pmc.ncbi.nlm.nih.gov/articles/PMC6947539/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/3/2026, 1:38:58 PM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>PubMed Central</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>12</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>4241</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Materials</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>1996-1944</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>24</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Materials (Basel)</td>
+					</tr>
+					<tr>
+					<th>PMID</th>
+						<td>31861198</td>
+					</tr>
+					<tr>
+					<th>PMCID</th>
+						<td>PMC6947539</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/3/2026, 1:38:58 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/3/2026, 1:38:58 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_GYPJC4TW">Catalog Page					</li>
+					<li id="item_EZUEEGRL">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_Z7PP69HC" class="item journalArticle">
+			<h2>Modeling Transversely Isotropic, Viscoelastic, Incompressible 
+Tissue-like Materials with Application in Ultrasound Shear Wave 
+Elastography</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Bo Qiang</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>John C. Brigham</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Sara Aristizabal</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>James F. Greenleaf</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Xiaoming Zhang</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Matthew W. Urban</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>In this paper, we propose a method to model the shear wave 
+propagation in transversely isotropic, viscoelastic and incompressible 
+media. The targeted application is ultrasound-based shear wave 
+elastography for viscoelasticity measurements in anisotropic tissues 
+such as the kidney and skeletal muscles. The proposed model predicts 
+that if the viscoelastic parameters both across and along fiber 
+directions can be characterized as a Voigt material, then the spatial 
+phase velocity at any angle is also governed by a Voigt material model. 
+Further, with the aid of Taylor expansions, it is shown that the spatial
+ group velocity at any angle is close to a Voigt type for weakly 
+attenuative materials within a certain bandwidth. The model is 
+implemented in a finite element code by a time domain explicit 
+integration scheme and shear wave simulations are conducted. The results
+ of the simulations are analyzed to extract the shear wave elasticity 
+and viscosity for both the spatial phase and group velocities. The 
+estimated values match well with theoretical predictions. The proposed 
+theory is further verified by an ex vivo tissue experiment measured in a
+ porcine skeletal muscle by an ultrasound shear wave elastography 
+method. The applicability of the Taylor expansion to analyze the spatial
+ velocities is also discussed. We demonstrate that the approximations 
+from the Taylor expansions are subject to errors when the viscosities 
+across or along the fiber directions are large or the maximum frequency 
+considered is beyond the bandwidth defined by radii of convergence of 
+the Taylor expansions.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2015-2-7</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1088/0031-9155/60/3/1289">10.1088/0031-9155/60/3/1289</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>qiangModelingTransverselyIsotropic2015</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4314720/">https://pmc.ncbi.nlm.nih.gov/articles/PMC4314720/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>9/27/2026, 2:04:28 PM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>PubMed Central</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>60</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>1289-1306</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Physics in medicine and biology</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>0031-9155</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>3</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Phys Med Biol</td>
+					</tr>
+					<tr>
+					<th>PMID</th>
+						<td>25591921</td>
+					</tr>
+					<tr>
+					<th>PMCID</th>
+						<td>PMC4314720</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>9/27/2026, 2:04:28 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>9/27/2026, 2:04:28 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_U8D3L6ZQ">Catalog Page					</li>
+					<li id="item_LZY9QBRQ">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_W88R8VEZ" class="item webpage">
+			<h2>My Interactive Sessions - HexHPC</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>MyInteractiveSessions</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://ood.hexhpc.th-deg.de/pun/sys/dashboard/batch_connect/sessions">https://ood.hexhpc.th-deg.de/pun/sys/dashboard/batch_connect/sessions</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/15/2026, 11:32:22 AM</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/15/2026, 11:32:22 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/15/2026, 11:32:22 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_J9KD3XGY">My Interactive Sessions - HexHPC					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_PQBUWH2S" class="item webpage">
+			<h2>Named Constants in the ISO_C_BINDING Module</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>NamedConstantsISO_C_BINDING</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2026-1/named-constants-in-the-iso-c-binding-module.html">https://
+www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-
+reference/2026-1/named-constants-in-the-iso-c-binding-module.html</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/20/2026, 4:01:48 PM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Title</th>
+						<td>Intel</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/20/2026, 4:01:48 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/20/2026, 4:01:48 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_ND2UJC64">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_Z6I82SU6" class="item journalArticle">
+			<h2>Nonlinear Viscoelastic Solids—A Review</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>A. Wineman</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Elastomers and soft biological tissues can undergo large 
+deformations and exhibit time dependent behavior that is characteristic 
+of nonlinear viscoelastic solids. This article is intended to provide an
+ overview of the subject of nonlinear viscoelastic solids for 
+researchers who are interested in studying the mechanics of these 
+materials. The article begins with a review of topics from linear 
+viscoelasticity that are pertinent to the understanding of nonlinear 
+viscoelastic behavior. It then discusses the topics that enter into the 
+formulation of constitutive equations for isotropic, transversely 
+isotropic and orthotropic nonlinear viscoelastic solids. A number of 
+specific forms of constitutive equations have been proposed in the 
+literature and these are discussed. Attention is restricted to 
+constitutive equations that are phenomenological rather than molecular 
+in origin. The emphasis is then on nonlinear single integral finite 
+linear viscoelastic and Pipkin–Rogers constitutive equations, the latter
+ containing the quasi-linear viscoelastic model used in biomechanics of 
+soft tissue. Expressions for the Pipkin–Rogers model are provided for 
+isotropy, transverse isotropy and orthotropy. The constitutive equations
+ are then applied to the description of homogeneous triaxial stretch and
+ simple shear histories. The special case of uniaxial stretch histories 
+is analyzed in detail. There is a discussion of the deviation from 
+linear behavior as nonlinear effects become important. Non-homogeneous 
+deformations are considered next. The combined tension and torsion of a 
+solid cylinder on an incompressible, isotropic nonlinear viscoelastic 
+solid is discussed in detail because of its importance in experiments 
+involving viscoelastic materials. A large number of solutions to 
+boundary value problems have appeared in the literature and many of 
+these are summarized. The article concludes with comments about 
+interesting topics for further research.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>05/2009</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1177/1081286509103660">10.1177/1081286509103660</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>winemanNonlinearViscoelasticSolids2009</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://journals.sagepub.com/doi/10.1177/1081286509103660">https://journals.sagepub.com/doi/10.1177/1081286509103660</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/17/2026, 3:04:11 PM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>DOI.org (Crossref)</td>
+					</tr>
+					<tr>
+					<th>License</th>
+						<td>https://journals.sagepub.com/page/policies/text-and-data-mining-license</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>14</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>300-366</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Mathematics and Mechanics of Solids</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>1081-2865, 1741-3028</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>3</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Mathematics and Mechanics of Solids</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/17/2026, 3:04:11 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/17/2026, 3:04:11 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_AMYUSKHF">PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_B27MNY82" class="item journalArticle">
+			<h2>(PDF) NiftySim: A GPU-based nonlinear finite element package for simulation of soft tissue biomechanics</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>PDF | Purpose: NiftySim, an open-source finite element 
+toolkit, has been designed to allow incorporation of high-performance 
+soft tissue simulation... | Find, read and cite all the research you 
+need on ResearchGate</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2026-07-14</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1007/s11548-014-1118-5">10.1007/s11548-014-1118-5</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>PDFNiftySimGPUbased2026</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.researchgate.net/publication/265860819_NiftySim_A_GPU-based_nonlinear_finite_element_package_for_simulation_of_soft_tissue_biomechanics">https://
+www.researchgate.net/publication/265860819_NiftySim_A_GPU-
+based_nonlinear_finite_element_package_for_simulation_of_soft_tissue_biomechanics</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>8/23/2026, 9:48:23 AM</td>
+					</tr>
+					<tr>
+					<th>Short Title</th>
+						<td>(PDF) NiftySim</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>www.researchgate.net</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>ResearchGate</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>8/23/2026, 9:48:23 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>8/23/2026, 9:48:23 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_H5WX9GRZ">Full Text					</li>
+					<li id="item_VJAPXH4A">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_L5IWBKXG" class="item journalArticle">
+			<h2>Physical Models of Tissue in Shear Fields1</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Edwin L. Carstensen</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Kevin J. Parker</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>This review considers three general classes of physical as 
+opposed to phenomenological models of the shear elasticity of tissues. 
+The first is simple viscoelasticity. This model has a special role in 
+elastography because it is the language in which experimental and 
+clinical data are communicated. The second class of models involves 
+acoustic relaxation, in which the medium contains inner time-dependent 
+systems that are driven through the external bulk medium. Hysteresis, 
+the phenomenon characterizing the third class of models, involves losses
+ that are related to strain rather than time rate of change of strain. 
+In contrast to the vast efforts given to tissue characterization through
+ their bulk moduli over the last half-century, similar research using 
+low-frequency shear data is in its infancy. Rather than a neat summary 
+of existing facts, this essay is a framework for hypothesis 
+generation—guessing what physical mechanisms give tissues their shear 
+properties.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2014-04-01</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1016/j.ultrasmedbio.2013.11.001">10.1016/j.ultrasmedbio.2013.11.001</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>carstensenPhysicalModelsTissue2014</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.sciencedirect.com/science/article/pii/S0301562913011447">https://www.sciencedirect.com/science/article/pii/S0301562913011447</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>8/26/2026, 9:53:09 AM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>ScienceDirect</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>40</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>655-674</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Ultrasound in Medicine &amp; Biology</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>0301-5629</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>4</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Ultrasound in Medicine &amp; Biology</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>8/26/2026, 9:53:09 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>8/26/2026, 9:53:09 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="tags">Tags:</h3>
+				<ul class="tags">
+					<li>Hysteresis</li>
+					<li>Shear elasticity</li>
+					<li>Shear models</li>
+					<li>Shear relaxation</li>
+					<li>Shear waves</li>
+					<li>Viscoelasticity</li>
+				</ul>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_32MRL2TU">ScienceDirect Full Text PDF					</li>
+					<li id="item_JDEKQVA6">ScienceDirect Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_TGK2JXDD" class="item journalArticle">
+			<h2>Review of Quantitative Ultrasound: Envelope Statistics and 
+Backscatter Coefficient Imaging and Contributions to Diagnostic 
+Ultrasound</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Michael L. Oelze</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Jonathan Mamou</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Conventional medical imaging technologies, including 
+ultrasound, have continued to improve over the years. For example, in 
+oncology, medical imaging is characterized by high sensitivity, i.e., 
+the ability to detect anomalous tissue features, but the ability to 
+classify these tissue features from images often lacks specificity. As a
+ result, a large number of biopsies of tissues with suspicious image 
+findings are performed each year with a vast majority of these biopsies 
+resulting in a negative finding. To improve specificity of cancer 
+imaging, quantitative imaging techniques can play an important role. 
+Conventional ultrasound B-mode imaging is mainly qualitative in nature. 
+However, quantitative ultrasound (QUS) imaging can provide specific 
+numbers related to tissue features that can increase the specificity of 
+image findings leading to improvements in diagnostic ultrasound. QUS 
+imaging can encompass a wide variety of techniques including 
+spectral-based parameterization, elastography, shear wave imaging, flow 
+estimation, and envelope statistics. Currently, spectral-based 
+parameterization and envelope statistics are not available on most 
+conventional clinical ultrasound machines. However, in recent years, QUS
+ techniques involving spectral-based parameterization and envelope 
+statistics have demonstrated success in many applications, providing 
+additional diagnostic capabilities. Spectral-based techniques include 
+the estimation of the backscatter coefficient (BSC), estimation of 
+attenuation, and estimation of scatterer properties such as the 
+correlation length associated with an effective scatterer diameter (ESD)
+ and the effective acoustic concentration (EAC) of scatterers. Envelope 
+statistics include the estimation of the number density of scatterers 
+and quantification of coherent to incoherent signals produced from the 
+tissue. Challenges for clinical application include correctly accounting
+ for attenuation effects and transmission losses and implementation of 
+QUS on clinical devices. Successful clinical and preclinical 
+applications demonstrating the ability of QUS to improve medical 
+diagnostics include characterization of the myocardium during the 
+cardiac cycle, cancer detection, classification of solid tumors and 
+lymph nodes, detection and quantification of fatty liver disease, and 
+monitoring and assessment of therapy.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2016-02</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1109/TUFFC.2015.2513958">10.1109/TUFFC.2015.2513958</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>oelzeReviewQuantitativeUltrasound2016</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://ieeexplore.ieee.org/abstract/document/7377096">https://ieeexplore.ieee.org/abstract/document/7377096</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>9/27/2026, 12:59:45 PM</td>
+					</tr>
+					<tr>
+					<th>Short Title</th>
+						<td>Review of Quantitative Ultrasound</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>IEEE Xplore</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>63</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>336-351</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>1525-8955</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>2</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>9/27/2026, 12:59:45 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>9/27/2026, 12:59:45 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="tags">Tags:</h3>
+				<ul class="tags">
+					<li>Attenuation</li>
+					<li>Backscatter coefficients</li>
+					<li>Backscatter coefficients (BSCs)</li>
+					<li>Biomedical imaging</li>
+					<li>Cancer</li>
+					<li>envelope statistics</li>
+					<li>Estimation</li>
+					<li>quantitative ultrasound</li>
+					<li>quantitative ultrasound (QUS)</li>
+					<li>Scattering</li>
+					<li>tissue characterization</li>
+					<li>Ultrasonic imaging</li>
+				</ul>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_LSTMYGN8">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_CCE3MYIK" class="item journalArticle">
+			<h2>Shear wave elasticity imaging: a new ultrasonic technology of medical diagnostics</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Armen P Sarvazyan</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Oleg V Rudenko</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Scott D Swanson</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>J. Brian Fowlkes</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Stanislav Y Emelianov</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Shear wave elasticity imaging (SWEI) is a new approach to 
+imaging and characterizing tissue structures based on the use of shear 
+acoustic waves remotely induced by the radiation force of a focused 
+ultrasonic beam. SWEI provides the physician with a virtual “finger” to 
+probe the elasticity of the internal regions of the body. In SWEI, 
+compared to other approaches in elasticity imaging, the induced strain 
+in the tissue can be highly localized, because the remotely induced 
+shear waves are attenuated fully within a very limited area of tissue in
+ the vicinity of the focal point of a focused ultrasound beam. SWEI may 
+add a new quality to conventional ultrasonic imaging or magnetic 
+resonance imaging. Adding shear elasticity data (“palpation 
+information”) by superimposing color-coded elasticity data over 
+ultrasonic or magnetic resonance images may enable better 
+differentiation of tissues and further enhance diagnosis. This article 
+presents a physical and mathematical basis of SWEI with some 
+experimental results of pilot studies proving feasibility of this new 
+ultrasonic technology. A theoretical model of shear oscillations in soft
+ biological tissue remotely induced by the radiation force of focused 
+ultrasound is described. Experimental studies based on optical and 
+magnetic resonance imaging detection of these shear waves are presented.
+ Recorded spatial and temporal profiles of propagating shear waves fully
+ confirm the results of mathematical modeling. Finally, the safety of 
+the SWEI method is discussed, and it is shown that typical ultrasonic 
+exposure of SWEI is significantly below the threshold of damaging 
+effects of focused ultrasound.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>1998-12-01</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1016/S0301-5629(98)00110-0">10.1016/S0301-5629(98)00110-0</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>sarvazyanShearWaveElasticity1998</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.sciencedirect.com/science/article/pii/S0301562998001100">https://www.sciencedirect.com/science/article/pii/S0301562998001100</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/31/2026, 2:03:26 PM</td>
+					</tr>
+					<tr>
+					<th>Short Title</th>
+						<td>Shear wave elasticity imaging</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>ScienceDirect</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>24</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>1419-1435</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Ultrasound in Medicine &amp; Biology</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>0301-5629</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>9</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Ultrasound in Medicine &amp; Biology</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/31/2026, 2:03:26 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/31/2026, 2:03:26 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="tags">Tags:</h3>
+				<ul class="tags">
+					<li>Elasticity imaging</li>
+					<li>Magnetic resonance imaging</li>
+					<li>Nonlinear acoustics</li>
+					<li>Radiation pressure</li>
+					<li>Shear elastic modulus</li>
+					<li>Shear wave elasticity imaging</li>
+					<li>Tissue differentiation</li>
+					<li>Ultrasound imaging</li>
+				</ul>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_QC3V338A">ScienceDirect Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_TW492MBI" class="item journalArticle">
+			<h2>Shear-Wave Elastography: Basic Physics and Musculoskeletal Applications</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Mihra S. Taljanovic</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Lana H. Gimber</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Giles W. Becker</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>L. Daniel Latt</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Andrea S. Klauser</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>David M. Melville</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Liang Gao</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Russell S. Witte</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Shear wave elastography is a rapidly evolving US imaging technique that allows
+quantification of mechanical and elastic tissue properties and serves as an adjunct
+to conventional US techniques, aiding in initial characterization and treatment
+follow-up of various traumatic and pathologic conditions of the musculoskeletal
+system., In the past 2 decades, sonoelastography has been progressively used as a tool to help
+evaluate soft-tissue elasticity and add to information obtained with conventional
+gray-scale and Doppler ultrasonographic techniques. Recently introduced on clinical
+scanners, shear-wave elastography (SWE) is considered to be more objective,
+quantitative, and reproducible than compression sonoelastography with increasing
+applications to the musculoskeletal system. SWE uses an acoustic radiation force
+pulse sequence to generate shear waves, which propagate perpendicular to the
+ultrasound beam, causing transient displacements. The distribution of shear-wave
+velocities at each pixel is directly related to the shear modulus, an absolute
+measure of the tissue’s elastic properties. Shear-wave images are
+automatically coregistered with standard B-mode images to provide quantitative color
+elastograms with anatomic specificity. Shear waves propagate faster through stiffer
+contracted tissue, as well as along the long axis of tendon and muscle. SWE has a
+promising role in determining the severity of disease and treatment follow-up of
+various musculoskeletal tissues including tendons, muscles, nerves, and ligaments.
+This article describes the basic ultrasound physics of SWE and its applications in
+the evaluation of various traumatic and pathologic conditions of the musculoskeletal
+system., ©RSNA, 2017</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2017-5</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1148/rg.2017160116">10.1148/rg.2017160116</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>taljanovicShearWaveElastographyBasic2017</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5452887/">https://pmc.ncbi.nlm.nih.gov/articles/PMC5452887/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>9/27/2026, 1:27:59 PM</td>
+					</tr>
+					<tr>
+					<th>Short Title</th>
+						<td>Shear-Wave Elastography</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>PubMed Central</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>37</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>855-870</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Radiographics</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>0271-5333</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>3</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Radiographics</td>
+					</tr>
+					<tr>
+					<th>PMID</th>
+						<td>28493799</td>
+					</tr>
+					<tr>
+					<th>PMCID</th>
+						<td>PMC5452887</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>9/27/2026, 1:28:00 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>9/27/2026, 1:28:00 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_N68VWUF4">Catalog Page					</li>
+					<li id="item_5BUKV7BM">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_QV72EG53" class="item journalArticle">
+			<h2>Supersonic shear imaging: a new technique for soft tissue elasticity mapping</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Jeremy Bercoff</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Mathias Fink</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Supersonic shear imaging (SSI) is a new ultrasound-based 
+technique for real-time visualization of soft tissue viscoelastic 
+properties. Using ultrasonic focused beams, it is possible to remotely 
+generate mechanical vibration sources radiating low-frequency, shear 
+waves inside tissues. Relying on this concept, SSI proposes to create 
+such a source and make it move at a supersonic speed. In analogy with 
+the "sonic boom" created by a supersonic aircraft, the resulting shear 
+waves will interfere constructively along a Mach cone, creating two 
+intense plane shear waves. These waves propagate through the medium and 
+are progressively distorted by tissue heterogeneities. An ultrafast 
+scanner prototype is able to both generate this supersonic source and 
+image (5000 frames/s) the propagation of the resulting shear waves. 
+Using inversion algorithms, the shear elasticity of medium can be mapped
+ quantitatively from this propagation movie. The SSI enables tissue 
+elasticity mapping in less than 20 ms, even in strongly viscous medium 
+like breast. Modalities such as shear compounding are implementable by 
+tilting shear waves in different directions and improving the elasticity
+ estimation. Results validating SSI in heterogeneous phantoms are 
+presented. The first in vivo investigations made on healthy volunteers 
+emphasize the potential clinical applicability of SSI for breast cancer 
+detection.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2004-05-01</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1109/TUFFC.2004.1295425">10.1109/TUFFC.2004.1295425</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>bercoffSupersonicShearImaging2004</td>
+					</tr>
+					<tr>
+					<th>Short Title</th>
+						<td>Supersonic shear imaging</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>ResearchGate</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>51</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>396-409</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>IEEE Transactions on Ultrasonics, Ferroelectrics and Frequency Control</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>IEEE Transactions on Ultrasonics, Ferroelectrics and Frequency Control</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/31/2026, 2:08:27 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/31/2026, 2:08:27 PM</td>
+					</tr>
+				</tbody></table>
+			</li>
+
+
+			<li id="item_JWTS8Y5X" class="item book">
+			<h2>The finite element method: its basis and fundamentals</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Book</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Olgierd C. Zienkiewicz</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Robert L. Taylor</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Jianzhong Zhu</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2010</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>zienkiewiczFiniteElementMethod2010</td>
+					</tr>
+					<tr>
+					<th>Short Title</th>
+						<td>The finite element method</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>K10plus ISBN</td>
+					</tr>
+					<tr>
+					<th>Publisher</th>
+						<td>Elsevier</td>
+					</tr>
+					<tr>
+					<th>Place</th>
+						<td>Amsterdam Heidelberg</td>
+					</tr>
+					<tr>
+					<th>ISBN</th>
+						<td>978-0-7506-6320-5</td>
+					</tr>
+					<tr>
+					<th>Edition</th>
+						<td>6. ed., reprint., transferred to digital print</td>
+					</tr>
+					<tr>
+					<th># of Pages</th>
+						<td>733</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/28/2026, 11:25:09 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/28/2026, 11:25:10 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_VRKEKT42">PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_WQIC6HUY" class="item blogPost">
+			<h2>The Physics and Technique of Ultrasound</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Blog Post</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>U. F. O. Themes</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Fig. 1.1 Piezoelectric effect. Areas of “net” charge within a 
+crystal expand or contract when current is applied to the surface, 
+creating a mechanical wave. When the returning wave strikes the crys…</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2017-06-04T05:19:33+00:00</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>themesPhysicsTechniqueUltrasound2017</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://radiologykey.com/the-physics-and-technique-of-ultrasound/">https://radiologykey.com/the-physics-and-technique-of-ultrasound/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/14/2026, 9:23:31 AM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en-US</td>
+					</tr>
+					<tr>
+					<th>Blog Title</th>
+						<td>Radiology Key</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/14/2026, 9:23:31 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/14/2026, 9:23:31 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_YGVQZ38U">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_W7IJ2VY2" class="item webpage">
+			<h2>Time Domain Viscoelasticity</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>The time domain viscoelastic material model describes 
+rate-dependent material behavior for materials in which dissipative 
+losses primarily caused by “viscous” (internal damping) effects must be 
+modeled in the time domain.</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>TimeDomainViscoelasticity</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-timevisco.htm">https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-timevisco.htm</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/15/2026, 1:07:24 PM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Type</th>
+						<td>concept</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/15/2026, 1:07:24 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/15/2026, 1:07:24 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_3CDWHABT">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_PCS2SS5U" class="item webpage">
+			<h2>Time Domain Viscoelasticity</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>The time domain viscoelastic material model describes 
+rate-dependent material behavior for materials in which dissipative 
+losses primarily caused by “viscous” (internal damping) effects must be 
+modeled in the time domain.</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>TimeDomainViscoelasticitya</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://docs.software.vt.edu/abaqusv2025/English/SIMACAEMATRefMap/simamat-c-timevisco.htm">https://docs.software.vt.edu/abaqusv2025/English/SIMACAEMATRefMap/simamat-c-timevisco.htm</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/28/2026, 9:10:54 AM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Type</th>
+						<td>concept</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/28/2026, 9:10:54 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/28/2026, 9:10:54 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_V9GGM5KG">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_CK34DSU8" class="item journalArticle">
+			<h2>Ultrasound elastic modulus reconstruction using a deep learning model trained with simulated data</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Utsav Ratna Tuladhar</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Richard A. Simon</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Cristian A. Linte</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Michael S. Richards</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Purpose
+Ultrasound (US) elastography is a technique for non-invasive 
+quantification of material properties, such as stiffness, from 
+ultrasound images of deforming tissue. The material properties are 
+calculated by solving the inverse problem on the measured displacement 
+field from the ultrasound images. The limitations of traditional inverse
+ problem techniques in US elastography are either slow and 
+computationally intensive (iterative techniques) or sensitive to 
+measurement noise and dependent on full displacement field data (direct 
+techniques). Thus, we develop and validate a deep learning approach for 
+solving the inverse problem in US elastography. This involves recovering
+ the spatial modulus distribution of the elastic modulus from one 
+component of the US-measured displacement field.
+
+Approach
+We present a U-Net-based deep learning neural network to address the 
+inverse problem in ultrasound elastography. This approach diverges from 
+traditional methods by focusing on a data-driven model. The neural 
+network is trained using data generated from a forward finite element 
+model. This simulation incorporates variations in the displacement 
+fields that correspond to the elastic modulus distribution, allowing the
+ network to learn without the need for extensive real-world measurement 
+data. The inverse problem of predicting the modulus spatial distribution
+ from ultrasound-measured displacement fields is addressed using a 
+trained neural network. The neural network is evaluated with mean 
+squared error (MSE) and mean absolute percentage error (MAPE) metrics. 
+To extend our model to practical purposes, we conduct phantom 
+experiments and also apply our model to clinical data.
+
+Results
+Our simulated results indicate that our deep learning (DL) model 
+effectively reconstructs modulus distributions, as evidenced by low MSE 
+and MAPE evaluation metrics. We obtain a mean MAPE of 0.32% for a hard 
+inclusion and 0.39% for a soft inclusion. Similarly, in our phantom 
+studies, the predicted modulus ratio aligns with the expected range, 
+affirming the model’s accuracy. These findings, alongside evaluations 
+using the modulus ratio and contrast-to-noise ratio, confirm our DL 
+model’s robust generalization capabilities across diverse datasets.
+
+Conclusions
+The presented work demonstrated that provided the simulated data are 
+sufficiently diverse and representative of a wide variability, the 
+algorithm trained on simulated data would generalize well to both 
+phantom, as well as real-world clinical data.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2025-1</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1117/1.JMI.12.1.017001">10.1117/1.JMI.12.1.017001</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>tuladharUltrasoundElasticModulus2025</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11796470/">https://pmc.ncbi.nlm.nih.gov/articles/PMC11796470/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>9/27/2026, 1:33:33 PM</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>PubMed Central</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>12</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>017001</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Journal of Medical Imaging</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>2329-4302</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>1</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>J Med Imaging (Bellingham)</td>
+					</tr>
+					<tr>
+					<th>PMID</th>
+						<td>39916991</td>
+					</tr>
+					<tr>
+					<th>PMCID</th>
+						<td>PMC11796470</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>9/27/2026, 1:33:33 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>9/27/2026, 1:33:33 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_HL9ZSM7I">Catalog Page					</li>
+					<li id="item_NQNM2NRF">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_6RS7PVNK" class="item journalArticle">
+			<h2>Ultrasound elastography: Principles and techniques</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>J. -L. Gennisson</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>T. Deffieux</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>M. Fink</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>M. Tanter</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Ultrasonography has been widely used for diagnosis since it 
+was first introduced in clinical practice in the 1970's. Since then, new
+ ultrasound modalities have been developed, such as Doppler imaging, 
+which provides new information for diagnosis. Elastography was developed
+ in the 1990's to map tissue stiffness, and reproduces/replaces the 
+palpation performed by clinicians. In this paper, we introduce the 
+principles of elastography and give a technical summary for the main 
+elastography techniques: from quasi-static methods that require a static
+ compression of the tissue to dynamic methods that uses the propagation 
+of mechanical waves in the body. Several dynamic methods are discussed: 
+vibro-acoustography, Acoustic Radiation Force Impulsion (ARFI), 
+transient elastography, shear wave imaging, etc. This paper aims to help
+ the reader at understanding the differences between the different 
+methods of this promising imaging modality that may become a significant
+ tool in medical imaging.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2013-05-01</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.1016/j.diii.2013.01.022">10.1016/j.diii.2013.01.022</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>gennissonUltrasoundElastographyPrinciples2013</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://www.sciencedirect.com/science/article/pii/S2211568413000302">https://www.sciencedirect.com/science/article/pii/S2211568413000302</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>9/20/2026, 12:10:10 PM</td>
+					</tr>
+					<tr>
+					<th>Short Title</th>
+						<td>Ultrasound elastography</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>ScienceDirect</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>94</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>487-495</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Diagnostic and Interventional Imaging</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>2211-5684</td>
+					</tr>
+					<tr>
+					<th>Series</th>
+						<td>Ultrasound elastography</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>5</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Diagnostic and Interventional Imaging</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>9/20/2026, 12:10:10 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>9/20/2026, 12:10:10 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="tags">Tags:</h3>
+				<ul class="tags">
+					<li>Dynamic method</li>
+					<li>Impulse elastography</li>
+					<li>Quasi-static method</li>
+					<li>Shear wave elastography</li>
+					<li>Ultrasound elastography</li>
+				</ul>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_SPZ3444U">ScienceDirect Full Text PDF					</li>
+					<li id="item_T54N4BX5">ScienceDirect Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_DH39T4Z6" class="item journalArticle">
+			<h2>Ultrasound Elastography: Review of Techniques and Clinical Applications</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Journal Article</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Rosa M.S. Sigrist</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Joy Liau</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Ahmed El Kaffas</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Maria Cristina Chammas</td>
+					</tr>
+					<tr>
+						<th class="author">Author</th>
+						<td>Juergen K. Willmann</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Elastography-based imaging techniques have received 
+substantial attention in recent years for non-invasive assessment of 
+tissue mechanical properties. These techniques take advantage of changed
+ soft tissue elasticity in various pathologies to yield qualitative and 
+quantitative information that can be used for diagnostic purposes. 
+Measurements are acquired in specialized imaging modes that can detect 
+tissue stiffness in response to an applied mechanical force (compression
+ or shear wave). Ultrasound-based methods are of particular interest due
+ to its many inherent advantages, such as wide availability including at
+ the bedside and relatively low cost. Several ultrasound elastography 
+techniques using different excitation methods have been developed. In 
+general, these can be classified into strain imaging methods that use 
+internal or external compression stimuli, and shear wave imaging that 
+use ultrasound-generated traveling shear wave stimuli. While ultrasound 
+elastography has shown promising results for non-invasive assessment of 
+liver fibrosis, new applications in breast, thyroid, prostate, kidney 
+and lymph node imaging are emerging., Here, we review the basic 
+principles, foundation physics, and limitations of ultrasound 
+elastography and summarize its current clinical use and ongoing 
+developments in various clinical applications.</td>
+					</tr>
+					<tr>
+					<th>Date</th>
+						<td>2017-3-7</td>
+					</tr>
+					<tr>
+					<th>DOI</th>
+						<td><a href="http://doi.org/10.7150/thno.18650">10.7150/thno.18650</a></td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>sigristUltrasoundElastographyReview2017</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5399595/">https://pmc.ncbi.nlm.nih.gov/articles/PMC5399595/</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>9/19/2026, 10:34:26 AM</td>
+					</tr>
+					<tr>
+					<th>Short Title</th>
+						<td>Ultrasound Elastography</td>
+					</tr>
+					<tr>
+					<th>Library Catalog</th>
+						<td>PubMed Central</td>
+					</tr>
+					<tr>
+					<th>Volume</th>
+						<td>7</td>
+					</tr>
+					<tr>
+					<th>Pages</th>
+						<td>1303-1329</td>
+					</tr>
+					<tr>
+					<th>Publication</th>
+						<td>Theranostics</td>
+					</tr>
+					<tr>
+					<th>ISSN</th>
+						<td>1838-7640</td>
+					</tr>
+					<tr>
+					<th>Issue</th>
+						<td>5</td>
+					</tr>
+					<tr>
+					<th>Journal Abbr</th>
+						<td>Theranostics</td>
+					</tr>
+					<tr>
+					<th>PMID</th>
+						<td>28435467</td>
+					</tr>
+					<tr>
+					<th>PMCID</th>
+						<td>PMC5399595</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>9/19/2026, 10:34:26 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>9/19/2026, 10:34:26 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_Z9R9AUFG">Catalog Page					</li>
+					<li id="item_7FKCFY4S">Full Text PDF					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_5D3IQSKQ" class="item webpage">
+			<h2>Understanding Abaqus/CAE modules</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>Abaqus/CAE is divided into modules, where each module defines 
+an aspect of the modeling process; for example, defining the geometry, 
+defining material properties, and generating a mesh.</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>UnderstandingAbaqusCAE</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-c-caebeammodel.htm">https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-c-caebeammodel.htm</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>11/28/2026, 10:52:29 AM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Type</th>
+						<td>concept</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>11/28/2026, 10:52:29 AM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>11/28/2026, 10:52:29 AM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_IRJPBXVJ">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_9E7M9BEY" class="item webpage">
+			<h2>User-Defined Mechanical Material Behavior</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>UserDefinedMechanicalMaterial</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://docs.software.vt.edu/abaqusv2025/English/SIMACAEMATRefMap/simamat-c-usermat.htm">https://docs.software.vt.edu/abaqusv2025/English/SIMACAEMATRefMap/simamat-c-usermat.htm</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/30/2026, 1:46:12 PM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Type</th>
+						<td>concept</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/30/2026, 1:46:12 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/30/2026, 1:46:12 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_CR8NWVBF">Snapshot					</li>
+				</ul>
+			</li>
+
+
+			<li id="item_TZK255FP" class="item webpage">
+			<h2>VUMAT</h2>
+				<table>
+					<tbody><tr>
+						<th>Item Type</th>
+						<td>Web Page</td>
+					</tr>
+					<tr>
+					<th>Abstract</th>
+						<td>User subroutine to define a material's mechanical behavior.</td>
+					</tr>
+					<tr>
+					<th>Citation Key</th>
+						<td>VUMAT</td>
+					</tr>
+					<tr>
+					<th>URL</th>
+						<td><a href="https://docs.software.vt.edu/abaqusv2025/English/SIMACAESUBRefMap/simasub-c-vumat.htm">https://docs.software.vt.edu/abaqusv2025/English/SIMACAESUBRefMap/simasub-c-vumat.htm</a></td>
+					</tr>
+					<tr>
+					<th>Accessed</th>
+						<td>10/17/2026, 3:13:42 PM</td>
+					</tr>
+					<tr>
+					<th>Language</th>
+						<td>en</td>
+					</tr>
+					<tr>
+					<th>Website Type</th>
+						<td>concept</td>
+					</tr>
+					<tr>
+					<th>Date Added</th>
+						<td>10/17/2026, 3:13:42 PM</td>
+					</tr>
+					<tr>
+					<th>Modified</th>
+						<td>10/17/2026, 3:13:42 PM</td>
+					</tr>
+				</tbody></table>
+				<h3 class="attachments">Attachments</h3>
+				<ul class="attachments">
+					<li id="item_9XEGV5QT">Snapshot					</li>
+				</ul>
+			</li>
+
+		</ul>
+	
+</body></html>

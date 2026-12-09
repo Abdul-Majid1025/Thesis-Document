@@ -1,2 +1,2 @@
-implementation,nblock,vumat_calls,accumulated_vumat_time_s,average_call_time_us,abaqus_wallclock_s
-CPU Fortran baseline,144,5560000,72.973968,13.124814388489208,637
+implementation,nblock,vumat_calls,accumulated_vumat_time_s,average_call_time_us,abaqus_wallclock_s,run_count,vumat_cpu_time_std_s,abaqus_wallclock_std_s
+CPU Fortran baseline (three-run mean),144,5560000,72.43858333333333,13.028522182254195,653.3333333333334,3,0.5302799989668975,14.571661996262929

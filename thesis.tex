@@ -2,6 +2,8 @@
 \documentclass[a4paper]{scrbook}
 
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{url}
@@ -9,7 +11,6 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{libertine}
 \usepackage{ifthen}
-\usepackage{fancyhdr}
 \usepackage{float}
 \usepackage{amsmath}
 \usepackage{listings}
@@ -21,19 +22,20 @@
     numbers=left,
     numberstyle=\tiny,
     showstringspaces=false,
+    upquote=true,
     columns=fullflexible,
     keepspaces=true
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Replace these values
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newcommand{\thesistitleDE}{Deutscher Titel\\GPU-beschleunigte Simulation der Scherwellenausbreitung mit Abaqus}
-\newcommand{\thesistitleEN}{English Title\\GPU-Accelerated Simulation of Shear Wave Propagation Using Abaqus}
+\newcommand{\thesistitleDE}{GPU-beschleunigte Simulation der Scherwellenausbreitung mit Abaqus}
+\newcommand{\thesistitleEN}{GPU-Accelerated Simulation of Shear Wave Propagation Using Abaqus}
 \newcommand{\student}{Abdul Majid}
-\newcommand{\matrnr}{123456}
-\newcommand{\stammnr}{234567}
-\newcommand{\submissiondate}{XX.\ Monat 20XX}
-\newcommand{\supervisor}{Prof.\ Dr.\ Christopf Schober}
+\newcommand{\matrnr}{12500103}
+\newcommand{\stammnr}{}
+\newcommand{\submissiondate}{13.\ Dezember 2026}
+\newcommand{\supervisor}{Prof.\ Dr.\ Christoph Schober}
 \newcommand{\secsupervisor}{}
 \newcommand{\faculty}{Faculty of Computer Science}
 
@@ -55,9 +57,15 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\renewcommand{\UrlFont}{\ttfamily\smaller\relax}
+\renewcommand{\UrlFont}{\ttfamily\small}
+\setlength{\emergencystretch}{1.5em}
+% Visible draft markers for results and figures still to be supplied.
+\newcommand{\draftnote}[1]{%
+    \par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    \textbf{To add:} #1}}\par\medskip}
 
 \begin{document}
+\raggedbottom
 
 \pagestyle{headings}
 \pagenumbering{roman}

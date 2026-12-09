@@ -1,6 +1,6 @@
 \chapter{Introduction}
 
-According to WHO, "cancer is a leading cause of death worldwide"\cite{Cancer}. Due to the complexity of this disease, it is very important to detect it at an earlier stage with high accuracy because the treatment can depend on the stage of disease. For detection of cancer, medical imaging is one of the most important aspect and in medical imaging ultrasound is one of the most widely available, safe and inexpensive method\cite{wangAnatomyFunctionalMolecular2020}. But the main limitation of this conventional ultrasound B-mode imaging is that it mainly gives the qualitative information of the tissue\cite{oelzeReviewQuantitativeUltrasound2016}.
+According to WHO, "cancer is a leading cause of death worldwide"\cite{Cancer}. Due to the complexity of this disease, it is very important to detect it at an earlier stage with high accuracy because the treatment can depend on the stage of disease. For detection of cancer, medical imaging is one of the most important aspects and in medical imaging ultrasound is one of the most widely available, safe and inexpensive method\cite{wangAnatomyFunctionalMolecular2020}. But the main limitation of this conventional ultrasound B-mode imaging is that it mainly gives the qualitative information of the tissue\cite{oelzeReviewQuantitativeUltrasound2016}.
 
 However, the mechanical properties and behavior of the tissue can also help in providing necessary qualitative and quantitative information that can be used for diagnosis purpose\cite{sigristUltrasoundElastographyReview2017}. As the cancerous tissue can have different stiffness than their neighboring tissues, this information can help in more accurate detection of cancer than the conventional ultrasound\cite{kwonAdvancesUltrasoundElasticity2017}. 
 
@@ -38,14 +38,9 @@ This thesis focuses on the FE simulation part of this workflow and aims to study
 
 \section{Problem Statement}
 
-In this FE simulation, Abaqus/Explicit is used to propagate the shear waves in biological tissue. The material laws for tissue are implemented in the VUMAT user subroutine. 
-% During the simulation, abaqus creates chunks of integration points of size 'nblock' and then sends the chunk to the VUMAT. The VUMAT then performs the material calculations and returns the updated stress and strain for those integration points. 
-
-The default VUMAT user subroutines that is implemented in Fortran, performs these material calculations on the CPU. This can become computationally expensive when we have a finer mesh or complex material calculations. 
-
-GPUs can process these material laws in parallel to save time and resources. All the material point calculations happen independently so they are very suitable to be processed on a GPU. 
-
-However, when we move these calculations to the GPU it introduces some additional overhead in form of memory allocation and the data transfer between the CPU and GPU. On each VUMAT call, we need to first transfer the data from CPU to GPU. That data is then processed on GPU and produces some results. These results are then required to be transferred back to the CPU so the simulation can use the updated stress and strain values. The problem is that when the workload given to GPU is small then the data transfer overhead can exceed the benefit gained from the parallelization of GPU.
+In this FE simulation, Abaqus/Explicit is used to propagate the shear waves in biological tissue. The material laws for tissue are implemented in the VUMAT user subroutine.
+% During the simulation, abaqus creates chunks of integration points of size 'nblock' and then sends the chunk to the VUMAT. The VUMAT then performs the material calculations and returns the updated stress and strain for those integration points.
+The default VUMAT user subroutines that is implemented in Fortran, performs these material calculations on the CPU. This can become computationally expensive when we have a finer mesh or complex material calculations. GPUs can process these material laws in parallel to save time and resources. All the material point calculations happen independently so they are very suitable to be processed on a GPU. However, when we move these calculations to the GPU it introduces some additional overhead in form of memory allocation and the data transfer between the CPU and GPU. On each VUMAT call, we need to first transfer the data from CPU to GPU. That data is then processed on GPU and produces some results. These results are then required to be transferred back to the CPU so the simulation can use the updated stress and strain values. The problem is that when the workload given to GPU is small then the data transfer overhead can exceed the benefit gained from the parallelization of GPU.
 
 Therefore, the main problem to be researched in this thesis is:
 
@@ -261,7 +256,7 @@ For wave propagation, we need to choose the time step carefully. Selecting a tim
 In this thesis, Abaqus is used to simulate shear wave propagation through biological tissue. Abaqus is a commercial finite element analysis (FEA) software package developed by Dassault Systemes under its SIMULIA brand \cite{Abaqus2023}. According to its documentation, Abaqus has been
 used in different industries for complex engineering simulations \cite{IntroductionAbaqus}. For example, BMW adopted Abaqus for its vehicle crash worthiness simulations, while Airbus selected it as its preferred software for nonlinear FEA of aircraft structures \cite{ABAQUSSoftwareAdopted2005,AirbusSelectsDassault2007}. It provides different analysis methods, including Abaqus/Standard and Abaqus/Explicit.
 
-Abaqus/Standard is a general-purpose solver that can be used for both static and dynamic analyses. At each time step, it calculates the solution for the whole model \cite{IntroductionAbaqus}. Abaqus/Explicit uses an explicit method and is mainly used for dynamic problems, such as impact, collision and wave propagation. It is also suitable for problems with large deformations and complex contact between objects\cite{IntroductionAbaqus}.
+Abaqus/Standard is a general-purpose solver that can be used for both static and dynamic analyses. At each time step, it calculates the solution for the whole model \cite{IntroductionAbaqus}. It uses implicit methods, where the unknown values at the new step are found by solving a system of equations. This approach is often used for static and slowly changing loads. Abaqus/Explicit uses an explicit method and is mainly used for dynamic problems, such as impact, collision and wave propagation. It is also suitable for problems with large deformations and complex contact between objects\cite{IntroductionAbaqus}.
 
 In addition to the builtin material models, Abaqus allows users to define their own material models though user subroutines. This is very helpful when we need to implement some custom material behavior. For example, implementing the mechanical behavior that is not supported by the default Abaqus material model. In this thesis, the VUMAT subroutine is used to define material behavior of biological tissue. The following sections discuss the role of Abaqus/Explicit, the VUMAT subroutine and the Voigt Notation.
 
@@ -377,6 +372,21 @@ shear strain instead of engineering shear strain. Their relation can be represen
 where $\gamma_{ij}$ is the engineering shear strain and $\varepsilon_{ij}$ is the tensor shear strain. So, the shear values should be interpreted correctly in VUMAT.
 
 
+\section{GPU Calculation and Memory Transfers}
+\label{sec:gpu-memory-background}
+
+A GPU runs a function called a kernel using many threads. In our material model, each thread can update one material point because it only needs the input and history of that point. However, a parallel calculation also needs enough material points to utilize the GPU more efficiently. A whole model can contain thousands of elements while still passing only a small group of points in each VUMAT call.
+
+The CPU and GPU have separate memory. CPU memory is called host memory, and GPU memory is called device memory. Before a kernel can use the input arrays, they must be copied to device memory. The updated results must then be copied back. Each transfer has a setup cost as well as a cost for moving the bytes. Repeating these steps for many small calls can take long time.
+
+\subsection{Reusing Allocated Memory}
+
+Memory allocation reserves space for data. If we allocate and free device memory during every VUMAT call, this work is repeated throughout the simulation. Persistent device memory means that we keep the allocated memory and reuse it in later calls. We only need a larger allocation when the required capacity grows. This saves allocation work, but the new input values must still be copied into that memory for every call.
+
+\subsection{Pinned Memory and Combined Transfers}
+
+Normal CPU memory can be pageable, meaning that its pages are managed and can be moved by the operating system. Pinned memory is CPU memory whose pages are kept in physical memory while pinned. CUDA can use this memory for efficient transfers. Since we have to transfer multiple arrays between CPU and GPU, we accumulate them in a single buffer. A buffer is a region of allocated memory used to hold data. Several arrays can be stored in different sections of one buffer. We can then send the whole buffer with one transfer instead of sending each array separately. Chapter~\ref{chap:implementation} explains how these changes are used in the code.
+
 \chapter{Related Work}
 
 This chapter discusses some previous researches that have been done related to this thesis. First, we discuss previous studies that have used finite element simulations for shear wave propagation through biological tissue. After that, we discuss different methods for GPU acceleration of finite element simulations. In the end, we discuss previous studies on GPU-based material calculations and the challenges related to data transfer between CPU and GPU. Based on these studies, we have explained the research gap of this thesis.
@@ -453,7 +463,7 @@ For the performance evaluation, two different implementations are compared:
 
 The CPU implementation is used as the reference for the comparison. The GPU implementation uses the same material calculation but processes the material points in parallel.
 
-For a fair comparison, the same material properties, mesh, loading conditions, boundary conditions and simulation time are used for both implementations. The main parameter that is changed during the experiments is the nblock size. This allows us to study how the amount of data processed in one VUMAT call affects the performance.
+In this work, we are not comparing the GPU implementation with the builtin Abaqus material model. The builtin material model may have additional optimizations from Abaqus that are not present in our custom implementation. Therefore, comparing it directly with our GPU implementation would not provide a fair comparison. The purpose of this work is to study the performance of moving the same material calculation from the CPU to the GPU. For this reason, both implementations use the same material law, with the CPU version implemented in Fortran and the GPU version in CUDA. In addition to this, the same material properties, mesh, loading conditions, boundary conditions and simulation time are used for both implementations. The main parameter that is changed during the experiments is the nblock size. This allows us to study how the amount of data processed in one VUMAT call affects the performance.
 
 The following performance metrics are considered:
 
@@ -467,15 +477,9 @@ These measurements are used to understand whether the performance improvement fr
 
 \subsection{Selection of nblock Configurations}
 
-One of the main parameters studied in this thesis is the nblock size. As explained in the previous chapter, this value defines how many material points are processed together during one VUMAT call.
+One of the main parameters studied in this thesis is the nblock size. As explained in the previous chapter, this value defines how many material points are processed together during one VUMAT call. By default, Abaqus uses an nblock size of 144 for the simulations in this work. This means that only a relatively small number of material points are processed during each call. Such a small workload may not be enough to fully utilize the GPU. To study this effect, different nblock sizes are considered in the experiments. The default configuration is used as the baseline and larger block sizes are tested to increase the amount of work processed during each GPU call.
 
-By default, Abaqus uses an nblock size of 144 for the simulations in this work. This means that only a relatively small number of material points are processed during each call. Such a small workload may not be enough to fully utilize the GPU.
-
-To study this effect, different nblock sizes are considered in the experiments. The default configuration is used as the baseline and larger block sizes are tested to increase the amount of work processed during each GPU call.
-
-The main idea behind this experiment is that a larger nblock size provides more independent material calculations that can be processed in parallel on the GPU. At the same time, it also increases the amount of data that needs to be transferred between CPU and GPU.
-
-By comparing the execution times at different nblock sizes, we can study how the workload affects the performance of both implementations.
+The main idea behind this experiment is that a larger nblock size provides more independent material calculations that can be processed in parallel on the GPU. At the same time, it also increases the amount of data that needs to be transferred between CPU and GPU. By comparing the execution times at different nblock sizes, we can study how the workload affects the performance of both implementations. We tested nblock settings of 144, 512, 1024 and 2048. We stopped at 2048 because it gave the shortest accumulated GPU VUMAT time, which was also lower than the shortest accumulated CPU VUMAT time among all tested settings. While the complete simulation time is larger than the CPU version for all nblock sizes. The CPU complete simulation time also increased with larger nblock. Since our aim was to shorten the whole simulation time, we did not test larger values.
 
 \chapter{Implementation and Experimental Setup}
 \label{chap:implementation}
@@ -527,6 +531,17 @@ Abaqus/Explicit is used for the complete finite element simulation. The user-def
 
 For the CPU experiment, the Fortran VUMAT calculates the material law directly. However, for the GPU experiment, the Fortran VUMAT calls the external C++ function which executes the CUDA implementation.
 
+\subsection{Changing the nblock Size}
+\label{sec:nblock-setting}
+
+Abaqus does not offer an official and documented way to change the nblock size. For this, we use internal, undocumented setting to perform these experiments. We changed the block-size setting in abaqus\_v6.env before starting each job by setting the following environment variable:
+\begin{lstlisting}[language=Python]
+import os
+os.environ['XPL_VEC_ELEBLOCK'] = nblock_size
+\end{lstlisting}
+
+The value was changed to match each tested configuration.
+
 \subsection{Compiler, Linker and CUDA Environment Settings}
 
 The compiler and linker settings for the user subroutines were added in the abaqus\_v6.env file. For the CPU VUMAT, we have used the following settings with the Intel Fortran compiler:
@@ -573,6 +588,11 @@ export LD_LIBRARY_PATH=$CUDA_HOME/lib64:$LD_LIBRARY_PATH
 \end{lstlisting}
 
 These commands set the CUDA paths for the job. The CPU version uses the Fortran compiler and linker settings. For the GPU version, the linker command is extended with the CUDA object file and the required libraries.
+
+The thesis repository is available at:
+\begin{flushleft}
+\url{https://github.com/Abdul-Majid1025/Thesis-Document}
+\end{flushleft}
 
 \section{CPU-Based VUMAT Implementation}
 
@@ -722,13 +742,26 @@ N_{\mathrm{blocks}} =
 
 This means that each thread processes one material point, and different threads process different material points in parallel.
 
+\subsection{Memory Management and GPU Optimizations}
+
+One of the main problems with the GPU implementation is the additional overhead caused by memory allocation. Since the VUMAT subroutine is called many times during the simulation, allocating and freeing GPU memory during every call can introduce a large amount of additional execution time.
+
+In the first GPU implementation, the required device memory buffers are allocated at the beginning of each VUMAT call and freed after the material calculation is completed. This means that the memory allocation and deallocation operations are repeated millions of times during a simulation.
+
+To reduce this overhead, we developed an optimized implementation that uses persistent memory buffers. In this implementation, two combined device memory buffers are allocated using cudaMalloc. One is used for the input data and the other for the output data. The memory is kept for future VUMAT calls and is only resized when the required capacity becomes larger than the existing capacity.
+
+We also allocate two pinned host memory buffers using cudaMallocHost. These buffers are used to prepare the input data and receive the output data before copying the values to the original Abaqus arrays. Another optimization is the combination of multiple input and output arrays into single buffers. This reduces the number of separate CPU-to-GPU and GPU-to-CPU transfer operations.
+
+
 \subsection{CPU-to-GPU and GPU-to-CPU Data Transfers}
 
 Before the CUDA kernel can perform the material calculations, the required input data must be transferred from CPU memory to GPU memory.
 
-In the optimized implementation, we first copy the required Abaqus input arrays into a combined pinned host memory buffer. Pinned host memory is allocated using cudaMallocHost. It is used because CUDA can transfer data from pinned memory more efficiently than from normal pageable host memory.
+In the unoptimized version, the input arrays are transferred separately after device memory is allocated. The kernel is then executed, the output arrays are copied back, and the device memory is freed. The optimized path below changes these repeated memory and transfer steps.
 
-The input arrays include the strain increments, previous stress values, state variables, energy values and material properties. Instead of transferring each array separately, all these values are stored together in one continuous buffer.
+In the optimized implementation, we first copy the required Abaqus input arrays into a combined pinned host memory buffer. A pinned host buffer is a region of CPU memory whose pages stay in physical memory while pinned. Pinned host memory is allocated using cudaMallocHost. It is used because CUDA can transfer data from pinned memory more efficiently than from normal pageable host memory.
+
+The input arrays include the strain increments, previous stress values, state variables, energy values and material properties. Instead of transferring each array separately, all these values are stored together in one continuous buffer. Each array occupies its own section of the buffer, and pointers identify these sections.
 
 The combined input buffer is then transferred to the GPU using a single cudaMemcpy operation \cite{625MemoryManagement}. The CUDA kernel uses pointers to the different sections of this buffer to access the required input data.
 
@@ -739,6 +772,8 @@ The results are first copied into a pinned host output buffer. Finally, the upda
 The complete process can be described as follows:
 
 \begin{enumerate}
+    \setlength{\itemsep}{2pt}
+    \setlength{\parskip}{0pt}
     \item Copy the required input arrays from Abaqus memory into the combined pinned host input buffer.
     \item Transfer the combined input buffer from CPU to GPU.
     \item Execute the CUDA kernel.
@@ -755,21 +790,6 @@ The complete process can be described as follows:
 \end{figure}
 
 This approach reduces the number of separate data transfer operations. However, the input and output data still need to be transferred during every VUMAT call.
-
-\subsection{Memory Management and GPU Optimizations}
-
-One of the main problems with the GPU implementation is the additional overhead caused by memory allocation. Since the VUMAT subroutine is called many times during the simulation, allocating and freeing GPU memory during every call can introduce a large amount of additional execution time.
-
-In the first GPU implementation, the required device memory buffers are allocated at the beginning of each VUMAT call and freed after the material calculation is completed. This means that the memory allocation and deallocation operations are repeated millions of times during a simulation.
-
-To reduce this overhead, we developed an optimized implementation that uses persistent memory buffers.
-
-In this implementation, two combined device memory buffers are allocated using cudaMalloc. One is used for the input data and the other for the output data. The memory is kept for future VUMAT calls and is only resized when the required capacity becomes larger than the existing capacity.
-
-We also allocate two pinned host memory buffers using cudaMallocHost. These buffers are used to prepare the input data and receive the output data before copying the values to the original Abaqus arrays.
-
-Another optimization is the combination of multiple input and output arrays into single buffers. This reduces the number of separate CPU-to-GPU and GPU-to-CPU transfer operations.
-
 
 \section{Abaqus Simulation Configuration}
 
@@ -882,16 +902,37 @@ This chapter presents the validation and performance results of the CPU and GPU 
 
 In addition, we study the effect of different nblock sizes on the GPU execution time and the complete Abaqus simulation runtime. All experiments were performed on the same computing node ant13 using the same hardware.
 
-The simulation model used for these experiments contains 100,000 elements, arranged in a 50 x 50 x 40 mesh. Each simulation was performed until the simulation time reached 1 ms.
+The simulation model used for these experiments contains 100,000 elements, arranged in a 50 x 50 x 40 mesh. Each simulation was performed until the simulation time reached 1 ms..
 
 
 \section{Comparison of CPU and GPU Simulation Results}
 
-To check whether both implementations produce the same simulation results, we compare the CPU and GPU simulations using their Abaqus output database (ODB) files. The CPU-based Fortran VUMAT is used as the reference implementation.
+To check whether both implementations produce the same simulation results, we compare the CPU and GPU simulations using their Abaqus output database (ODB) files. The CPU-based Fortran VUMAT is used as the reference implementation. We also compare the CPU-based Fortran VUMAT with the built-in Abaqus material model to check the correctness of our custom material implementation.
 
-The comparison is performed for the nodal displacement ($U$) and velocity ($V$) fields. These values are extracted from every simulation frame in both ODB files. The absolute and relative differences are then calculated for each frame, and the maximum differences over all frames are reported.
+The comparison is performed for the nodal displacement ($U$) and velocity ($V$) fields. These values are extracted from every simulation frame in both ODB files. The absolute and relative differences are then calculated for each frame, and the maximum differences over all frames are reported. The relative difference is calculated by dividing the maximum absolute difference in each frame by the maximum absolute CPU value in that frame. The largest value over all frames is then used.
 
-The relative difference is calculated by dividing the maximum absolute difference in each frame by the maximum absolute CPU value in that frame. The largest value over all frames is then used.
+\subsection{Comparison with the Built-in Abaqus Material Model}
+\label{sec:builtin-validation}
+
+The CPU-based Fortran VUMAT is first compared with the built-in Abaqus material model to check whether our custom material implementation produces the expected simulation results. The comparison results for displacement and velocity are shown in Table~\ref{tab:builtin_validation}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\hline
+Field & Maximum absolute difference & Maximum relative difference \\
+\hline
+Displacement ($U$) & $2.9965 \times 10^{-11}$ & $2.5128 \times 10^{-5}$ \\
+Velocity ($V$) & $4.4331 \times 10^{-7}$ & $5.6170 \times 10^{-5}$ \\
+\hline
+\end{tabular}
+\caption{Numerical comparison of the built-in Abaqus material model and the CPU-based Fortran VUMAT.}
+\label{tab:builtin_validation}
+\end{table}
+
+The maximum relative difference is approximately $0.0025\%$ for displacement and $0.0056\%$ for velocity. These differences are very small and show that the custom Fortran VUMAT produces almost the same displacement and velocity fields as the built-in Abaqus material model for the tested simulation. This gives us confidence in using the CPU-based Fortran VUMAT as the reference implementation for the GPU comparison.
+
+\subsection{Comparison of CPU and GPU Implementations}
 
 The comparison results for displacement and velocity are shown in Table~\ref{tab:numerical_validation}.
 
@@ -909,18 +950,14 @@ Velocity ($V$) & $1.7764 \times 10^{-15}$ & $2.3303 \times 10^{-13}$ \\
 \label{tab:numerical_validation}
 \end{table}
 
-The results show that the differences between the CPU and GPU simulations are extremely small. The maximum relative difference is approximately $8.13 \times 10^{-14}$ for displacement and $2.33 \times 10^{-13}$ for velocity.
-
-This indicates that both implementations produce practically identical displacement and velocity fields for the tested simulation. The results also show that moving the material calculations from the CPU to the GPU does not introduce a noticeable difference in the overall simulation response.
+The results show that the differences between the CPU and GPU simulations are extremely small. The maximum relative difference is approximately $8.13 \times 10^{-14}$ for displacement and $2.33 \times 10^{-13}$ for velocity. This indicates that both implementations produce practically identical displacement and velocity fields for the tested simulation. The results also show that moving the material calculations from the CPU to the GPU does not introduce a noticeable difference in the overall simulation response.
 
 
 \section{CPU and GPU Material-Calculation Performance}
 
 After completing the GPU implementation, we compare the execution time of the CPU and GPU material calculations.
 
-For the CPU implementation, we measure the time taken by the Fortran material calculation function. For the GPU implementation, the timer measures the complete call to the external GPU function. This includes data transfers, kernel execution and other operations performed by the C++ and CUDA interface.
-
-The optimized GPU implementation was executed three times for each nblock configuration. The average execution times are used for the comparison. The CPU baseline was also executed three time for each configuration.
+For the CPU implementation, we measure the time taken by the Fortran material calculation function. For the GPU implementation, the timer measures the complete call to the external GPU function. This includes data transfers, kernel execution and other operations performed by the C++ and CUDA interface. The optimized GPU implementation was executed three times for each nblock configuration. The average execution times are used for the comparison. The CPU baseline was also executed three times for each configuration.
 
 The measured results are summarized in Table~\ref{tab:cpu-gpu-performance}.
 
@@ -932,15 +969,15 @@ The measured results are summarized in Table~\ref{tab:cpu-gpu-performance}.
     \hline
     nblock &
     Number of calls &
-    CPU total (s) &
+    CPU mean (s) &
     CPU avg. ($\mu$s/call) &
-    GPU optimized (s) &
+    GPU optimized mean (s) &
     GPU avg. ($\mu$s/call) \\
     \hline
-    144  & 5,560,000 & 72.974 & 13.12  & 244.037 & 43.89 \\
-    512  & 1,568,000 & 69.731 & 44.47  & 113.992 & 72.70 \\
-    1024 & 784,000   & 67.858 & 86.55  & 79.773  & 101.75 \\
-    2048 & 392,000   & 97.206 & 247.97 & 63.290  & 161.45 \\
+    144  & 5,560,000 & 72.439 & 13.03  & 244.037 & 43.89 \\
+    512  & 1,568,000 & 69.690 & 44.45  & 113.992 & 72.70 \\
+    1024 & 784,000   & 68.448 & 87.31  & 79.773  & 101.75 \\
+    2048 & 392,000   & 96.707 & 246.70 & 63.290  & 161.45 \\
     \hline
 \end{tabular}
 }
@@ -948,29 +985,17 @@ The measured results are summarized in Table~\ref{tab:cpu-gpu-performance}.
 \label{tab:cpu-gpu-performance}
 \end{table}
 
-The results show different performance behavior for the CPU and GPU implementations. For the CPU implementation, the accumulated material calculation time decreases slightly when increasing nblock from 144 to 1024. It decreases from 72.974 seconds to 67.858 seconds. However, when increasing nblock to 2048, the execution time increases to 97.206 seconds.
+The results show different performance behavior for the CPU and GPU implementations. For the CPU implementation, the accumulated material calculation time decreases slightly when increasing nblock from 144 to 1024. It decreases from 72.439 seconds to 68.448 seconds. However, when increasing nblock to 2048, the execution time increases to 96.707 seconds. The average CPU calculation time per call also increases with larger nblock sizes. It increases from 13.03 microseconds at nblock 144 to 246.70 microseconds at nblock 2048. This is expected because each call now processes more material points. The useful comparison is the accumulated time for the same simulation work.
 
-The average CPU calculation time per call also increases with larger nblock sizes. It increases from 13.12 microseconds at nblock 144 to 247.97 microseconds at nblock 2048. This shows that processing a larger number of material points in one call also increases the time required for each individual call.
+For the optimized GPU implementation, the accumulated execution time decreases for every increase in nblock size. It decreases from 244.037 seconds at nblock 144 to 63.290 seconds at nblock 2048. Although the average execution time per call increases, the lower number of VUMAT calls results in a lower accumulated execution time. At nblock sizes of 144, 512 and 1024, the measured GPU function time is approximately 3.37, 1.64 and 1.17 times higher than the CPU material calculation time, respectively. However, at nblock 2048, the GPU function requires 63.290 seconds, compared with 96.707 seconds for the CPU material calculation.
 
-For the optimized GPU implementation, the accumulated execution time decreases for every increase in nblock size. It decreases from 244.037 seconds at nblock 144 to 63.290 seconds at nblock 2048. Although the average execution time per call increases, the lower number of VUMAT calls results in a lower accumulated execution time.
-
-At nblock sizes of 144, 512 and 1024, the measured GPU function time is approximately 3.34, 1.63 and 1.18 times higher than the CPU material calculation time, respectively. However, at nblock 2048, the GPU function requires 63.290 seconds, compared with 97.206 seconds for the CPU material calculation.
-
-It is important to consider that the GPU measurement includes data transfers and additional interface operations, while the CPU measurement only includes the material calculation.
-
-The results indicate that increasing the nblock size improves the accumulated GPU execution time. However, this does not necessarily mean that the complete Abaqus simulation becomes faster. The overall simulation runtime is discussed separately in Section~\ref{sec:total-runtime}.
+It is important to consider that the GPU measurement includes data transfers and additional interface operations, while the CPU measurement only includes the material calculation. The results indicate that increasing the nblock size improves the accumulated GPU execution time. However, this does not necessarily mean that the complete Abaqus simulation becomes faster. The overall simulation runtime is discussed separately in Section~\ref{sec:total-runtime}.
 
 \section{Effect of GPU Optimizations}
 
-One of the main differences between the two GPU implementations is the way memory is managed and data is transferred.
+One of the main differences between the two GPU implementations is the way memory is managed and data is transferred. In the unoptimized implementation, the required GPU memory is allocated and freed during every VUMAT call. The input and output arrays are also transferred separately between CPU and GPU. In the optimized implementation, persistent device memory buffers and pinned host memory buffers are used. The allocated buffers are reused for all following VUMAT calls. Additionally, the input and output arrays are combined into single buffers to reduce the number of transfer operations.
 
-In the unoptimized implementation, the required GPU memory is allocated and freed during every VUMAT call. The input and output arrays are also transferred separately between CPU and GPU.
-
-In the optimized implementation, persistent device memory buffers and pinned host memory buffers are used. The allocated buffers are reused for all following VUMAT calls. Additionally, the input and output arrays are combined into single buffers to reduce the number of transfer operations.
-
-To study the effect of these changes, we compare both GPU implementations for different nblock sizes.
-
-The accumulated GPU VUMAT execution times are summarized in Table~\ref{tab:memory-allocation}.
+To study the effect of these changes, we compare both GPU implementations for different nblock sizes. The accumulated GPU VUMAT execution times are summarized in Table~\ref{tab:memory-allocation}.
 
 \begin{table}[H]
 \centering
@@ -988,59 +1013,54 @@ The accumulated GPU VUMAT execution times are summarized in Table~\ref{tab:memor
 \label{tab:memory-allocation}
 \end{table}
 
-The results show that the optimized implementation has a lower accumulated VUMAT execution time for all tested nblock sizes.
-
-For the default nblock size of 144, the execution time is reduced from 1420.697 seconds to an average of 244.037 seconds. This represents a reduction of approximately 82.82\%.
-
-A similar improvement can be observed for the larger nblock configurations. The reduction is 73.65\% for nblock 512, 67.74\% for nblock 1024 and 59.20\% for nblock 2048.
-
-To understand the reason for this improvement, we also compare the individual execution stages of both implementations.
+The results show that the optimized implementation has a lower accumulated VUMAT execution time for all tested nblock sizes. For the default nblock size of 144, the execution time is reduced from 1420.697 seconds to an average of 244.037 seconds. This represents a reduction of approximately 82.82\%. A similar improvement can be observed for the larger nblock configurations. The reduction is 73.65\% for nblock 512, 67.74\% for nblock 1024 and 59.20\% for nblock 2048. To understand the reason for this improvement, we also compare the individual execution stages of both implementations.
 
 \subsection{Memory Allocation and Deallocation Time}
 
-In the unoptimized implementation, device memory is allocated and freed during every VUMAT call. The timing information for these operations is collected separately.
-
-In comparison, the optimized implementation allocates the device and pinned host memory only once during the simulation and reuses the allocated buffers.
+In the unoptimized implementation, device memory is allocated and freed during every VUMAT call. The timing information for these operations is collected separately. In comparison, the optimized implementation allocates the device and pinned host memory only once during the simulation and reuses the allocated buffers.
 
 The measured allocation times are summarized in Table~\ref{tab:gpu-memory-timing}.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\begin{tabular}{lccccc}
-    \hline
-    nblock &
-    Unopt. allocation (s) &
-    Unopt. deallocation (s) &
-    Opt. device allocation (s) &
-    Opt. pinned allocation (s) \\
-    \hline
-    144  & 495.156 & 417.820 & 0.322289 & 0.001000 \\
-    512  & 130.494 & 110.693 & 0.317352 & 0.001026 \\
-    1024 & 66.828  & 56.103  & 0.321401 & 0.001051 \\
-    2048 & 34.734  & 28.542  & 0.321688 & 0.001028 \\
-    \hline
+\begin{tabular}{rrrr}
+\toprule
+nblock & \shortstack{Unoptimized\\allocation (s)} & \shortstack{Unoptimized\\deallocation (s)} & \shortstack{Combined\\cost (s)} \\
+\midrule
+144  & 495.2 & 417.8 & 913.0 \\
+512  & 130.5 & 110.7 & 241.2 \\
+1024 & 66.8  & 56.1  & 122.9 \\
+2048 & 34.7  & 28.5  & 63.3 \\
+\bottomrule
 \end{tabular}
-\caption{Comparison of memory allocation and deallocation times for both GPU implementations.}
+\caption{Repeated device allocation and deallocation in the unoptimized GPU version.}
 \label{tab:gpu-memory-timing}
 \end{table}
 
-The results show that memory allocation and deallocation require a considerable amount of time in the unoptimized implementation.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrr}
+\toprule
+nblock & \shortstack{Optimized device\\allocation (s)} & \shortstack{Optimized pinned\\allocation (ms)} \\
+\midrule
+144  & 0.322 & 1.00 \\
+512  & 0.317 & 1.03 \\
+1024 & 0.321 & 1.05 \\
+2048 & 0.322 & 1.03 \\
+\bottomrule
+\end{tabular}
+\caption{Mean initial allocation costs for the optimized GPU version.}
+\label{tab:optimized-allocation}
+\end{table}
 
-For example, at nblock 144, device memory allocation requires 495.156 seconds, while device memory deallocation requires another 417.820 seconds. Together, these operations take approximately 912.975 seconds.
 
-In comparison, the optimized implementation requires only around 0.323 seconds for the initial allocation of device and pinned host memory.
-
-This shows that reusing the allocated buffers removes most of the repeated memory allocation overhead during the simulation.
-
-The optimized implementation also uses pinned host memory, which is not used in the unoptimized implementation. The time required for its initial allocation is very small, approximately 0.001 seconds.
+The results show that memory allocation and deallocation require a considerable amount of time in the unoptimized implementation. For example, at nblock 144, device memory allocation requires 495.156 seconds, while device memory deallocation requires another 417.820 seconds. Together, these operations take approximately 912.975 second. In comparison, the optimized implementation requires only around 0.323 seconds for the initial allocation of device and pinned host memory. This shows that reusing the allocated buffers removes most of the repeated memory allocation overhead during the simulation. The optimized implementation also uses pinned host memory, which is not used in the unoptimized implementation. The time required for its initial allocation is very small, approximately 0.001 seconds.
 
 It is important to know that the allocation times in the optimized implementation represent the initial allocation of the buffers. The buffers are not allocated again during every VUMAT call.
 
 \subsection{CPU-to-GPU and GPU-to-CPU Transfer Times}
 
-Another important part of the GPU execution time is the transfer of data between CPU and GPU.
-
-For both implementations, the host-to-device and device-to-host transfer times are measured separately.
+Another important part of the GPU execution time is the transfer of data between CPU and GPU. For both implementations, the host-to-device and device-to-host transfer times are measured separately.
 
 The comparison of the host-to-device transfer times is shown in Table~\ref{tab:h2d-comparison}.
 
@@ -1064,11 +1084,7 @@ The comparison of the host-to-device transfer times is shown in Table~\ref{tab:h
 \label{tab:h2d-comparison}
 \end{table}
 
-The results show that the optimized implementation requires less time for host-to-device transfers for all tested nblock sizes.
-
-For nblock 144, the total transfer time decreases from 213.526 seconds to an average of 66.089 seconds. This represents a reduction of approximately 69.05\%.
-
-A similar improvement can be observed for the other configurations. This is mainly related to the use of pinned host memory and the combination of multiple input arrays into one buffer.
+The results show that the optimized implementation requires less time for host-to-device transfers for all tested nblock sizes. For nblock 144, the total transfer time decreases from 213.526 seconds to an average of 66.089 seconds. This represents a reduction of approximately 69.05\%. A similar improvement can be observed for the other configurations. This is mainly related to the use of pinned host memory and the combination of multiple input arrays into one buffer.
 
 The comparison of device-to-host transfer times is shown in Table~\ref{tab:d2h-comparison}.
 
@@ -1092,50 +1108,38 @@ The comparison of device-to-host transfer times is shown in Table~\ref{tab:d2h-c
 \label{tab:d2h-comparison}
 \end{table}
 
-The same behavior can be observed for device-to-host transfers. For nblock 144, the transfer time decreases from 154.827 seconds to an average of 39.037 seconds. This represents a reduction of approximately 74.79\%.
-
-The results show that the optimized implementation reduces the time required for both types of data transfers.
+The same behavior can be observed for device-to-host transfers. For nblock 144, the transfer time decreases from 154.827 seconds to an average of 39.037 seconds. This represents a reduction of approximately 74.79\%. The results show that the optimized implementation reduces the time required for both types of data transfers.
 
 \section{Total Abaqus Simulation Runtime}
 \label{sec:total-runtime}
 
-The previous experiments mainly focused on the material calculation part of the simulation. However, the material calculation is only one part of the complete Abaqus/Explicit solver.
+The previous experiments mainly focused on the material calculation part of the simulation. However, the material calculation is only one part of the complete Abaqus/Explicit solver. For this reason, we also compare the wall-clock time required to execute the complete Abaqus simulation.
 
-For this reason, we also compare the wall-clock time required to execute the complete Abaqus simulation.
-
-The optimized GPU implementation was executed three times for each nblock configuration. The average wall-clock time is used in the comparison. The CPU and unoptimized GPU values are the available baseline measurements.
+The optimized GPU implementation was executed three times for each nblock configuration. The average wall-clock time is used in the comparison. The CPU values are also means of three runs.
 
 The results are summarized in Table~\ref{tab:total-simulation-runtime}.
 
 \begin{table}[H]
 \centering
-\begin{tabular}{lcccc}
+\begin{tabular}{lccc}
     \hline
-    nblock & CPU baseline (s) & GPU unoptimized (s) & GPU optimized (s) \\
+    nblock & CPU mean (s) & GPU unoptimized (s) & GPU optimized mean (s) \\
     \hline
-    144  & 637 & 2081 & 855.7 \\
-    512  & 717 & 1143 & 813.3 \\
-    1024 & 758 & 978  & 803.0 \\
-    2048 & 962 & 1068 & 972.0 \\
+    144  & 653.3 & 2081 & 855.7 \\
+    512  & 749.0 & 1143 & 813.3 \\
+    1024 & 778.0 & 978  & 803.0 \\
+    2048 & 990.7 & 1068 & 972.0 \\
     \hline
 \end{tabular}
 \caption{Total Abaqus simulation wall-clock time for the different configurations.}
 \label{tab:total-simulation-runtime}
 \end{table}
 
-For the default nblock size of 144, the CPU implementation completes the simulation in 637 seconds. In comparison, the optimized GPU implementation requires an average of 855.7 seconds.
+For the default nblock size of 144, the CPU implementation completes the simulation in an average of 653.3 seconds. In comparison, the optimized GPU implementation requires an average of 855.7 seconds. This means that the optimized GPU implementation takes approximately 30.97\% more wall-clock time than the CPU implementation for this configuration.
 
-This means that the optimized GPU implementation takes approximately 34.33\% more wall-clock time than the CPU implementation for this configuration.
+We can also observe a large difference between the two GPU implementations. For nblock 144, the unoptimized implementation requires 2081 seconds, while the optimized implementation requires an average of 855.7 seconds. A similar improvement can be observed for the other nblock sizes. The optimized implementation has a lower wall-clock time for all tested configurations when compared with the unoptimized version. For the optimized GPU implementation, the lowest average wall-clock time is measured at nblock 1024, where the complete simulation requires 803 seconds. However, even for this configuration, the CPU baseline completes the simulation faster, with an average runtime of 778.0 seconds.
 
-We can also observe a large difference between the two GPU implementations. For nblock 144, the unoptimized implementation requires 2081 seconds, while the optimized implementation requires an average of 855.7 seconds.
-
-A similar improvement can be observed for the other nblock sizes. The optimized implementation has a lower wall-clock time for all tested configurations when compared with the unoptimized version.
-
-For the optimized GPU implementation, the lowest average wall-clock time is measured at nblock 1024, where the complete simulation requires 803 seconds.
-
-However, even for this configuration, the CPU baseline completes the simulation faster, with a runtime of 758 seconds.
-
-Therefore, although the optimizations reduce the GPU execution time, the current implementation does not demonstrate an overall simulation speedup compared with the CPU baseline.
+Therefore, although the optimizations reduce the GPU execution time, the current implementation does not demonstrate an overall simulation speedup compared with the CPU baseline. For the goal of finishing a simulation quickly, we also need to compare the best setting of each method. The CPU at nblock 144 has a mean runtime of 653.3 seconds, while the best optimized GPU setting is nblock 1024 at 803.0 seconds. The GPU therefore takes about 22.9\% longer.
 
 Figure~\ref{fig:total-runtime} shows the total Abaqus simulation runtime for the different configurations.
 
@@ -1149,57 +1153,30 @@ Figure~\ref{fig:total-runtime} shows the total Abaqus simulation runtime for the
 
 \chapter{Discussion}
 
-This chapter discusses the results from the previous chapter and explains the performance differences between the CPU and GPU implementations. First, we discuss the overhead caused by GPU execution and memory allocation. After that, we discuss the effect of nblock size on the GPU performance, including the impact of CPU cache.
+The main question is whether the GPU helps us finish complete Abaqus simulations in less time. This chapter discusses the results from the previous chapter and explains the performance differences between the CPU and GPU implementations. First, we discuss the overhead caused by GPU execution and memory allocation. After that, we discuss the effect of nblock size on the GPU performance, including the impact of CPU cache.
 
 \section{Impact of GPU Execution and Data-Transfer Overhead}
 
-One of the main challenges of using the GPU in this implementation is the additional overhead caused by communication between CPU and GPU. Unlike the CPU implementation, where the material calculation is performed directly inside the Fortran VUMAT, the GPU implementation requires several additional operations.
+One of the main challenges of using the GPU in this implementation is the additional overhead caused by communication between CPU and GPU. Unlike the CPU implementation, where the material calculation is performed directly inside the Fortran VUMAT, the GPU implementation requires several additional operations such as preparing the input, launching the kernel, and returning the output. For a small group of points, avoiding these extra steps can matter more than processing the points in parallel. Therefore, the result does not show that the GPU is generally bad at material calculations rather it shows that the amount of calculation that needs to be done for this particular material model is too small to make the GPU offloading worthwhile. The comparison with previous work supports the interpretation that the offloaded part is too small to utilize the GPU to full extent. Pogo moves more of the finite element solver onto the GPU \cite{huthwaiteAcceleratedFiniteElement2014}, so its performance cannot be expected from offloading only our material update. Eghtesad et al. also keep the main Abaqus solver, but use a different and more complex material model through UMAT \cite{eghtesadCouplingMultiGPUAccelerated2022}. A more expensive material law may provide more useful calculation for each transfer.
 
-The detailed timing results show that memory allocation and data transfer have a large impact on the GPU execution time.
+The large improvement over the unoptimized GPU version helps us understand which costs can be avoided. As Allocating and freeing memory on every call does not contribute to the material response, so repeating it millions of times adds work without improving the simulation. Keeping the allocated memory removes most of that repeated work. Pinned memory and combined transfers address another part of the same problem. Combining arrays reduces the number of transfer operations, but we still need data transfers on each VUMAT call. Reusing the allocated space in host memory reduces the time for data transfers from 368.4 seconds to 105.1 seconds at nblock 144. However, even after these optimizations, the GPU version stays slower than the baseline CPU version. Because the material calculation time in each VUMAT is very small compared to the overhead caused by the communication between CPU and GPU.
 
-In the unoptimized implementation, GPU memory is allocated and freed during every VUMAT call. For the default nblock size of 144, memory allocation requires 495.156 seconds, while memory deallocation requires another 417.820 seconds.
-
-Together, these operations require approximately 912.975 seconds. This is a large part of the total GPU function execution time.
-
-In comparison, the optimized implementation allocates the device and pinned host memory only once. The average total allocation time is approximately 0.323 seconds.
-
-Therefore, reusing the allocated buffers removes most of the repeated memory management operations from the execution path.
-
-Data transfers also have a large contribution to the total execution time.
-
-For nblock 144, the unoptimized implementation requires 213.526 seconds for host-to-device transfers and 154.827 seconds for device-to-host transfers. Together, these operations require approximately 368.353 seconds.
-
-In the optimized implementation, the corresponding average transfer times are 66.089 seconds and 39.037 seconds. The combined transfer time is reduced to approximately 105.126 seconds.
-
-This represents a reduction of around 71.46\% in the combined data transfer time.
-
-A similar improvement can be observed for the larger nblock sizes. The combined transfer time is reduced by approximately 66.25\% for nblock 512, 64.23\% for nblock 1024 and 62.14\% for nblock 2048.
-
-These results show that the use of pinned host memory and combined data buffers also has a large effect on the transfer performance.
-
-The experiments show that the optimized implementation reduces both memory management and data transfer overhead. However, data transfer and other GPU-related operations still take a considerable amount of time.
-
-This explains why the optimized GPU implementation is still slower than the CPU material calculation for the default nblock size, even though the GPU implementation has a much lower execution time than the unoptimized version.
+At nblock 144, the measured transfers time take about 12.3\% of the complete GPU wall-clock time. At the best tested GPU setting, nblock 1024, the share is about 4.5\%. The percentage of transfer times to the accumulated VUMAT total times are much larger, about 43.1\% and 44.8\%, respectively. Which means that almost half of the time is consumed in data transfer and the rest half for calculation. This is why having a computationally expensive problem to offload to GPU is required to observe speedup.
 
 \section{Effect of nblock Size on CPU and GPU Performance}
 
 Another important observation from our experiments is the effect of nblock size on performance. As explained in the previous chapters, nblock defines how many material points are processed during one VUMAT call.
+The goal is to finish the complete simulation as fast as possible. Therefore, we use the fastest available CPU setting, nblock 144 with a mean runtime of 653.3 seconds, as the baseline for every tested nblock setting in Table~\ref{tab:total-simulation-runtime}. All tested GPU settings are slower than this baseline. Even the best GPU setting, nblock 1024 at 803.0 seconds, takes about 22.9\% longer. The larger CPU settings also take longer than CPU at 144. Comparing only CPU and GPU at the same large nblock can therefore hide the cost of changing the grouping. A shorter GPU VUMAT time, or a small advantage over a slower CPU setting, does not help dataset generation if the complete run still takes longer than CPU at 144.
 
-For the optimized GPU implementation, we observe that increasing the nblock size reduces the accumulated material calculation time. When increasing nblock from 144 to 2048, the accumulated GPU VUMAT execution time decreases from an average of 244.037 seconds to 63.290 seconds.
+Increasing nblock changes how the existing material points are grouped. More points are handled in one call, which leads to fewer calls for the same workload. The fixed data transfer and kernel launch setup is then repeated fewer times, and its cost can be shared over more points. This explains why larger groups help the GPU implementation. A longer individual call is expected because it handles more points, so time per call alone is not a useful basis rather the accumulated VUMAT time of the whole simulation is considered.
 
-One reason for this behavior is the reduction in the total number of VUMAT calls. For example, with nblock 144, the VUMAT is called 5.56 million times, while with nblock 2048, the number of calls is reduced to 392,000.
-
-Although the execution time of one call increases with larger nblock sizes, the reduction in the number of calls results in a lower accumulated execution time.
-
-However, we observe a different behavior in the complete simulation runtime. The total runtime decreases when increasing nblock from 144 to 1024, but increases again for nblock 2048.
-
-For the optimized GPU implementation, the lowest average wall-clock time is measured at nblock 1024, where the simulation requires 803 seconds. When increasing nblock to 2048, the runtime increases to 972 seconds.
-
-This shows that reducing the GPU VUMAT execution time does not always reduce the total simulation runtime. Other operations performed by the main Abaqus solver can also affect the overall performance.
+However, we notice that the complete runtime of the simulation shows a different behavior as the complete optimized GPU run becomes longer at the largest tested nblock setting, while the accumulated VUMAT total time continues to decrease. The CPU-only complete runtime also becomes longer with larger groups. That second observation is important because it shows that this behavior is not limited to the GPU implementation. It gives us a reason to investigate what the same nblock change does to the CPU implementation.
 
 \subsection{CPU Cache Performance Analysis}
 
-To investigate the possible effect of CPU cache on simulation performance, we also collected hardware performance counter measurements using LIKWID.
+The CPU runtime pattern suggests that larger working arrays may be adding a memory cost. CPU caches keep recently used data close to the processor. If the solver reuses less of that data before it is replaced, the CPU can spend more time waiting for values. We used the L2CACHE group to check whether the results were consistent with this explanation. A miss in L2 does not necessarily mean an access to main memory, since another cache level may supply the data.
+
+We focused on L2 because the estimated material-array sizes cross its 256 KiB per-core capacity as nblock grows. The arrays contain about 46 double-precision values per point, giving about 184 KiB at nblock 512 and 368 KiB at 1024. All tested sizes are above the 32 KiB L1 data cache and below the 15 MiB L3 cache, so L2 is a useful level to investigate.
 
 For this purpose, we used the L2CACHE performance group with the following command:
 
@@ -1210,7 +1187,6 @@ likwid-perfctr -c 0-7 -g L2CACHE --perfpid <PID> -S 60s
 The measurements were collected for 60 seconds for each nblock configuration. The following metrics were considered:
 
 \begin{itemize}
-    \item L2 request rate: Number of L2 requests relative to the number of retired instructions.
     \item L2 miss rate: Number of L2 misses relative to the number of retired instructions.
     \item L2 miss ratio: Percentage of L2 requests that result in a cache miss.
     \item CPI: Number of CPU clock cycles required per retired instruction.
@@ -1221,27 +1197,25 @@ The results reported by LIKWID are summarized in Table~\ref{tab:l2cache-results}
 
 \begin{table}[H]
 \centering
-\begin{tabular}{lccc}
+\begin{tabular}{lcccc}
     \hline
-    nblock & L2 miss rate & L2 miss ratio (\%) & CPI \\
+    nblock & L2 miss rate & L2 miss ratio (\%) & CPI & \shortstack{Complete CPU simulation\\mean wall-clock time (s)} \\
     \hline
-    144  & 0.0473 & 30.62 & 1.5997 \\
-    512  & 0.0512 & 31.10 & 1.5974 \\
-    1024 & 0.0816 & 32.24 & 1.8353 \\
-    2048 & 0.0887 & 35.46 & 2.3574 \\
+    144  & 0.0473 & 30.62 & 1.5997 & 653.3 \\
+    512  & 0.0512 & 31.10 & 1.5974 & 749.0 \\
+    1024 & 0.0816 & 32.24 & 1.8353 & 778.0 \\
+    2048 & 0.0887 & 35.46 & 2.3574 & 990.7 \\
     \hline
 \end{tabular}
-\caption{L2 cache performance measurements for different nblock sizes using LIKWID.}
+\caption{L2 cache measurements and complete CPU simulation wall-clock times.}
 \label{tab:l2cache-results}
 \end{table}
 
-The results show that the L2 miss ratio generally increases with larger nblock sizes. For nblock 144, the average miss ratio is 30.62\%. This increases to 31.10\% for nblock 512, 32.24\% for nblock 1024 and 35.46\% for nblock 2048.
+The important point in Table~\ref{tab:l2cache-results} is the connection between cache misses and complete CPU runtime. The L2 miss rate and miss ratio increase with larger blocks. Together with the longer CPU runtime, this is consistent with extra memory costs at the larger nblock settings.
 
-A more noticeable increase can be observed in the L2 miss rate. It increases from 0.0473 for nblock 144 to 0.0887 for nblock 2048.
+The results show that the L2 miss ratio generally increases with larger nblock sizes. For nblock 144, the average miss ratio is 30.62\%. This increases to 31.10\% for nblock 512, 32.24\% for nblock 1024 and 35.46\% for nblock 2048. A more noticeable increase can be observed in the L2 miss rate. It increases from 0.0473 for nblock 144 to 0.0887 for nblock 2048.We can also observe a change in the CPI value. For nblock 144 and 512, the average CPI values are almost the same, with 1.5997 and 1.5974, respectively. However, it increases to 1.8353 for nblock 1024 and 2.3574 for nblock 2048.
 
-We can also observe a change in the CPI value. For nblock 144 and 512, the average CPI values are almost the same, with 1.5997 and 1.5974, respectively. However, it increases to 1.8353 for nblock 1024 and 2.3574 for nblock 2048.
-
-This means that the CPU requires more clock cycles per retired instruction for the larger nblock configurations. The increase in CPI together with the higher L2 miss rate suggests that memory access may have a larger effect on CPU performance when larger blocks are processed.
+This means that the CPU requires more clock cycles per retired instruction for the larger nblock configurations. The increase in CPI together with the higher L2 miss rate shows that memory access have a larger effect on CPU performance when larger blocks are processed. The observed default of 144 suits the CPU data layout better than the larger settings. That explains why a small group is a good choice for the complete CPU simulation. 
 
 \chapter{Conclusion and Future Work}
 
@@ -1259,59 +1233,27 @@ The main results and answers to the research questions are summarized below.
 
 \paragraph{1. How can a Fortran VUMAT be connected with a C++/CUDA implementation?}
 
-We implemented a C++ interface that connects the Fortran VUMAT with the CUDA material calculation. The Fortran interface uses the ISO C Binding module to call the external C++ function.
-
-The C++ function handles the memory management, data transfer and CUDA kernel execution. The CUDA kernel performs the material calculations for different material points in parallel.
-
-This implementation makes it possible to execute GPU-based material calculations through the existing Abaqus VUMAT interface while keeping the main Abaqus solver unchanged.
+We implemented a C++ interface that connects the Fortran VUMAT with the CUDA material calculation. The Fortran interface uses the ISO C Binding module to call the external C++ function. The C++ function handles the memory management, data transfer and CUDA kernel execution. The CUDA kernel performs the material calculations for different material points in parallel. This implementation makes it possible to execute GPU-based material calculations through the existing Abaqus VUMAT interface while keeping the main Abaqus solver unchanged.
 
 \paragraph{2. How does the nblock size affect performance?}
 
-The results show that increasing the nblock size reduces the accumulated GPU VUMAT execution time.
-
-For the optimized implementation, the average execution time decreases from 244.037 seconds at nblock 144 to 63.290 seconds at nblock 2048.
-
-This reduction is mainly related to the lower number of VUMAT calls, although the average execution time of one call increases with the nblock size.
-
-However, the complete simulation runtime does not follow the same trend. The lowest average GPU simulation runtime is observed at nblock 1024, where the simulation requires 803 seconds.
+The results show that increasing the nblock size reduces the accumulated GPU VUMAT execution time. For the optimized implementation, the average execution time decreases from 244.037 seconds at nblock 144 to 63.290 seconds at nblock 2048. This reduction is mainly related to the lower number of VUMAT calls, although the average execution time of one call increases with the nblock size. However, the complete simulation runtime does not follow the same trend. The lowest average GPU simulation runtime is observed at nblock 1024, where the simulation requires 803 seconds. This means that the block size should be chosen using the complete runtime rather than the smallest VUMAT time and in our case increasing the nblock size does not bring benefit as it slows down the overall simulation.
 
 \paragraph{3. How does GPU execution time compare with the CPU implementation?}
 
-For the default nblock size of 144, the CPU material calculation requires 72.974 seconds, while the optimized GPU implementation requires an average of 244.037 seconds.
-
-This means that the measured GPU VUMAT function takes approximately 3.34 times longer than the CPU material calculation.
-
-However, the GPU measurement also includes data handling and communication operations, while the CPU measurement only includes the Fortran material calculation. Therefore, this result does not represent a direct comparison of only the computational performance of CPU and GPU.
-
-The current GPU implementation is still slower than the CPU baseline for the default configuration.
+For the default nblock size of 144, the CPU material calculation requires 72.439 seconds, while the optimized GPU implementation requires an average of 244.037 seconds. This means that the measured GPU VUMAT function takes approximately 3.37 times longer than the CPU material calculation. However, the GPU measurement also includes data handling and communication operations, while the CPU measurement only includes the Fortran material calculation. Therefore, this result does not represent a direct comparison of only the computational performance of CPU and GPU. The best tested CPU configuration is nblock 144 at a mean of 653.3 seconds, while the best optimized GPU configuration is nblock 1024 at 803.0 seconds. The GPU takes about 22.9\% longer, so the recorded complete runtimes favour the CPU for this material model.
 
 \paragraph{4. How large is the overhead caused by memory allocation and data transfer?}
 
-The experiments show that the memory allocation strategy has a large impact on GPU VUMAT execution time.
-
-For nblock 144, the unoptimized GPU implementation requires 1420.697 seconds, while the optimized implementation requires an average of 244.037 seconds. This represents a reduction of approximately 82.82\%.
-
-The optimized implementation also allows us to measure the data transfers separately.
-
-For nblock 144, the average host-to-device transfer time is 66.089 seconds, while the device-to-host transfer time is 39.037 seconds. Together, they require approximately 105.13 seconds.
-
-The initial device and pinned host memory allocations require only around 0.323 seconds in total.
-
-These results show that memory allocation overhead can be reduced significantly by reusing the allocated buffers. However, data transfer still takes a considerable amount of time during the simulation.
+The experiments show that the memory allocation strategy has a large impact on GPU VUMAT execution time. For nblock 144, the unoptimized GPU implementation requires 1420.697 seconds, while the optimized implementation requires an average of 244.037 seconds. This represents a reduction of approximately 82.82\%. The optimized implementation also allows us to measure the data transfers separately. For nblock 144, the average host-to-device transfer time is 66.089 seconds, while the device-to-host transfer time is 39.037 seconds. Together, they require approximately 105.13 seconds. The initial device and pinned host memory allocations require only around 0.323 seconds in total. These results show that memory allocation overhead can be reduced significantly by reusing the allocated buffers. However, data transfer still takes a considerable amount of time during the simulation. At nblock 144, the measured transfers time take about 12.3\% of the complete GPU wall-clock time. At the best tested GPU setting, nblock 1024, the share is about 4.5\%. The percentage of transfer times to the accumulated VUMAT total times are much larger, about 43.1\% and 44.8\%, respectively. Which means that almost half of the time is consumed in data transfer and the rest half for calculation of material laws.
 
 \paragraph{5. Under which conditions can GPU acceleration be useful?}
 
-The results show that GPU acceleration can reduce the accumulated material calculation time when larger nblock sizes are used and memory is allocated only once.
-
-The use of pinned host memory and combined data transfers also reduces the overhead compared with the unoptimized implementation.
-
-However, for the current simulation, the optimized GPU implementation does not reduce the total simulation runtime compared with the available CPU baseline.
-
-The lowest average GPU runtime is 803 seconds at nblock 1024, while the CPU baseline completes the same configuration in 758 seconds.
-
-Therefore, the current implementation does not demonstrate an overall simulation speedup.
+The results show that GPU acceleration can reduce the accumulated material calculation time when larger nblock sizes are used and memory is allocated only once. The use of pinned host memory and combined data transfers also reduces the overhead compared with the unoptimized implementation. However, for the current simulation, the optimized GPU implementation does not reduce the total simulation runtime compared with the available CPU baseline. The lowest average GPU runtime is 803 seconds at nblock 1024, while the best CPU setting is nblock 144 with an average of 653.3 seconds. For generating many simulations with the tested model, the CPU setup is therefore the better choice based on the recorded runtimes. Therefore, the current implementation does not demonstrate an overall simulation speedup.
 
 \section{Future Work}
+
+Based on the results of this work, we see limited value in further optimization of the current GPU VUMAT approach within Abaqus for this material model. Most of the repeated memory-allocation cost has already been removed, while data transfers and the CPU solver work remain. Increasing nblock also affects the CPU side and does not make the complete simulation faster than the best CPU setup. A more useful next step is to study an approach that can keep more of the simulation and its data on the GPU.
 
 Future work could focus on investigating MFEM as an alternative finite element framework. In the current approach, only the VUMAT material calculation is executed on the GPU. MFEM supports CUDA and GPU memory management \cite{MFEMFiniteElement}, which could allow more parts of the simulation to run on the GPU. However, this would require implementing the simulation model and material behaviour in MFEM.
 

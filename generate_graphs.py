@@ -2,6 +2,8 @@
 from pathlib import Path
 import csv
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
@@ -65,12 +67,14 @@ unoptimized_wall_s = [
 ]
 
 
-cpu_wall_s = [
-    637,
-    717,
-    758,
-    962
-]
+cpu_wall_runs = {
+    144: [637, 665, 658],
+    512: [717, 766, 764],
+    1024: [758, 789, 787],
+    2048: [962, 1004, 1006]
+}
+cpu_wall_s = [np.mean(cpu_wall_runs[n]) for n in nblock]
+cpu_wall_std_s = [np.std(cpu_wall_runs[n], ddof=1) for n in nblock]
 
 
 optimized_wall_s = [
@@ -85,12 +89,18 @@ optimized_wall_std_s = [
 
 
 
-cpu_vumat_time_s = [
-    72.973968,
-    69.730882,
-    67.857844,
-    97.205610
-]
+cpu_vumat_runs = {
+    144: [72.974085, 72.427981, 71.913684],
+    512: [69.730882, 69.725015, 69.615145],
+    1024: [67.857844, 69.425863, 68.060614],
+    2048: [97.205610, 96.941449, 95.974053]
+}
+cpu_vumat_time_s = [np.mean(cpu_vumat_runs[n]) for n in nblock]
+cpu_vumat_std_s = [np.std(cpu_vumat_runs[n], ddof=1) for n in nblock]
+
+
+unoptimized_cpp_elapsed_s = unoptimized_time_s.copy()
+unoptimized_time_s = [1420.697, 432.529, 247.299, 155.134]
 
 
 optimized_avg_us = [
@@ -140,7 +150,7 @@ ax.plot(
 )
 
 ax.set_xlabel("nblock")
-ax.set_ylabel("Accumulated GPU VUMAT time (s)")
+ax.set_ylabel("Accumulated GPU wrapper CPU time (s)")
 ax.set_xticks(nblock)
 
 ax.grid(
@@ -157,6 +167,7 @@ fig.savefig(
     dpi=600,
     bbox_inches="tight"
 )
+fig.savefig(FIG_DIR / "gpu_vumat_time.svg", bbox_inches="tight")
 
 plt.close(fig)
 
@@ -188,7 +199,7 @@ ax.plot(
 )
 
 ax.set_xlabel("nblock")
-ax.set_ylabel(r"Average GPU VUMAT call time ($\mu$s)")
+ax.set_ylabel(r"Average GPU wrapper CPU time ($\mu$s/call)")
 ax.set_xticks(nblock)
 
 ax.grid(
@@ -205,6 +216,7 @@ fig.savefig(
     dpi=600,
     bbox_inches="tight"
 )
+fig.savefig(FIG_DIR / "average_call_time.svg", bbox_inches="tight")
 
 plt.close(fig)
 
@@ -222,6 +234,8 @@ ax.bar(
     x - width,
     cpu_wall_s,
     width,
+    yerr=cpu_wall_std_s,
+    capsize=3,
     label="CPU Fortran"
 )
 
@@ -261,6 +275,7 @@ fig.savefig(
     dpi=600,
     bbox_inches="tight"
 )
+fig.savefig(FIG_DIR / "abaqus_wallclock.svg", bbox_inches="tight")
 
 plt.close(fig)
 
@@ -290,7 +305,10 @@ with csv_file.open(
         "cpu_avg_call_us",
         "optimized_avg_call_us",
         "optimized_avg_call_std_us",
-        "unoptimized_avg_call_us"
+        "unoptimized_avg_call_us",
+        "cpu_vumat_std_s",
+        "cpu_wallclock_std_s",
+        "unoptimized_cpp_elapsed_s"
     ])
 
     for i in range(len(nblock)):
@@ -309,10 +327,34 @@ with csv_file.open(
             cpu_avg_us[i],
             optimized_avg_us[i],
             optimized_avg_std_us[i],
-            unoptimized_avg_us[i]
+            unoptimized_avg_us[i],
+            cpu_vumat_std_s[i],
+            cpu_wall_std_s[i],
+            unoptimized_cpp_elapsed_s[i]
         ])
 
 
+
+with (ROOT / "cpu_baseline.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow([
+        "implementation", "nblock", "vumat_calls",
+        "accumulated_vumat_time_s", "average_call_time_us",
+        "abaqus_wallclock_s", "run_count", "vumat_cpu_time_std_s",
+        "abaqus_wallclock_std_s"
+    ])
+    w.writerow([
+        "CPU Fortran baseline (three-run mean)", nblock[0], calls[0],
+        cpu_vumat_time_s[0], cpu_avg_us[0], cpu_wall_s[0],
+        len(cpu_wall_runs[nblock[0]]), cpu_vumat_std_s[0], cpu_wall_std_s[0]
+    ])
+
+for name in ("gpu_vumat_time", "average_call_time", "abaqus_wallclock"):
+    svg_path = FIG_DIR / f"{name}.svg"
+    svg_path.write_text(
+        "\n".join(line.rstrip() for line in svg_path.read_text(encoding="utf-8").splitlines()) + "\n",
+        encoding="utf-8"
+    )
 
 print("\nGPU VUMAT execution time summary")
 print("-" * 75)
