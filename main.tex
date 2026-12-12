@@ -181,14 +181,14 @@ c_s \approx \sqrt{\frac{E}{3\rho}}.
 
 \section{Finite Element Method}
 
-The finite element method (FEM) is a numerical method that is used to find approximate solutions to problems that can be described by partial differential equations (PDEs) \cite{liuEightyYearsFinite2022,zienkiewiczFiniteElementMethod2010}. It is used in different areas such as structural mechanics, fluid flow, heat transfer and biological applications \cite{liuEightyYearsFinite2022}. In this method, the material is divided into smaller parts called elements. These elements are connected through nodes. Finally, the behavior of the whole system is calculated by combining the contributions of all elements \cite{zienkiewiczFiniteElementMethod2010}.
+The finite element method (FEM) is a numerical method that is used to find approximate solutions to problems that can be described by partial differential equations (PDEs) \cite{liuEightyYearsFinite2022} \cite[Chapter~3]{zienkiewiczFiniteElementMethod2010}. It is used in different areas such as structural mechanics, fluid flow, heat transfer and biological applications \cite{liuEightyYearsFinite2022}. In this method, the material is divided into smaller parts called elements. These elements are connected through nodes. Finally, the behavior of the whole system is calculated by combining the contributions of all elements \cite[Chapter~1]{zienkiewiczFiniteElementMethod2010}.
 
 FEM is really helpful in the biological tissue simulation because the geometry, material properties, and boundary conditions can be defined in detail and the tools like Abaqus allow setting these properties and boundary condition directly from GUI \cite{UnderstandingAbaqusCAE}. So, we can use it to simulate the propagation of waves in tissue models with different shapes and material properties \cite{palmeriGuidelinesFiniteElement2017a}.
 
 
 \subsection{Basic Principles of the Finite Element Method}
 
-To start with the finite element method, we first divide the material into a mesh, as shown in Fig.~\ref{fig:abaqus_mesh_cube}. The mesh consists of nodes and elements. The nodes define the positions where the unknown values are calculated. The elements are the smaller parts into which the material is divided \cite{zienkiewiczFiniteElementMethod2010}.
+To start with the finite element method, we first divide the material into a mesh, as shown in Fig.~\ref{fig:abaqus_mesh_cube}. The mesh consists of nodes and elements. The nodes define the positions where the unknown values are calculated. The elements are the smaller parts into which the material is divided \cite[Chapter~1]{zienkiewiczFiniteElementMethod2010}.
 
 
 \begin{figure}[H]
@@ -1136,6 +1136,7 @@ The results are summarized in Table~\ref{tab:total-simulation-runtime}.
 \end{table}
 
 For the default nblock size of 144, the CPU implementation completes the simulation in an average of 653.3 seconds. In comparison, the optimized GPU implementation requires an average of 855.7 seconds. This means that the optimized GPU implementation takes approximately 30.97\% more wall-clock time than the CPU implementation for this configuration.
+At nblock 144, with the built-in Abaqus material model it took 532 seconds for simulation to complete. This was about 18.6\% less wall-clock time than the 653.3 seconds from the CPU runs with the Fortran VUMAT.
 
 We can also observe a large difference between the two GPU implementations. For nblock 144, the unoptimized implementation requires 2081 seconds, while the optimized implementation requires an average of 855.7 seconds. A similar improvement can be observed for the other nblock sizes. The optimized implementation has a lower wall-clock time for all tested configurations when compared with the unoptimized version. For the optimized GPU implementation, the lowest average wall-clock time is measured at nblock 1024, where the complete simulation requires 803 seconds. However, even for this configuration, the CPU baseline completes the simulation faster, with an average runtime of 778.0 seconds.
 
@@ -1153,7 +1154,7 @@ Figure~\ref{fig:total-runtime} shows the total Abaqus simulation runtime for the
 
 \chapter{Discussion}
 
-The main question is whether the GPU helps us finish complete Abaqus simulations in less time. This chapter discusses the results from the previous chapter and explains the performance differences between the CPU and GPU implementations. First, we discuss the overhead caused by GPU execution and memory allocation. After that, we discuss the effect of nblock size on the GPU performance, including the impact of CPU cache.
+The main question is whether the GPU helps us finish complete Abaqus simulations in less time. This chapter discusses the results from the previous chapter and explains the performance differences between the CPU and GPU implementations. First, we discuss the overhead caused by GPU execution and memory allocation. After that, we discuss the effect of nblock size and the CPU cache. In the end, we explain how much time we can save by speeding up the material calculation and what the results mean for generating training data.
 
 \section{Impact of GPU Execution and Data-Transfer Overhead}
 
@@ -1217,6 +1218,27 @@ The results show that the L2 miss ratio generally increases with larger nblock s
 
 This means that the CPU requires more clock cycles per retired instruction for the larger nblock configurations. The increase in CPI together with the higher L2 miss rate shows that memory access have a larger effect on CPU performance when larger blocks are processed. The observed default of 144 suits the CPU data layout better than the larger settings. That explains why a small group is a good choice for the complete CPU simulation. 
 
+\section{Speedup Limit from Amdahl's Law}
+
+Amdahl's law explains how much faster a complete run can become when we speed up only one part of it \cite{amdahlValiditySingleProcessor1967}. At nblock 144, the fastest CPU setting, the complete simulation took 653.3 seconds on average. The material calculation inside VUMAT took 72.439 seconds, as shown in Table~\ref{tab:cpu-gpu-performance}. This is about 11.1\% of the complete runtime. So even if the material calculation took zero time, about 88.9\% of the original time would still be needed. Assuming that all other parts take the same time and that we add no overhead, the maximum speedup is
+\[
+    S_{\max} = \frac{1}{1 - 0.111} \approx 1.125.
+\]
+
+This means that we could save at most about 72.4 seconds per run by speeding up only the material calculation. The complete simulation would still take about 580.9 seconds. In the GPU version, we also need time to move the data. At nblock 144, the data transfers alone took about 105.1 seconds, which is already more than the time spent on the CPU material calculation. So if the transfer time stays the same and the rest of the simulation takes as long as in the CPU run, the GPU run would still take longer than the CPU run even if the kernel took zero time.
+
+\section{Time for Generating Training Data}
+\label{sec:training-data}
+
+One of the main goals of the MedFE-AI project is to generate many shear wave simulations for AI training. Suppose we run 1,000 simulations one after another and each run takes the measured mean time for its setting. The CPU at nblock 144 would take about 181.5 hours, and the GPU at nblock 1024 would take about 223.1 hours. The difference of about 150 seconds in one run adds up to 41.6 hours for the whole dataset. For this model, we would therefore use the CPU at nblock 144 if we want to finish the dataset in less time.
+
+We can also use Amdahl's law to see how much time we could save for the whole dataset by speeding up only the material calculation. If this calculation took zero time, each run would still take about 580.9 seconds. This assumes that the other parts take the same time as in the CPU run and that we add no overhead. In this ideal case, 1,000 runs would take about 161.4 hours, a saving of at most 20.1 hours compared with the CPU estimate. The maximum speedup stays at $1.125\times$ because both total times increase in the same proportion as we add more runs.
+
+\section{Limitations}
+
+We tested shear wave propagation in biological tissue using one mesh and one set of tissue properties. All tests were done on the same HEXHPC node. Abaqus was set to use one CPU core, and the GPU tests used one GPU. The measured times apply to this setup. Using different tissue properties or different hardware could have change the simulation time.
+
+
 \chapter{Conclusion and Future Work}
 
 This chapter summarizes the work performed in this thesis and presents the main findings from the experiments. Finally, some possible future work is mentioned as well.
@@ -1253,8 +1275,8 @@ The results show that GPU acceleration can reduce the accumulated material calcu
 
 \section{Future Work}
 
-Based on the results of this work, we see limited value in further optimization of the current GPU VUMAT approach within Abaqus for this material model. Most of the repeated memory-allocation cost has already been removed, while data transfers and the CPU solver work remain. Increasing nblock also affects the CPU side and does not make the complete simulation faster than the best CPU setup. A more useful next step is to study an approach that can keep more of the simulation and its data on the GPU.
+The estimate in Section~\ref{sec:training-data} shows why further optimization of the GPU VUMAT has limited benefit for this tissue model. Even if the material calculation took zero time, most of the time would still be spent in the rest of the simulation. The current GPU implementation also spends time moving data between the CPU and GPU. To save more time when generating training data, future work could study how to run more parts of the simulation on the GPU and keep the data there between calculations.
 
-Future work could focus on investigating MFEM as an alternative finite element framework. In the current approach, only the VUMAT material calculation is executed on the GPU. MFEM supports CUDA and GPU memory management \cite{MFEMFiniteElement}, which could allow more parts of the simulation to run on the GPU. However, this would require implementing the simulation model and material behaviour in MFEM.
+Future work could focus on investigating MFEM as an alternative finite element framework. In the current approach, only the VUMAT material calculation is executed on the GPU. MFEM supports CUDA and GPU memory management \cite{MFEMFiniteElement}, which could allow more parts of the simulation to run on the GPU. However, this would require implementing the simulation model and material behavior in MFEM.
 
 
