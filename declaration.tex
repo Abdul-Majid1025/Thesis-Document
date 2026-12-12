@@ -1,10 +1,11 @@
 % Erklärung über die Selbständigkeit der Arbeit
 \thispagestyle{empty}
-\newcommand{\signature}[1]{%
+\newcommand{\declarationdate}{12.12.2026}
+\newcommand{\signature}[3]{%
 \bigskip
 \noindent
 \begin{tabular*}{\linewidth}{lp{3cm}p{1cm} p{6cm}}
-Deggendorf, & \dotfill & & \dotfill \\
+Deggendorf, & #2 & & #3 \\
 & {\footnotesize Datum} & & {\centering \footnotesize #1}
 \end{tabular*}
 }
@@ -23,7 +24,7 @@ Name des Studierenden: \quad \student
 \bigskip
 Name des Betreuenden: \quad \supervisor
 
-\vspace{.7cm}
+\vspace{.4cm}
 Thema der Abschlussarbeit:
 
 \vspace{.5em}
@@ -31,28 +32,19 @@ Thema der Abschlussarbeit:
 \thesistitleDE
 }\dotfill
 
-\vspace{.5em}
-\dotfill
-
-\vspace{.5em}
-\dotfill
-
-\vspace{.5em}
-\dotfill
-
 \begin{enumerate}
 	\item Ich erkläre hiermit, dass ich die Abschlussarbeit gemäß § 35 Abs.~7 RaPO (Rahmen\-prüf\-ungs\-ordnung für die Fachhochschulen in Bayern, BayRS 2210-4-1-4-1-WFK)  selbständig  verfasst,  noch  nicht  anderweitig  für Prüfungszwecke  vorgelegt,  keine  anderen  als  die  angegebenen  Quellen  oder Hilfsmittel  benutzt  sowie  wörtliche  und  sinngemäße  Zitate  als  solche gekenn\-zeichnet habe.
 
-		\signature{Unterschrift des Studierenden}
+		\signature{Unterschrift des Studierenden}{\declarationdate}{\textit{\student}}
 
 	\item  Ich  bin  damit  einverstanden, dass die von  mir angefertigte  Abschlussarbeit über die Bibliothek der Hochschule einer breiteren Öffentlichkeit zugänglich gemacht wird:
 		\begin{itemize}
 			\item[$\bigcirc$] Nein
-			\item[$\bigcirc$] Ja, nach Abschluss des Prüfungsverfahrens
+			\item[$\bigotimes$] Ja, nach Abschluss des Prüfungsverfahrens
 			\item[$\bigcirc$] Ja, nach Ablauf einer Sperrfrist von \ldots Jahren.
 		\end{itemize}
 
-		\signature{Unterschrift des Studierenden}
+		\signature{Unterschrift des Studierenden}{\declarationdate}{\textit{\student}}
 \end{enumerate}
 
 \noindent
@@ -69,7 +61,14 @@ Eine Aufnahme eines Exemplars der Abschlussarbeit in den Bestand der Bibliothek 
 	\item[$\bigcirc$] Nicht befürwortet
 \end{itemize}
 
-		\signature{Unterschrift des Betreuenden}
+		\signature{Unterschrift des Betreuenden}{\dotfill}{\dotfill}
 }
+
+\medskip
+\noindent\textbf{Einsatz von KI-Werkzeugen}
+
+\smallskip
+\noindent
+Ich habe KI bei der Entwicklung der Subroutinen eingesetzt, vor allem zur Fehlersuche beim Linken der Fortran-VUMAT mit CUDA. Außerdem habe ich damit nach relevanten Fachartikeln gesucht und Grammatikfehler korrigiert.
 
 \cleardoublepage\par
